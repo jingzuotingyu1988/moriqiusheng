@@ -11,12 +11,17 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using Game.Core.Update;
+#if UNITY_ANDROID
+using UnityEditor.Android;
+using UnityEditor.Build;
+#endif
 
 public static class CiBuild
 {
     const string ScenePath = "Assets/_Game/Scenes/Game.unity";
     const string OutputDir = "Build";
     const string OutputPath = "Build/末日重生.apk";
+    const string IconPath = "Assets/_Game/Resources/Art/Icons/app_icon.png";
 
     /// <summary>GitHub Actions 的入口（workflow 里 buildMethod: CiBuild.BuildAndroid）。</summary>
     public static void BuildAndroid()
@@ -110,6 +115,40 @@ public static class CiBuild
         // versionCode 跟三位版本号走：1.1.1 → 1001001
         int code = UpdateConfig.VersionNum(UpdateConfig.Version);
         PlayerSettings.Android.bundleVersionCode = code > 0 ? code : 1;
+
+        ApplyAndroidIcon();
     }
+
+    /// <summary>把 A6 桌面图标写入安卓打包设置（旧版 / 圆形 / 自适应图标都用同一张图）。</summary>
+    static void ApplyAndroidIcon()
+    {
+        var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+        if (icon == null)
+            throw new System.Exception("[CI] 找不到安卓图标：" + IconPath);
+
+#if UNITY_ANDROID
+        ApplyPlatformIconKind(AndroidPlatformIconKind.Legacy, icon, false);
+        ApplyPlatformIconKind(AndroidPlatformIconKind.Round, icon, false);
+        ApplyPlatformIconKind(AndroidPlatformIconKind.Adaptive, icon, true);
+#else
+        int[] sizes = PlayerSettings.GetIconSizesForTargetGroup(BuildTargetGroup.Android);
+        var icons = new Texture2D[Mathf.Max(1, sizes != null ? sizes.Length : 0)];
+        for (int i = 0; i < icons.Length; i++) icons[i] = icon;
+        PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, icons);
+#endif
+    }
+
+#if UNITY_ANDROID
+    static void ApplyPlatformIconKind(PlatformIconKind kind, Texture2D icon, bool adaptive)
+    {
+        var icons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+        for (int i = 0; i < icons.Length; i++)
+        {
+            if (adaptive) icons[i].SetTextures(new Texture2D[] { icon, icon });
+            else icons[i].SetTexture(icon);
+        }
+        PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
+    }
+#endif
 }
 #endif
