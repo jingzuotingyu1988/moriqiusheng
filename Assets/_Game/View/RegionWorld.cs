@@ -24,12 +24,20 @@ namespace Game.View
         Game.View.Art.BillboardSprite _homeBillboardSprite;
         GameObject _homeHiddenSpot;
 
+        /// <summary>v1.2.8 K6：当前场上实际显示的自家场景图路径（没显示为空），便于读档/建成/修好后核对。</summary>
+        public string CurrentHomeSpritePath { get; private set; }
+
         void Awake()
         {
             I = this;
         }
 
-        void OnEnable() { EventBus.Subscribe<BaseChangedEvent>(OnBaseChanged); }
+        void OnEnable()
+        {
+            EventBus.Subscribe<BaseChangedEvent>(OnBaseChanged);
+            // v1.2.8 K6：组件重新启用/读档重进时也主动刷新一次，不只依赖事件
+            if (_region != null) RefreshHomeVisual();
+        }
         void OnDisable() { EventBus.Unsubscribe<BaseChangedEvent>(OnBaseChanged); }
 
         void OnBaseChanged(BaseChangedEvent e) { RefreshHomeVisual(); }
@@ -71,6 +79,7 @@ namespace Game.View
             _homeBillboard = null;
             _homeBillboardSprite = null;
             _homeHiddenSpot = null;
+            CurrentHomeSpritePath = "";
             _spots.Clear();
 
             // 先拷贝一份：OnDisable 会自己从 All 里摘，边遍历边摘会崩
@@ -127,8 +136,8 @@ namespace Game.View
             RefreshHomeVisual();
         }
 
-        /// <summary>按家里 4 个结构部位是否全修完，切换整楼「修复前 / 修复后」立牌；没占楼或没图就还原老楼</summary>
-        void RefreshHomeVisual()
+        /// <summary>按占楼/自建家/修楼状态自动切换自家场景图；没占楼或没图就还原老楼</summary>
+        public void RefreshHomeVisual()
         {
             var b = GameBootstrap.I;
             if (b == null || b.Base == null || _region == null) { HideHomeVisual(); return; }
@@ -164,6 +173,7 @@ namespace Game.View
                 _homeBillboard.transform.SetParent(transform, false);
                 _homeBillboardSprite = _homeBillboard.AddComponent<Game.View.Art.BillboardSprite>();
             }
+            CurrentHomeSpritePath = path;
             _homeBillboard.SetActive(true);
             Vector3 p = spotGo.transform.position;
             _homeBillboard.transform.position = new Vector3(p.x, 0.02f, p.z);
@@ -181,6 +191,7 @@ namespace Game.View
 
         void HideHomeVisual()
         {
+            CurrentHomeSpritePath = "";
             if (_homeBillboard != null) _homeBillboard.SetActive(false);
             RestoreHiddenSpot();
         }
