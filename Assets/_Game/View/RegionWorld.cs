@@ -38,6 +38,19 @@ namespace Game.View
             _ground = ground;
         }
 
+        // v1.2.8 K1：地图空气墙——地面 100 米见方，角色和车到边就被拦住
+        public const float GroundSizeMeters = 100f;
+        public const float GroundHalfExtent = GroundSizeMeters * 0.5f;
+
+        /// <summary>把世界坐标夹在地面范围内（margin 留出角色/车的碰撞半径）。</summary>
+        public static Vector3 ClampToGround(Vector3 pos, float margin)
+        {
+            float limit = Mathf.Max(0f, GroundHalfExtent - Mathf.Max(0f, margin));
+            pos.x = Mathf.Clamp(pos.x, -limit, limit);
+            pos.z = Mathf.Clamp(pos.z, -limit, limit);
+            return pos;
+        }
+
         /// 切换/初始化一片区域：清点、换地色、摆搜刮点、设刷怪数、挪玩家
         public void ApplyRegion(RegionDef def, Transform player, bool teleport)
         {

@@ -69,7 +69,13 @@ namespace Game.View
             _vy += Gravity * Time.deltaTime;
 
             Vector3 motion = dir * speed + Vector3.up * _vy;
-            _cc.Move(motion * Time.deltaTime);
+
+            // v1.2.8 K1：地图空气墙——玩家和车共用本脚本，到地面四边直接拦住
+            Vector3 before = transform.position;
+            Vector3 next = before + motion * Time.deltaTime;
+            if (RegionWorld.I != null)
+                next = RegionWorld.ClampToGround(next, _cc.radius + 0.05f);
+            _cc.Move(next - before);
 
             if (dir.sqrMagnitude > 0.01f)
             {
