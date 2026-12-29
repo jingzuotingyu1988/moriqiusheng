@@ -1,0 +1,9 @@
+{
+  "BuildingId": "workshop",
+  "WorkerJobId": "worker",
+  "PiecesPerWorkerPerDay": 1,
+  "MaxOrder": 50,
+  "ExtraBuildingIds": [
+    "smelter"
+  ]
+}

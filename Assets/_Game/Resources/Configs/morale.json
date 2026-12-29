@@ -1,0 +1,12 @@
+{
+  "Start": 70,
+  "Max": 100,
+  "NoFoodPerDay": -8,
+  "NoWaterPerDay": -8,
+  "GoodDayPerDay": 3,
+  "WaterItemId": "water",
+  "LowThreshold": 30,
+  "BreakThreshold": 12,
+  "LeaveChance": 0.35,
+  "MinEfficiency": 0.55
+}

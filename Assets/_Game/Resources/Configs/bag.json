@@ -1,0 +1,74 @@
+{
+  "BaseMaxWeight": 30,
+  "BaseMaxVolume": 30,
+  "BaseMaxSlots": 12,
+  "WorkshopBuildingId": "workshop",
+  "Levels": [
+    {
+      "Level": 1,
+      "Bonus": 0,
+      "BonusVolume": 0,
+      "BonusSlots": 0,
+      "NeedWorkshopLevel": 0,
+      "Cost": []
+    },
+    {
+      "Level": 2,
+      "Bonus": 6,
+      "BonusVolume": 6,
+      "BonusSlots": 2,
+      "NeedWorkshopLevel": 0,
+      "Cost": [
+        { "Id": "cloth", "Count": 2 },
+        { "Id": "part_cloth", "Count": 1 }
+      ]
+    },
+    {
+      "Level": 3,
+      "Bonus": 12,
+      "BonusVolume": 12,
+      "BonusSlots": 4,
+      "NeedWorkshopLevel": 1,
+      "Cost": [
+        { "Id": "cloth", "Count": 4 },
+        { "Id": "part_cloth", "Count": 2 },
+        { "Id": "plastic", "Count": 2 }
+      ]
+    },
+    {
+      "Level": 4,
+      "Bonus": 18,
+      "BonusVolume": 18,
+      "BonusSlots": 6,
+      "NeedWorkshopLevel": 2,
+      "Cost": [
+        { "Id": "cloth", "Count": 5 },
+        { "Id": "part_cloth", "Count": 3 },
+        { "Id": "wire", "Count": 2 }
+      ]
+    },
+    {
+      "Level": 5,
+      "Bonus": 24,
+      "BonusVolume": 24,
+      "BonusSlots": 8,
+      "NeedWorkshopLevel": 3,
+      "Cost": [
+        { "Id": "cloth", "Count": 6 },
+        { "Id": "part_cloth", "Count": 4 },
+        { "Id": "part_metal", "Count": 2 }
+      ]
+    }
+  ],
+  "CartBonus": 12,
+  "CartVolume": 20,
+  "CartSlots": 3,
+  "CartNeedWorkshopLevel": 1,
+  "CartCost": [
+    { "Id": "part_wood", "Count": 2 },
+    { "Id": "scrap", "Count": 4 },
+    { "Id": "wire", "Count": 2 }
+  ],
+  "CartWalkFactor": 0.85,
+  "CartBlocksSprint": true
+}

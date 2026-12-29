@@ -1,0 +1,109 @@
+{
+  "Goals": [
+    {
+      "Id": "water",
+      "Title": "先弄到能喝的水",
+      "Hint": "背包或仓库里凑 2 份水（搜刮超市/居民楼，或造集水器接）",
+      "Type": "item",
+      "TargetId": "water",
+      "Count": 2
+    },
+    {
+      "Id": "stove",
+      "Title": "生起火来",
+      "Hint": "建造页造一个灶台（有火才做得上饭）",
+      "Type": "building",
+      "TargetId": "stove",
+      "Count": 1
+    },
+    {
+      "Id": "food",
+      "Title": "备下三天的口粮",
+      "Hint": "罐头或蔬菜一共凑 5 份，别让居民断粮",
+      "Type": "item_any",
+      "TargetIds": "canned_food,veg",
+      "Count": 5
+    },
+    {
+      "Id": "wall",
+      "Title": "把据点围起来",
+      "Hint": "先盖 1 面围墙，夜里才睡得着",
+      "Type": "building",
+      "TargetId": "wall",
+      "Count": 1
+    },
+    {
+      "Id": "storage",
+      "Title": "给物资找个家",
+      "Hint": "造一个储物箱，仓库容量才上得去",
+      "Type": "building",
+      "TargetId": "storage",
+      "Count": 1
+    },
+    {
+      "Id": "people",
+      "Title": "找个人搭伙",
+      "Hint": "据点页收编第一名居民，人手才转得开",
+      "Type": "residents",
+      "Count": 1
+    },
+    {
+      "Id": "week",
+      "Title": "活过第一周",
+      "Hint": "撑到第 7 天，这片地就算站住了",
+      "Type": "day",
+      "Count": 7
+    },
+    {
+      "Id": "workshop",
+      "Title": "搭个工作台",
+      "Hint": "建造页造工作台（Lv2 才造得了车）",
+      "Type": "building",
+      "TargetId": "workshop",
+      "Count": 1,
+      "RewardCash": 800
+    },
+    {
+      "Id": "pickup",
+      "Title": "造出一台皮卡",
+      "Hint": "工作台升到 Lv2，铁件6+电路板2+电池4+铁片8，造车页下单",
+      "Type": "vehicle",
+      "TargetId": "pickup",
+      "Count": 1,
+      "RewardCash": 3000
+    },
+    {
+      "Id": "repair_shop",
+      "Title": "开个修车铺",
+      "Hint": "矿区能干活了，回来造修车铺（换机油/换轮胎/大修都在里面）",
+      "Type": "building",
+      "TargetId": "repair_shop",
+      "Count": 1,
+      "RewardCash": 1500
+    },
+    {
+      "Id": "blocks",
+      "Title": "把三个地方翻干净",
+      "Hint": "搜刮点会翻空（近点 3 次、中点 4 次、远点 6 次，每天回一点）。翻空 3 个点就算把这片摸透了",
+      "Type": "spots_empty",
+      "Count": 3,
+      "RewardCash": 600
+    },
+    {
+      "Id": "winter",
+      "Title": "撑过第一冬",
+      "Hint": "活到第 20 天。冷、饿、病、伤都熬过去才算站住",
+      "Type": "day",
+      "Count": 20,
+      "RewardCash": 1500
+    },
+    {
+      "Id": "hold",
+      "Title": "据点自己站住",
+      "Hint": "存粮够吃 7 天 + 仓库里备 10 份水，才算不用天天往外跑",
+      "Type": "food_days",
+      "Count": 7,
+      "RewardCash": 2000
+    }
+  ]
+}

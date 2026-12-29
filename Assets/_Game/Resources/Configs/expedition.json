@@ -1,0 +1,7 @@
+{
+  "MaxMembers": 3,
+  "MaxDays": 3,
+  "RiskChance": 0.3,
+  "LootRollsPerPersonPerDay": 1,
+  "FoodPerPersonPerDay": 2
+}

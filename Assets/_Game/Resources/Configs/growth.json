@@ -1,0 +1,23 @@
+{
+  "MaxLevel": 5,
+  "ExpBase": 60,
+  "ExpStep": 40,
+  "WorkExp": 25,
+  "IdleExp": 5,
+  "LevelOutputBonus": 0.08,
+  "MaxLearnedSkills": 2,
+
+  "Traits": [
+    { "Id": "diligent", "Name": "勤快", "Desc": "干活不惜力，产出 +15%", "Output": 1.15, "Income": 1.0, "Wage": 1.0, "ExpBonus": 0.0 },
+    { "Id": "moneywise", "Name": "会算账", "Desc": "天生会做买卖，上班带回的营业额 +15%", "Output": 1.0, "Income": 1.15, "Wage": 1.0, "ExpBonus": 0.0 },
+    { "Id": "frugal", "Name": "皮实", "Desc": "要价低，工资只要九成", "Output": 1.0, "Income": 1.0, "Wage": 0.9, "ExpBonus": 0.0 },
+    { "Id": "quicklearn", "Name": "学得快", "Desc": "经验涨得快 25%，成长期更短", "Output": 1.0, "Income": 1.0, "Wage": 1.0, "ExpBonus": 0.25 }
+  ],
+
+  "Skills": [
+    { "Id": "fast_hands", "Name": "快手", "Desc": "手上利索，产出 +20%", "Output": 1.2, "Income": 1.0, "Wage": 1.0, "ExpBonus": 0.0 },
+    { "Id": "salesman", "Name": "会卖货", "Desc": "能说会道，上班带回的营业额 +20%", "Output": 1.0, "Income": 1.2, "Wage": 1.0, "ExpBonus": 0.0 },
+    { "Id": "thrifty", "Name": "会过日子", "Desc": "不挑待遇，工资只要九成", "Output": 1.0, "Income": 1.0, "Wage": 0.9, "ExpBonus": 0.0 },
+    { "Id": "study", "Name": "勤学", "Desc": "经验多拿 30%，升级更快", "Output": 1.0, "Income": 1.0, "Wage": 1.0, "ExpBonus": 0.3 }
+  ]
+}

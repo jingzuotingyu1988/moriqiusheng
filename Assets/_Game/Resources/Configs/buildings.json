@@ -1,0 +1,287 @@
+{
+  "Buildings": [
+    {
+      "Id": "bed",
+      "Name": "床",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 2
+        },
+        {
+          "Id": "part_cloth",
+          "Count": 1
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 1.0,
+      "SizeY": 0.45,
+      "SizeZ": 2.0,
+      "MaxLevel": 2,
+      "UpgradeCostMultiplier": 1.5
+    },
+    {
+      "Id": "stove",
+      "Name": "灶台",
+      "Cost": [
+        {
+          "Id": "part_metal",
+          "Count": 2
+        },
+        {
+          "Id": "part_wood",
+          "Count": 1
+        }
+      ],
+      "ProducesId": "canned_food",
+      "ProducesPerDay": 1,
+      "SizeX": 0.9,
+      "SizeY": 1.0,
+      "SizeZ": 0.9,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "water_collector",
+      "Name": "集水器",
+      "Cost": [
+        {
+          "Id": "part_circuit",
+          "Count": 2
+        },
+        {
+          "Id": "part_metal",
+          "Count": 1
+        }
+      ],
+      "ProducesId": "water",
+      "ProducesPerDay": 2,
+      "SizeX": 0.7,
+      "SizeY": 1.3,
+      "SizeZ": 0.7,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "storage",
+      "Name": "储物箱",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 3
+        },
+        {
+          "Id": "part_metal",
+          "Count": 1
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 1.1,
+      "SizeY": 1.0,
+      "SizeZ": 1.1,
+      "MaxLevel": 2,
+      "UpgradeCostMultiplier": 1.5,
+      "StorageCapacity": 25,
+      "StorageVolume": 40,
+      "StorageSlots": 12
+    },
+    {
+      "Id": "wall",
+      "Name": "围墙",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 4
+        },
+        {
+          "Id": "part_metal",
+          "Count": 2
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 2.2,
+      "SizeY": 1.6,
+      "SizeZ": 0.4,
+      "MaxLevel": 2,
+      "UpgradeCostMultiplier": 2.0
+    },
+    {
+      "Id": "farm",
+      "Name": "农田",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 2
+        },
+        {
+          "Id": "part_metal",
+          "Count": 1
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 3.0,
+      "SizeY": 0.2,
+      "SizeZ": 3.0,
+      "StorageCapacity": 0,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "workshop",
+      "Name": "车间",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 3
+        },
+        {
+          "Id": "part_metal",
+          "Count": 2
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 4.0,
+      "SizeY": 2.4,
+      "SizeZ": 3.0,
+      "StorageCapacity": 0,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "charger",
+      "Name": "充电站",
+      "Cost": [
+        {
+          "Id": "part_circuit",
+          "Count": 1
+        },
+        {
+          "Id": "part_metal",
+          "Count": 2
+        },
+        {
+          "Id": "scrap",
+          "Count": 3
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 1.0,
+      "SizeY": 1.2,
+      "SizeZ": 0.8,
+      "MaxLevel": 1,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "repair_shop",
+      "Name": "修车铺",
+      "Cost": [
+        {
+          "Id": "part_metal",
+          "Count": 4
+        },
+        {
+          "Id": "part_circuit",
+          "Count": 2
+        },
+        {
+          "Id": "scrap",
+          "Count": 6
+        },
+        {
+          "Id": "part_wood",
+          "Count": 2
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 2.4,
+      "SizeY": 1.6,
+      "SizeZ": 1.4,
+      "MaxLevel": 2,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "clinic",
+      "Name": "诊所",
+      "Cost": [
+        {
+          "Id": "part_metal",
+          "Count": 3
+        },
+        {
+          "Id": "cloth",
+          "Count": 4
+        },
+        {
+          "Id": "part_circuit",
+          "Count": 1
+        },
+        {
+          "Id": "pill",
+          "Count": 2
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 2.0,
+      "SizeY": 1.5,
+      "SizeZ": 1.6,
+      "MaxLevel": 2,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "mine",
+      "Name": "矿井",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 4
+        },
+        {
+          "Id": "part_metal",
+          "Count": 3
+        },
+        {
+          "Id": "scrap",
+          "Count": 8
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 3.0,
+      "SizeY": 2.6,
+      "SizeZ": 3.0,
+      "StorageCapacity": 0,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "smelter",
+      "Name": "冶炼炉",
+      "Cost": [
+        {
+          "Id": "part_metal",
+          "Count": 4
+        },
+        {
+          "Id": "scrap",
+          "Count": 10
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 2.0,
+      "SizeY": 2.2,
+      "SizeZ": 2.0,
+      "StorageCapacity": 0,
+      "MaxLevel": 3,
+      "UpgradeCostMultiplier": 1.6
+    }
+  ]
+}

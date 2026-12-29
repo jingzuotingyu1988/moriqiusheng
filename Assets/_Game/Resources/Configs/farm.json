@@ -1,0 +1,11 @@
+{
+  "GrowthDays": 2,
+  "SeedsPerSow": 1,
+  "YieldPerLevel": 4,
+  "MaxLevelCap": 3,
+  "StartSeeds": 3,
+  "BuildingId": "farm",
+  "FarmerJobId": "farmer",
+  "SeedItemId": "seed",
+  "CropItemId": "veg"
+}

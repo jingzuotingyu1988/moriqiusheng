@@ -1,0 +1,6 @@
+{
+  "BuildingId": "mine",
+  "OrePerMinerPerDay": 2,
+  "LevelBonusStep": 0.5,
+  "OreItemId": "ore"
+}

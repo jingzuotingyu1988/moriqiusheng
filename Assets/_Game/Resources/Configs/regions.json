@@ -1,0 +1,318 @@
+{
+  "Regions": [
+    {
+      "Id": "region_1",
+      "Name": "北岸废城",
+      "Desc": "市政区外围。楼多、布厂多、垃圾杂，怪不算多，适合起家。",
+      "GroundR": 0.22,
+      "GroundG": 0.23,
+      "GroundB": 0.2,
+      "SpawnX": 0,
+      "SpawnZ": 0,
+      "EnemyBaseCount": 2,
+      "EnemyMaxCount": 6,
+      "UnlockAfter": "",
+      "LootMods": [
+        {
+          "ItemId": "cloth",
+          "Chance": 1.5,
+          "Count": 1.4
+        },
+        {
+          "ItemId": "plastic",
+          "Chance": 1.4,
+          "Count": 1.3
+        },
+        {
+          "ItemId": "canned_food",
+          "Chance": 1.4,
+          "Count": 1.2
+        },
+        {
+          "ItemId": "wood",
+          "Chance": 1.3,
+          "Count": 1.2
+        },
+        {
+          "ItemId": "bandage",
+          "Chance": 1.2,
+          "Count": 1.1
+        },
+        {
+          "ItemId": "pill",
+          "Chance": 1.2,
+          "Count": 1.0
+        },
+        {
+          "ItemId": "scrap",
+          "Chance": 0.6,
+          "Count": 0.6
+        },
+        {
+          "ItemId": "wire",
+          "Chance": 0.6,
+          "Count": 0.7
+        },
+        {
+          "ItemId": "battery",
+          "Chance": 0.7,
+          "Count": 0.8
+        }
+      ],
+      "Spots": [
+        {
+          "SpotId": "residential",
+          "Name": "废弃居民楼",
+          "X": -8,
+          "Z": -6,
+          "R": 0.45,
+          "G": 0.4,
+          "B": 0.35,
+          "DistanceKm": 8
+        },
+        {
+          "SpotId": "supermarket",
+          "Name": "超市仓库",
+          "X": 7,
+          "Z": -4,
+          "R": 0.35,
+          "G": 0.5,
+          "B": 0.4,
+          "DistanceKm": 7
+        },
+        {
+          "SpotId": "textile",
+          "Name": "布厂仓库",
+          "X": -9,
+          "Z": 4,
+          "R": 0.42,
+          "G": 0.36,
+          "B": 0.48,
+          "DistanceKm": 12
+        },
+        {
+          "SpotId": "construction",
+          "Name": "工地车库",
+          "X": -6,
+          "Z": 7,
+          "R": 0.55,
+          "G": 0.45,
+          "B": 0.3,
+          "DistanceKm": 10
+        },
+        {
+          "SpotId": "danger",
+          "Name": "病害点",
+          "X": 9,
+          "Z": 8,
+          "R": 0.55,
+          "G": 0.22,
+          "B": 0.22,
+          "DistanceKm": 14
+        },
+        {
+          "SpotId": "corner_shop",
+          "Name": "街角小卖部",
+          "X": 3,
+          "Z": 2,
+          "R": 0.4,
+          "G": 0.46,
+          "B": 0.38,
+          "DistanceKm": 3
+        },
+        {
+          "SpotId": "school",
+          "Name": "子弟小学",
+          "X": -3,
+          "Z": 3,
+          "R": 0.45,
+          "G": 0.44,
+          "B": 0.3,
+          "DistanceKm": 4
+        },
+        {
+          "SpotId": "bus_stop",
+          "Name": "公交调度站",
+          "X": 5,
+          "Z": -2,
+          "R": 0.38,
+          "G": 0.4,
+          "B": 0.42,
+          "DistanceKm": 5
+        },
+        {
+          "SpotId": "police",
+          "Name": "派出所",
+          "X": -18,
+          "Z": 12,
+          "R": 0.35,
+          "G": 0.38,
+          "B": 0.45,
+          "DistanceKm": 22
+        },
+        {
+          "SpotId": "substation",
+          "Name": "变电站",
+          "X": 16,
+          "Z": -14,
+          "R": 0.33,
+          "G": 0.36,
+          "B": 0.44,
+          "DistanceKm": 24
+        },
+        {
+          "SpotId": "city_hall",
+          "Name": "市政大楼",
+          "X": -20,
+          "Z": -10,
+          "R": 0.42,
+          "G": 0.4,
+          "B": 0.36,
+          "DistanceKm": 26
+        },
+        {
+          "SpotId": "wharf",
+          "Name": "码头仓库",
+          "X": 22,
+          "Z": 14,
+          "R": 0.3,
+          "G": 0.4,
+          "B": 0.46,
+          "DistanceKm": 28
+        },
+        {
+          "SpotId": "hospital",
+          "Name": "市立医院",
+          "X": -24,
+          "Z": 20,
+          "R": 0.46,
+          "G": 0.46,
+          "B": 0.48,
+          "DistanceKm": 30
+        }
+      ],
+      "RoadFactor": 2.0
+    },
+    {
+      "Id": "region_2",
+      "Name": "南岭矿镇",
+      "Desc": "矿区老井和废车场。铁片电线电池管够，布和罐头得自己带。",
+      "GroundR": 0.19,
+      "GroundG": 0.2,
+      "GroundB": 0.19,
+      "SpawnX": 0,
+      "SpawnZ": 0,
+      "EnemyBaseCount": 4,
+      "EnemyMaxCount": 8,
+      "UnlockAfter": "region_1",
+      "NeedResidents": 4,
+      "NeedBuildingTypes": 6,
+      "NeedFoodDays": 8,
+      "LootMods": [
+        {
+          "ItemId": "ore",
+          "Chance": 1.9,
+          "Count": 1.7
+        },
+        {
+          "ItemId": "scrap",
+          "Chance": 1.8,
+          "Count": 1.6
+        },
+        {
+          "ItemId": "wire",
+          "Chance": 1.6,
+          "Count": 1.4
+        },
+        {
+          "ItemId": "battery",
+          "Chance": 1.5,
+          "Count": 1.3
+        },
+        {
+          "ItemId": "plastic",
+          "Chance": 0.9,
+          "Count": 0.9
+        },
+        {
+          "ItemId": "cloth",
+          "Chance": 0.4,
+          "Count": 0.5
+        },
+        {
+          "ItemId": "canned_food",
+          "Chance": 0.7,
+          "Count": 0.9
+        },
+        {
+          "ItemId": "wood",
+          "Chance": 0.7,
+          "Count": 0.7
+        }
+      ],
+      "Spots": [
+        {
+          "SpotId": "mine_shaft",
+          "Name": "矿洞入口",
+          "X": -10,
+          "Z": -7,
+          "R": 0.4,
+          "G": 0.38,
+          "B": 0.34,
+          "DistanceKm": 45
+        },
+        {
+          "SpotId": "mine_shaft",
+          "Name": "老矿井",
+          "X": 9,
+          "Z": -9,
+          "R": 0.38,
+          "G": 0.36,
+          "B": 0.32,
+          "DistanceKm": 45
+        },
+        {
+          "SpotId": "construction",
+          "Name": "矿车调度站",
+          "X": -7,
+          "Z": 8,
+          "R": 0.42,
+          "G": 0.4,
+          "B": 0.36,
+          "DistanceKm": 38
+        },
+        {
+          "SpotId": "garage",
+          "Name": "废车场",
+          "X": 8,
+          "Z": 6,
+          "R": 0.44,
+          "G": 0.42,
+          "B": 0.38,
+          "DistanceKm": 40
+        },
+        {
+          "SpotId": "danger",
+          "Name": "塌方区",
+          "X": 0,
+          "Z": -12,
+          "R": 0.58,
+          "G": 0.24,
+          "B": 0.24,
+          "DistanceKm": 50
+        },
+        {
+          "SpotId": "danger",
+          "Name": "感染者窝",
+          "X": 12,
+          "Z": 2,
+          "R": 0.55,
+          "G": 0.2,
+          "B": 0.28,
+          "DistanceKm": 50
+        }
+      ],
+      "RoadFactor": 4.0
+    }
+  ]
+}

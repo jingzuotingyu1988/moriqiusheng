@@ -1,0 +1,143 @@
+{
+  "Jobs": [
+    {
+      "Id": "idle",
+      "Name": "待业",
+      "Desc": "只吃饭不干活，每天还得吃喝，日子久了据点会拖不动",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 0,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 0
+    },
+    {
+      "Id": "gather",
+      "Name": "拾荒（扒废料）",
+      "Desc": "一天拆废料，扒回 25 片铁皮（末世废铁不值钱，靠量）",
+      "ProducesId": "scrap",
+      "ProducesPerDay": 25,
+      "Wage": 70,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 3
+    },
+    {
+      "Id": "wood",
+      "Name": "伐木工（重体力）",
+      "Desc": "油锯上工，一天拆一栋房子得 50 块木板。累活，工资比坐办公室高一档",
+      "ProducesId": "wood",
+      "ProducesPerDay": 50,
+      "Wage": 250,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 2
+    },
+    {
+      "Id": "cook",
+      "Name": "伙夫",
+      "Desc": "一天做 8 份罐头，管全据点的饭",
+      "ProducesId": "canned_food",
+      "ProducesPerDay": 8,
+      "Wage": 120,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 1
+    },
+    {
+      "Id": "guard",
+      "Name": "守卫（门卫）",
+      "Desc": "夜里少刷一只怪（多人叠加，怪不会少于 1 只）。不产出，纯支出",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 100,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 2
+    },
+    {
+      "Id": "factory",
+      "Name": "电子厂普工",
+      "Desc": "流水线拧螺丝、焊锡，按真实行情综合 6000 元/月（含加班）。要考材料与工艺",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 200,
+      "IncomePerDay": 260,
+      "TestTag": "factory",
+      "Need": 2
+    },
+    {
+      "Id": "steel",
+      "Name": "钢铁厂工人",
+      "Desc": "炼钢车间倒班，岗位工资 6000–8000 元/月。要考材料与工艺",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 233,
+      "IncomePerDay": 300,
+      "TestTag": "factory",
+      "Need": 1
+    },
+    {
+      "Id": "restaurant",
+      "Name": "饭馆帮厨",
+      "Desc": "后厨切配打荷，真实行情 4000 元左右/月。要考食材与配比",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 133,
+      "IncomePerDay": 190,
+      "TestTag": "restaurant",
+      "Need": 1
+    },
+    {
+      "Id": "clerk",
+      "Name": "杂货铺帮工",
+      "Desc": "看摊算账，真实行情 5000 多元/月。要清算账",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 180,
+      "IncomePerDay": 240,
+      "TestTag": "shop",
+      "Need": 1
+    },
+    {
+      "Id": "farmer",
+      "Name": "农民",
+      "Desc": "每天照看一块田：先收熟的，再给空地播种（要菜种）",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 100,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 2
+    },
+    {
+      "Id": "worker",
+      "Name": "车间工",
+      "Desc": "在车间按订单干活，车间每天出件",
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "Wage": 150,
+      "IncomePerDay": 0,
+      "TestTag": "",
+      "Need": 2
+    },
+    {
+      "Id": "miner",
+      "Name": "矿工（重体力）",
+      "Wage": 280,
+      "Need": 2,
+      "IncomePerDay": 0
+    },
+    {
+      "Id": "smelter",
+      "Name": "冶炼工（高温）",
+      "Wage": 260,
+      "Need": 1,
+      "IncomePerDay": 0
+    }
+  ],
+  "FoodIds": [
+    "canned_food",
+    "veg"
+  ]
+}

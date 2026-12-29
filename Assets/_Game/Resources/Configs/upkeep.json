@@ -1,0 +1,17 @@
+{
+  "StoveBuildingId": "stove",
+  "StoveFuelItemId": "wood",
+  "StoveFuelPerDay": 1,
+  "WallBuildingId": "wall",
+  "WallMaxDurability": 100,
+  "WallDecayPerDay": 2,
+  "WallRepairItemId": "part_metal",
+  "WallRepairPerUnit": 30,
+  "CollectorBuildingId": "water_collector",
+  "CollectorFilterItemId": "cloth",
+  "CollectorFilterPerDay": 1,
+  "ChargerBuildingId": "charger",
+  "ChargerFuelItemId": "plastic",
+  "ChargerFuelPerDay": 1,
+  "ChargerChargePerDay": 100
+}

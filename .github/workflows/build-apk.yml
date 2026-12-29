@@ -1,0 +1,66 @@
+# ============================================================
+# 末日求生 · 云端出 APK（GitHub Actions，免费）
+# 触发：推 main/master 分支，或在 Actions 页面点「Run workflow」手动跑
+# 需要的 3 个仓库 Secret（Settings → Secrets and variables → Actions）：
+#   UNITY_LICENSE   —— Unity 个人版许可证文件 .ulf 的全文
+#   UNITY_EMAIL     —— Unity 账号邮箱
+#   UNITY_PASSWORD  —— Unity 账号密码
+# 产物：跑完在本次运行页面底部 Artifacts 下载「末日求生-apk」
+# ============================================================
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Build APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildMethod: CiBuild.BuildAndroid
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: 末日求生-apk
+          path: Build
+          if-no-files-found: error

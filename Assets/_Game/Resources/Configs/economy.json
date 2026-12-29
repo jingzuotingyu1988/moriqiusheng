@@ -1,0 +1,376 @@
+{
+  "StartMoney": 500,
+  "QuestionCount": 5,
+  "Tier2MinCorrect": 3,
+  "Tier3MinCorrect": 5,
+  "TierBonusStep": 0.25,
+  "IdleAllowance": 30,
+  "SeniorityDaysPerRaise": 10,
+  "SeniorityRaiseRate": 0.1,
+  "SeniorityMaxBonus": 0.5,
+  "PriceDropPerUnit": 0.04,
+  "PriceFloor": 0.35,
+  "ArrearsSlackDays": 3,
+  "ArrearsLeaveDays": 6,
+  "ArrearsRiotDays": 9,
+  "SlackOutputFactor": 0.4,
+  "Shops": [],
+  "_note": "v24：按区域分行情。Regions 填了就用它，Shops 只当兜底。半成品（part_*）在两边都能卖，价随本地原料贵贱走。",
+  "Regions": [
+    {
+      "Id": "region_1",
+      "Name": "北岸废城",
+      "Produces": ["scrap", "plastic", "wire"],
+      "Needs": ["fuel", "battery", "wood"],
+      "Shops": [
+        {
+          "Id": "factory",
+          "Name": "废料厂",
+          "Desc": "城里缺金属，铁件电路板给价高",
+          "Offers": [
+            {
+              "ItemId": "scrap",
+              "Price": 3,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "wire",
+              "Price": 12,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "plastic",
+              "Price": 1,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "battery",
+              "Price": 8,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "part_metal",
+              "Price": 60,
+              "Sells": true,
+              "Stock": 8
+            },
+            {
+              "ItemId": "part_circuit",
+              "Price": 120,
+              "Sells": true,
+              "Stock": 4
+            }
+          ]
+        },
+        {
+          "Id": "restaurant",
+          "Name": "大锅饭馆",
+          "Desc": "罐头多得卖不动，压价收",
+          "Offers": [
+            {
+              "ItemId": "canned_food",
+              "Price": 15,
+              "Sells": true,
+              "Stock": 20
+            },
+            {
+              "ItemId": "water",
+              "Price": 8,
+              "Sells": true,
+              "Stock": 20
+            },
+            {
+              "ItemId": "pill",
+              "Price": 15,
+              "Sells": false,
+              "Stock": 0
+            }
+          ]
+        },
+        {
+          "Id": "store",
+          "Name": "杂货铺",
+          "Desc": "布和木头遍地都是，不值钱",
+          "Offers": [
+            {
+              "ItemId": "cloth",
+              "Price": 1,
+              "Sells": true,
+              "Stock": 15
+            },
+            {
+              "ItemId": "wood",
+              "Price": 6,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "bandage",
+              "Price": 5,
+              "Sells": true,
+              "Stock": 10
+            },
+            {
+              "ItemId": "part_wood",
+              "Price": 40,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "part_cloth",
+              "Price": 12,
+              "Sells": false,
+              "Stock": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "region_2",
+      "Name": "南岭矿镇",
+      "Shops": [
+        {
+          "Id": "factory",
+          "Name": "废料厂",
+          "Desc": "矿上料多，铁片塑料给不上价",
+          "Offers": [
+            {
+              "ItemId": "scrap",
+              "Price": 2,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "wire",
+              "Price": 8,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "plastic",
+              "Price": 1,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "battery",
+              "Price": 6,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "part_metal",
+              "Price": 50,
+              "Sells": true,
+              "Stock": 8
+            },
+            {
+              "ItemId": "part_circuit",
+              "Price": 100,
+              "Sells": true,
+              "Stock": 4
+            }
+          ]
+        },
+        {
+          "Id": "restaurant",
+          "Name": "大锅饭馆",
+          "Desc": "矿镇没地种，吃的都得外面运进来",
+          "Offers": [
+            {
+              "ItemId": "canned_food",
+              "Price": 20,
+              "Sells": true,
+              "Stock": 20
+            },
+            {
+              "ItemId": "water",
+              "Price": 12,
+              "Sells": true,
+              "Stock": 20
+            },
+            {
+              "ItemId": "pill",
+              "Price": 18,
+              "Sells": false,
+              "Stock": 0
+            }
+          ]
+        },
+        {
+          "Id": "store",
+          "Name": "杂货铺",
+          "Desc": "缺布缺木，家具料给得起价",
+          "Offers": [
+            {
+              "ItemId": "cloth",
+              "Price": 2,
+              "Sells": true,
+              "Stock": 15
+            },
+            {
+              "ItemId": "wood",
+              "Price": 7,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "bandage",
+              "Price": 7,
+              "Sells": true,
+              "Stock": 10
+            },
+            {
+              "ItemId": "part_wood",
+              "Price": 48,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "part_cloth",
+              "Price": 14,
+              "Sells": false,
+              "Stock": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Quiz": [
+    {
+      "Tag": "factory",
+      "Q": "车间里最怕哪种情况？",
+      "A": "漏电和明火",
+      "B": "地面有油",
+      "C": "机器太安静",
+      "Answer": 0
+    },
+    {
+      "Tag": "factory",
+      "Q": "铁片 3 元一个，卖 7 个收多少？",
+      "A": "18 元",
+      "B": "21 元",
+      "C": "24 元",
+      "Answer": 1
+    },
+    {
+      "Tag": "factory",
+      "Q": "电线的铜芯断了，正确的接法是？",
+      "A": "拿布条缠上",
+      "B": "直接拧在一起不包",
+      "C": "剥皮拧紧再用胶布包好",
+      "Answer": 2
+    },
+    {
+      "Tag": "factory",
+      "Q": "塑料件受热会怎样？",
+      "A": "变形软化",
+      "B": "变硬",
+      "C": "没变化",
+      "Answer": 0
+    },
+    {
+      "Tag": "factory",
+      "Q": "上工第一件事是？",
+      "A": "先领工具",
+      "B": "检查设备断电挂牌",
+      "C": "找地方坐下",
+      "Answer": 1
+    },
+    {
+      "Tag": "factory",
+      "Q": "搬重物时应该？",
+      "A": "弯腰用背扛",
+      "B": "屈膝贴近身体再起",
+      "C": "单手拎",
+      "Answer": 1
+    },
+    {
+      "Tag": "restaurant",
+      "Q": "后厨最容易出事的是？",
+      "A": "生熟混放",
+      "B": "菜切得不好看",
+      "C": "碗筷摆歪",
+      "Answer": 0
+    },
+    {
+      "Tag": "restaurant",
+      "Q": "罐头开了没吃完，应该？",
+      "A": "常温放着",
+      "B": "盖好放冷处，尽快吃完",
+      "C": "倒回罐头里",
+      "Answer": 1
+    },
+    {
+      "Tag": "restaurant",
+      "Q": "净水不够时先保证谁喝？",
+      "A": "老板",
+      "B": "客人",
+      "C": "干活的人和病人",
+      "Answer": 2
+    },
+    {
+      "Tag": "restaurant",
+      "Q": "米饭夹生最常见的原因是？",
+      "A": "水太少或火太急",
+      "B": "锅太小",
+      "C": "米太新",
+      "Answer": 0
+    },
+    {
+      "Tag": "restaurant",
+      "Q": "刀用完正确的做法是？",
+      "A": "泡在水池里",
+      "B": "擦干归位刀刃朝内",
+      "C": "随手放案板边",
+      "Answer": 1
+    },
+    {
+      "Tag": "shop",
+      "Q": "铁片 3 元一个，卖 7 个收多少？",
+      "A": "18 元",
+      "B": "21 元",
+      "C": "24 元",
+      "Answer": 1
+    },
+    {
+      "Tag": "shop",
+      "Q": "客人给 100 元买 3 个罐头（每个 15 元），该找多少？",
+      "A": "45 元",
+      "B": "55 元",
+      "C": "65 元",
+      "Answer": 1
+    },
+    {
+      "Tag": "shop",
+      "Q": "账上少了 60 元，最该先查什么？",
+      "A": "昨天的进货单和找零",
+      "B": "天气",
+      "C": "货架颜色",
+      "Answer": 0
+    },
+    {
+      "Tag": "shop",
+      "Q": "东西卖得越快，通常说明？",
+      "A": "定价太低",
+      "B": "货不好",
+      "C": "店太偏",
+      "Answer": 0
+    },
+    {
+      "Tag": "shop",
+      "Q": "有人赊账，应该？",
+      "A": "口头答应就行",
+      "B": "记下名字、金额和日期",
+      "C": "让他自己记",
+      "Answer": 1
+    }
+  ],
+  "BuyMarkup": 1.6
+}

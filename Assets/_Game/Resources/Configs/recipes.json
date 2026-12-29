@@ -1,0 +1,128 @@
+{
+  "Recipes": [
+    {
+      "Id": "r_part_wood",
+      "Name": "木构件",
+      "Cost": [
+        {
+          "Id": "wood",
+          "Count": 4
+        }
+      ],
+      "OutputId": "part_wood",
+      "OutputCount": 2
+    },
+    {
+      "Id": "r_part_metal",
+      "Name": "铁件",
+      "Cost": [
+        {
+          "Id": "scrap",
+          "Count": 4
+        }
+      ],
+      "OutputId": "part_metal",
+      "OutputCount": 2
+    },
+    {
+      "Id": "r_part_cloth",
+      "Name": "布条",
+      "Cost": [
+        {
+          "Id": "cloth",
+          "Count": 3
+        }
+      ],
+      "OutputId": "part_cloth",
+      "OutputCount": 2
+    },
+    {
+      "Id": "r_part_circuit",
+      "Name": "电路板",
+      "Cost": [
+        {
+          "Id": "plastic",
+          "Count": 3
+        },
+        {
+          "Id": "wire",
+          "Count": 2
+        }
+      ],
+      "OutputId": "part_circuit",
+      "OutputCount": 2
+    },
+    {
+      "Id": "r_bandage",
+      "Name": "绷带",
+      "Cost": [
+        {
+          "Id": "part_cloth",
+          "Count": 1
+        }
+      ],
+      "OutputId": "bandage",
+      "OutputCount": 1
+    },
+    {
+      "Id": "r_axe",
+      "Name": "斧头",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 1
+        },
+        {
+          "Id": "part_metal",
+          "Count": 1
+        }
+      ],
+      "OutputId": "axe",
+      "OutputCount": 1
+    },
+    {
+      "Id": "r_flashlight",
+      "Name": "手电",
+      "Cost": [
+        {
+          "Id": "part_circuit",
+          "Count": 1
+        },
+        {
+          "Id": "part_metal",
+          "Count": 1
+        }
+      ],
+      "OutputId": "flashlight",
+      "OutputCount": 1
+    },
+    {
+      "Id": "r_smelt_iron",
+      "Name": "炼铁",
+      "Cost": [
+        {
+          "Id": "ore",
+          "Count": 2
+        },
+        {
+          "Id": "fuel",
+          "Count": 1
+        }
+      ],
+      "OutputId": "ingot",
+      "OutputCount": 1
+    },
+    {
+      "Id": "r_ingot_metal",
+      "Name": "打铁件",
+      "Cost": [
+        {
+          "Id": "ingot",
+          "Count": 1
+        }
+      ],
+      "OutputId": "part_metal",
+      "OutputCount": 2
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "ReferenceDaySeconds": 600,
+  "HungerPerMinute": 1.2,
+  "ThirstPerMinute": 1.6,
+  "StaminaPerMinute": 0.8,
+  "WarmthPerMinuteNight": 1.5,
+  "WarmthRecoverPerMinuteDay": 2.0,
+  "StaminaRecoverPerMinute": 60,
+  "FlashlightMaxCharge": 100,
+  "FlashlightDrainPerMinute": 4
+}

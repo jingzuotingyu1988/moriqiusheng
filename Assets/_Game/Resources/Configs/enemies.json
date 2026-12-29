@@ -1,0 +1,56 @@
+{
+  "Enemies": [
+    {
+      "Id": "biter",
+      "Name": "游荡者",
+      "Speed": 3.8,
+      "Damage": 8,
+      "AttackInterval": 1.5,
+      "DetectRange": 14,
+      "Weight": 3,
+      "Hp": 60,
+      "LootId": "scrap",
+      "LootCount": 1,
+      "LootChance": 0.7
+    },
+    {
+      "Id": "runner",
+      "Name": "疾行者",
+      "Speed": 5.6,
+      "Damage": 5,
+      "AttackInterval": 1.0,
+      "DetectRange": 18,
+      "Weight": 1,
+      "Hp": 40,
+      "LootId": "cloth",
+      "LootCount": 1,
+      "LootChance": 0.5
+    },
+    {
+      "Id": "brute",
+      "Name": "壮硕者",
+      "Speed": 2.9,
+      "Damage": 16,
+      "AttackInterval": 2.2,
+      "DetectRange": 16,
+      "Weight": 1,
+      "Hp": 140,
+      "LootId": "part_metal",
+      "LootCount": 1,
+      "LootChance": 0.35
+    },
+    {
+      "Id": "crawler",
+      "Name": "爬行者",
+      "Speed": 4.4,
+      "Damage": 4,
+      "AttackInterval": 0.9,
+      "DetectRange": 10,
+      "Weight": 2,
+      "Hp": 25,
+      "LootId": "plastic",
+      "LootCount": 2,
+      "LootChance": 0.5
+    }
+  ]
+}

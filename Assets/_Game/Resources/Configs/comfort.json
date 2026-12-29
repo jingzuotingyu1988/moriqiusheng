@@ -1,0 +1,11 @@
+{
+  "RestFatigueCut": 40.0,
+  "MealCost": 2,
+  "MealFatigueCut": 25.0,
+  "MealMorale": 6.0,
+  "RaiseBaseMoney": 60,
+  "RaisePerTier": 40,
+  "RaiseMorale": 12.0,
+  "RaiseCooldownDays": 3,
+  "DefaultMorale": 70.0
+}

@@ -1,0 +1,18 @@
+{
+  "Endgame": {
+    "Title": "撤离",
+    "LeaveName": "山口公路",
+    "VehicleIds": ["pickup", "truck"],
+    "FuelId": "fuel",
+    "NeedFuel": 60,
+    "FoodIds": ["canned_food", "veg"],
+    "NeedFood": 40,
+    "WaterId": "water",
+    "NeedWater": 40,
+    "NeedResidents": 3,
+    "NeedAvgMorale": 55,
+    "NeedCash": 3000,
+    "NeedGoalsDone": 12,
+    "RequireFleetServiced": true
+  }
+}

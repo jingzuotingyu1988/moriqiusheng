@@ -1,0 +1,7 @@
+{
+  "PerWorkDay": 12.0,
+  "IdleRecover": 18.0,
+  "LowThreshold": 60.0,
+  "MinEfficiency": 0.55,
+  "RestRecover": 35.0
+}

@@ -1,0 +1,694 @@
+{
+  "Spots": [
+    {
+      "Id": "residential",
+      "Name": "废弃居民楼",
+      "Entries": [
+        {
+          "ItemId": "wood",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.85
+        },
+        {
+          "ItemId": "cloth",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.7
+        },
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "pill",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        },
+        {
+          "ItemId": "crowbar",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.06
+        },
+        {
+          "ItemId": "book_storage",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        },
+        {
+          "ItemId": "seed",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        }
+      ]
+    },
+    {
+      "Id": "supermarket",
+      "Name": "超市仓库",
+      "Entries": [
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.8
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.7
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "bandage",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "book_ration",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        },
+        {
+          "ItemId": "seed",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        }
+      ]
+    },
+    {
+      "Id": "construction",
+      "Name": "工地车库",
+      "Entries": [
+        {
+          "ItemId": "scrap",
+          "Min": 1,
+          "Max": 4,
+          "Chance": 0.85
+        },
+        {
+          "ItemId": "wire",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.55
+        },
+        {
+          "ItemId": "wood",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "axe",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.3
+        }
+      ]
+    },
+    {
+      "Id": "danger",
+      "Name": "病害点",
+      "Entries": [
+        {
+          "ItemId": "scrap",
+          "Min": 2,
+          "Max": 5,
+          "Chance": 0.9
+        },
+        {
+          "ItemId": "pill",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "flashlight",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "axe",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "book_storage",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "book_ration",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
+        }
+      ]
+    },
+    {
+      "Id": "mine_shaft",
+      "Name": "矿洞废井",
+      "Entries": [
+        {
+          "ItemId": "scrap",
+          "Min": 1,
+          "Max": 4,
+          "Chance": 0.95
+        },
+        {
+          "ItemId": "wire",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "pill",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        }
+      ]
+    },
+    {
+      "Id": "textile",
+      "Name": "布厂仓库",
+      "Entries": [
+        {
+          "ItemId": "cloth",
+          "Min": 2,
+          "Max": 4,
+          "Chance": 0.9
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "bandage",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "seed",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        }
+      ]
+    },
+    {
+      "Id": "garage",
+      "Name": "废车场",
+      "Entries": [
+        {
+          "ItemId": "scrap",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.75
+        },
+        {
+          "ItemId": "wire",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "axe",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.06
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.06
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.45
+        }
+      ]
+    },
+    {
+      "Id": "corner_shop",
+      "Name": "街角小卖部",
+      "Entries": [
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.55
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "bandage",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "book_ration",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.06
+        },
+        {
+          "ItemId": "seed",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        }
+      ]
+    },
+    {
+      "Id": "school",
+      "Name": "子弟小学",
+      "Entries": [
+        {
+          "ItemId": "cloth",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "wood",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "book_storage",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
+        },
+        {
+          "ItemId": "seed",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "crowbar",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        }
+      ]
+    },
+    {
+      "Id": "bus_stop",
+      "Name": "公交调度站",
+      "Entries": [
+        {
+          "ItemId": "scrap",
+          "Min": 2,
+          "Max": 4,
+          "Chance": 0.8
+        },
+        {
+          "ItemId": "wire",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "part_metal",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        }
+      ]
+    },
+    {
+      "Id": "police",
+      "Name": "派出所",
+      "Entries": [
+        {
+          "ItemId": "part_metal",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "pill",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "bandage",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "crowbar",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        },
+        {
+          "ItemId": "axe",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.08
+        }
+      ]
+    },
+    {
+      "Id": "substation",
+      "Name": "变电站",
+      "Entries": [
+        {
+          "ItemId": "wire",
+          "Min": 2,
+          "Max": 4,
+          "Chance": 0.8
+        },
+        {
+          "ItemId": "part_circuit",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.6
+        },
+        {
+          "ItemId": "plastic",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "part_metal",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
+        }
+      ]
+    },
+    {
+      "Id": "city_hall",
+      "Name": "市政大楼",
+      "Entries": [
+        {
+          "ItemId": "part_circuit",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "pill",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.3
+        },
+        {
+          "ItemId": "book_storage",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "book_ration",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.4
+        },
+        {
+          "ItemId": "cloth",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.4
+        }
+      ]
+    },
+    {
+      "Id": "wharf",
+      "Name": "码头仓库",
+      "Entries": [
+        {
+          "ItemId": "fuel",
+          "Min": 1,
+          "Max": 3,
+          "Chance": 0.65
+        },
+        {
+          "ItemId": "part_metal",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.45
+        },
+        {
+          "ItemId": "wood",
+          "Min": 2,
+          "Max": 4,
+          "Chance": 0.7
+        },
+        {
+          "ItemId": "canned_food",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "part_wood",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        }
+      ]
+    },
+    {
+      "Id": "hospital",
+      "Name": "市立医院",
+      "Entries": [
+        {
+          "ItemId": "pill",
+          "Min": 2,
+          "Max": 4,
+          "Chance": 0.75
+        },
+        {
+          "ItemId": "bandage",
+          "Min": 2,
+          "Max": 3,
+          "Chance": 0.7
+        },
+        {
+          "ItemId": "cloth",
+          "Min": 2,
+          "Max": 3,
+          "Chance": 0.5
+        },
+        {
+          "ItemId": "part_circuit",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "battery",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.35
+        },
+        {
+          "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
+        }
+      ]
+    }
+  ]
+}

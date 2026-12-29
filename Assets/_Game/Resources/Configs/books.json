@@ -1,0 +1,25 @@
+{
+  "Books": [
+    {
+      "Id": "book_storage",
+      "Name": "仓储管理",
+      "Modifier": "storage",
+      "Value": 0.5,
+      "FragmentNeeded": 3
+    },
+    {
+      "Id": "book_ration",
+      "Name": "配给制度",
+      "Modifier": "food",
+      "Value": -0.2,
+      "FragmentNeeded": 3
+    },
+    {
+      "Id": "book_engineer",
+      "Name": "简易工程",
+      "Modifier": "build",
+      "Value": -0.2,
+      "FragmentNeeded": 3
+    }
+  ]
+}

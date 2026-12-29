@@ -1,0 +1,215 @@
+{
+  "Items": [
+    {
+      "Id": "wood",
+      "Name": "木板",
+      "Category": "material",
+      "Weight": 1.0,
+      "Volume": 1.7
+    },
+    {
+      "Id": "scrap",
+      "Name": "铁片",
+      "Category": "material",
+      "Weight": 1.5,
+      "Volume": 0.5
+    },
+    {
+      "Id": "cloth",
+      "Name": "布料",
+      "Category": "material",
+      "Weight": 0.5,
+      "Volume": 1.5
+    },
+    {
+      "Id": "plastic",
+      "Name": "塑料",
+      "Category": "material",
+      "Weight": 0.4,
+      "Volume": 0.6
+    },
+    {
+      "Id": "wire",
+      "Name": "电线",
+      "Category": "material",
+      "Weight": 0.3,
+      "Volume": 0.2
+    },
+    {
+      "Id": "canned_food",
+      "Name": "罐头",
+      "Category": "consume",
+      "Weight": 0.8,
+      "HungerRestore": 35,
+      "Volume": 0.5
+    },
+    {
+      "Id": "water",
+      "Name": "净水",
+      "Category": "consume",
+      "Weight": 1.0,
+      "ThirstRestore": 40,
+      "Volume": 1.0
+    },
+    {
+      "Id": "pill",
+      "Name": "药片",
+      "Category": "consume",
+      "Weight": 0.1,
+      "HealthRestore": 15,
+      "InfectionCure": 30,
+      "Volume": 0.1,
+      "FeverCure": 30
+    },
+    {
+      "Id": "bandage",
+      "Name": "绷带",
+      "Category": "consume",
+      "Weight": 0.2,
+      "WoundCure": 45,
+      "InfectionCure": 10,
+      "Volume": 0.4
+    },
+    {
+      "Id": "crowbar",
+      "Name": "撬棍",
+      "Category": "tool",
+      "Weight": 2.5,
+      "Damage": 18,
+      "Volume": 1.2
+    },
+    {
+      "Id": "axe",
+      "Name": "斧头",
+      "Category": "tool",
+      "Weight": 3.0,
+      "Damage": 26,
+      "Volume": 1.5
+    },
+    {
+      "Id": "flashlight",
+      "Name": "手电",
+      "Category": "tool",
+      "Weight": 0.6,
+      "Volume": 0.8
+    },
+    {
+      "Id": "battery",
+      "Name": "电池",
+      "Category": "material",
+      "Weight": 0.1,
+      "Volume": 0.05
+    },
+    {
+      "Id": "book_storage",
+      "Name": "仓储管理（残页）",
+      "Category": "book",
+      "Weight": 0.2,
+      "Volume": 0.3
+    },
+    {
+      "Id": "book_ration",
+      "Name": "配给制度（残页）",
+      "Category": "book",
+      "Weight": 0.2,
+      "Volume": 0.3
+    },
+    {
+      "Id": "book_engineer",
+      "Name": "简易工程（残页）",
+      "Category": "book",
+      "Weight": 0.2,
+      "Volume": 0.3
+    },
+    {
+      "Id": "part_wood",
+      "Name": "木构件",
+      "Category": "part",
+      "Weight": 1.2,
+      "Damage": 0,
+      "Volume": 2.5
+    },
+    {
+      "Id": "part_metal",
+      "Name": "铁件",
+      "Category": "part",
+      "Weight": 1.6,
+      "Damage": 0,
+      "Volume": 0.6
+    },
+    {
+      "Id": "part_cloth",
+      "Name": "布条",
+      "Category": "part",
+      "Weight": 0.5,
+      "Damage": 0,
+      "Volume": 1.5
+    },
+    {
+      "Id": "part_circuit",
+      "Name": "电路板",
+      "Category": "part",
+      "Weight": 0.4,
+      "Damage": 0,
+      "Volume": 0.6
+    },
+    {
+      "Id": "seed",
+      "Name": "菜种",
+      "Category": "seed",
+      "Weight": 0.05,
+      "Damage": 0,
+      "Volume": 0.05
+    },
+    {
+      "Id": "veg",
+      "Name": "蔬菜",
+      "Category": "consume",
+      "Weight": 0.4,
+      "Damage": 0,
+      "HungerRestore": 20,
+      "Volume": 1.0
+    },
+    {
+      "Id": "fuel",
+      "Name": "燃料",
+      "Category": "material",
+      "Weight": 0.8,
+      "Volume": 1.0
+    },
+    {
+      "Id": "pistol",
+      "Name": "手枪",
+      "Category": "gun",
+      "Weight": 1.2,
+      "Volume": 1.0,
+      "Damage": 34.0,
+      "Range": 18.0,
+      "AmmoId": "ammo_9mm",
+      "FireInterval": 0.45
+    },
+    {
+      "Id": "ammo_9mm",
+      "Name": "9mm 子弹",
+      "Category": "material",
+      "Weight": 0.02,
+      "Volume": 0.02
+    },
+    {
+      "Id": "ore",
+      "Name": "铁矿石",
+      "Category": "material",
+      "Weight": 2.0,
+      "Damage": 0,
+      "Volume": 0.8
+    },
+    {
+      "Id": "ingot",
+      "Name": "铁锭",
+      "Category": "material",
+      "Weight": 1.0,
+      "Damage": 0,
+      "Volume": 0.4
+    }
+  ]
+}

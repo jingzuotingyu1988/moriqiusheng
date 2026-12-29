@@ -1,0 +1,558 @@
+{
+  "StartText": "车开出据点大门，铁皮门在身后合上。往西 500 公里是山口公路，四段路，没一段好走。",
+  "ArriveText": "山口公路的路牌已经在车灯里了。后座有人笑了一声，然后是整车的人都在笑。",
+  "Legs": [
+    {
+      "Title": "出城",
+      "Km": 125,
+      "Events": [
+        {
+          "Id": "checkpoint",
+          "Title": "出城的卡子",
+          "Text": "出城的路被一道路障拦着，几个人端着枪过来，敲了敲车窗：「过路费。」",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给 800 元",
+              "Money": 800,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "硬闯（40% 挨枪子）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.4,
+              "FailText": "一脚油门冲过去，雨刮被子弹打飞，后厢的货散了一地，只能掉头回据点补。",
+              "PenaltyItemId": "canned_food",
+              "PenaltyCount": 8,
+              "PenaltyMorale": 12,
+              "PenaltyDays": 2,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "toll_food",
+          "Title": "流民拦车要粮",
+          "Text": "一群流民横在路中间，说「留下点吃的，路就让你们过」。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给 6 份罐头",
+              "Money": 0,
+              "ItemId": "canned_food",
+              "ItemCount": 6,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "硬挤过去（35% 撞上人）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.35,
+              "FailText": "车头顶开人群冲了出去，后视镜里有人被撞倒。整车人谁都没说话，只能掉头。",
+              "PenaltyItemId": "canned_food",
+              "PenaltyCount": 6,
+              "PenaltyMorale": 10,
+              "PenaltyDays": 1,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "police",
+          "Title": "旧检查站查货",
+          "Text": "路边还立着检查站的牌子，两个人戴着袖章要开后备箱「登记」。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给 300 元登记费",
+              "Money": 300,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "把电路板藏座位下（30% 被翻出来）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.3,
+              "FailText": "那人翻了半天后备箱没找到，却蹲下来看了底盘。货被扣了，人也被赶回去。",
+              "PenaltyItemId": "part_circuit",
+              "PenaltyCount": 3,
+              "PenaltyMorale": 5,
+              "PenaltyDays": 1,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Title": "废城",
+      "Km": 125,
+      "Events": [
+        {
+          "Id": "broken_bridge",
+          "Title": "废城的断桥",
+          "Text": "高架桥塌了一半，剩下那条便道堆满了车壳。清障要料，绕路要油。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "用 4 件铁件清障",
+              "Money": 0,
+              "ItemId": "part_metal",
+              "ItemCount": 4,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "硬压过去（35% 陷车）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.35,
+              "FailText": "前轮陷进水泥碎块里，几个人推了半宿才拖出来，车底盘磕坏了，只能回去。",
+              "PenaltyItemId": "fuel",
+              "PenaltyCount": 6,
+              "PenaltyMorale": 8,
+              "PenaltyDays": 3,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "gang",
+          "Title": "加油站被人占了",
+          "Text": "油站里搭着棚子，五个人在烤肉。他们指了指罐子：「这油是我们的。」",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给 8 份罐头换路",
+              "Money": 0,
+              "ItemId": "canned_food",
+              "ItemCount": 8,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "抄家伙硬抢（45% 打不过）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.45,
+              "FailText": "动手才知道对方有猎枪。车上丢了两桶油，人挂了彩，只能撤。",
+              "PenaltyItemId": "fuel",
+              "PenaltyCount": 10,
+              "PenaltyMorale": 18,
+              "PenaltyDays": 2,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "night_prowl",
+          "Title": "夜里有人摸车",
+          "Text": "半夜车外有脚步声，围着车绕圈。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "守夜，烧 2 份油点灯",
+              "Money": 0,
+              "ItemId": "fuel",
+              "ItemCount": 2,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "不守，锁好车门睡觉（50% 被撬）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.5,
+              "FailText": "天亮发现后厢被撬开，没了一半口粮。谁都没睡好，只能掉头。",
+              "PenaltyItemId": "canned_food",
+              "PenaltyCount": 15,
+              "PenaltyMorale": 6,
+              "PenaltyDays": 1,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Title": "半路",
+      "Km": 125,
+      "Events": [
+        {
+          "Id": "gas_station",
+          "Title": "半路的加油站",
+          "Text": "路边有个废弃加油站，油罐还挂着牌子。抽油泵得先用油发动。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "花 3 份油抽油（能抽到 12 份）",
+              "Money": 0,
+              "ItemId": "fuel",
+              "ItemCount": 3,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "fuel",
+              "GainCount": 12,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "不冒险，直接走（30% 油不够）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.3,
+              "FailText": "油表见底，最后三十公里是靠推的。车停在半路上，只能等人来拖回据点。",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 15,
+              "PenaltyDays": 4,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "fever",
+          "Title": "车上有人发烧",
+          "Text": "一个人开始发抖，额头烫手。前面没有医院。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给药片，让他退烧",
+              "Money": 0,
+              "ItemId": "pill",
+              "ItemCount": 3,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "硬扛（40% 撑不住）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.4,
+              "FailText": "半夜烧到说胡话，只能掉头回据点找药。车里没人再说话。",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 12,
+              "PenaltyDays": 2,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "convoy",
+          "Title": "遇上别的车队",
+          "Text": "对面停着一辆改装车，司机摇下窗：「铁件换油，换不换？」",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "用 4 件铁件换 10 份油",
+              "Money": 0,
+              "ItemId": "part_metal",
+              "ItemCount": 4,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "fuel",
+              "GainCount": 10,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "不换，各走各的路",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Title": "最后一段",
+      "Km": 125,
+      "Events": [
+        {
+          "Id": "leave_us",
+          "Title": "最后一段，有人要下车",
+          "Text": "离山口还有一天路，副驾的人突然说停车——他看见路边有个还活着的村子。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": 55,
+          "Options": [
+            {
+              "Label": "给 500 元安抚 + 承诺带他回来",
+              "Money": 500,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "不管他，继续开（25% 有人跳车）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.25,
+              "FailText": "车没停，那人拉了手刹。车歪进沟里，天亮才拖出来——人心散了，只能先回去。",
+              "PenaltyItemId": "water",
+              "PenaltyCount": 10,
+              "PenaltyMorale": 20,
+              "PenaltyDays": 3,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "last_gate",
+          "Title": "山口前最后一道岗",
+          "Text": "最后二十公里，路被铁丝网和水泥墩拦住。岗亭里有人举着灯。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": -1,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "给 600 元过路",
+              "Money": 600,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "冲过去（35% 车被打坏）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.35,
+              "FailText": "灯一照，铁丝网后面响了一枪。轮胎漏了，水桶也被打穿，只能掉头。",
+              "PenaltyItemId": "water",
+              "PenaltyCount": 12,
+              "PenaltyMorale": 15,
+              "PenaltyDays": 2,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        },
+        {
+          "Id": "almost_dry",
+          "Title": "油快见底了",
+          "Text": "油表红得发亮，前面还有三十公里。车里东西太多，车重耗油。",
+          "Km": 125,
+          "MinFuel": -1,
+          "MaxFuel": 20,
+          "MinMorale": -1,
+          "MaxMorale": -1,
+          "Options": [
+            {
+              "Label": "扔 20 份口粮减重",
+              "Money": 0,
+              "ItemId": "canned_food",
+              "ItemCount": 20,
+              "FailChance": 0,
+              "FailText": "",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 0,
+              "PenaltyDays": 0,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 0,
+              "WearOnPass": 0
+            },
+            {
+              "Label": "硬撑到山口（50% 停在半路）",
+              "Money": 0,
+              "ItemId": "",
+              "ItemCount": 0,
+              "FailChance": 0.5,
+              "FailText": "车在离山口十公里的地方熄了。推了一夜没推动，天亮只能掉头。",
+              "PenaltyItemId": "",
+              "PenaltyCount": 0,
+              "PenaltyMorale": 10,
+              "PenaltyDays": 3,
+              "GainItemId": "",
+              "GainCount": 0,
+              "HeatOnPass": 2,
+              "WearOnPass": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
