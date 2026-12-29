@@ -52,9 +52,13 @@ namespace Game.View.Art
             {
                 _shaderTried = true;
                 _shader = Shader.Find("Standard");
+                // Unity 的 Material 没有无参构造：Standard 找不到时退回内置旧版漫反射，再兜底 Sprites/Default
+                if (_shader == null) _shader = Shader.Find("Legacy Shaders/Diffuse");
+                if (_shader == null) _shader = Shader.Find("Sprites/Default");
             }
 
-            m = _shader != null ? new Material(_shader) : new Material();
+            if (_shader == null) return null;   // 真找不到 shader 就不造，别让整场景报错
+            m = new Material(_shader);
             m.color = new Color(c.r, c.g, c.b, 1f);
             _cache[k] = m;
             return m;
