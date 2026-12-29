@@ -81,8 +81,8 @@ namespace Game.View
                 sz *= 1f + 0.06f * (level - 1);
             }
 
-            // v1.2.2：有确认建筑贴图就走贴图立牌；没图或贴图缺失照旧走 BuildingKit 老模型
-            string spritePath = SpritePathOf(id);
+            // v1.2.2：有确认建筑/设备贴图就走贴图立牌；没图或贴图缺失照旧走 BuildingKit 老模型
+            string spritePath = SpritePathOf(id, level);
             if (!string.IsNullOrEmpty(spritePath) && Resources.Load<Texture2D>(spritePath) != null)
             {
                 var spriteGo = SpawnBillboard(id, spritePath, x, z, sx, sy, sz, spriteParent);
@@ -95,14 +95,22 @@ namespace Game.View
             if (modelParent == null) _spawned.Add(go);
         }
 
-        /// <summary>有确认贴图的建筑 id → Resources 路径（不带扩展名）；没图返回空。</summary>
-        public static string SpritePathOf(string id)
+        /// <summary>有确认贴图的建筑/设备 id + 等级 → Resources 路径（不带扩展名）；没图返回空。</summary>
+        public static string SpritePathOf(string id, int level)
         {
             switch (id)
             {
                 case "bed": return "Art/Sprites/bed_floor_a";
+                case "stove": return level > 1 ? "Art/Sprites/device_stove_fixed" : "Art/Sprites/device_stove_broken";
+                case "water_collector": return level > 1 ? "Art/Sprites/device_bucket_fixed" : "Art/Sprites/device_bucket_broken";
                 default: return "";
             }
+        }
+
+        /// <summary>兼容只问 id 的旧调用（按 1 级算）。</summary>
+        public static string SpritePathOf(string id)
+        {
+            return SpritePathOf(id, 1);
         }
 
         GameObject SpawnBillboard(string id, string path, float x, float z,
@@ -124,6 +132,11 @@ namespace Game.View
             billboard.Height = Mathf.Max(sy, Mathf.Min(sx, sz));
             billboard.ResourcePath = path;
             vis.SetActive(true);
+
+            // 灶台走了贴图，夜里那盏暖色火光仍保留（与老模型一致）
+            if (id == "stove")
+                Game.View.Art.Atmosphere.AddWarmLight(root, new Vector3(0f, sy * 0.5f, -sz * 0.75f),
+                    Game.View.Art.Atmosphere.FireLightRange, Game.View.Art.Atmosphere.FireLightIntensity);
 
             root.AddComponent<Game.View.Art.DistanceCull>();
             return root;

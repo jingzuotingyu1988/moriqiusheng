@@ -23,6 +23,12 @@ namespace Game.View
         float _pendingKm;
         Vector3 _lastPos;
 
+        // v1.2.2：开车时人物立绘换成汽车贴图立牌；抛锚换破败图
+        GameObject _carGo;
+        Game.View.Art.BillboardSprite _carBillboard;
+        GameObject _playerVisual;
+        int _carState; // 0 隐藏，1 修好，2 破败
+
         void Awake()
         {
             _mover = GetComponent<PlayerMover>();
@@ -63,7 +69,59 @@ namespace Game.View
             }
             else RestoreWalk();
 
+            UpdateCarVisual(b);
             _lastPos = transform.position;
+        }
+
+        void UpdateCarVisual(GameBootstrap b)
+        {
+            if (_playerVisual == null)
+            {
+                for (int i = 0; i < transform.childCount; i++)
+                {
+                    Transform v = transform.GetChild(i);
+                    if (v != null && v.name == "Visual") { _playerVisual = v.gameObject; break; }
+                }
+            }
+
+            string vid = b.DriveNow != null ? b.DriveNow.VehicleId : "";
+            bool showCar = b.Driving && !string.IsNullOrEmpty(vid) && vid != "handcart";
+            if (!showCar)
+            {
+                if (_carState != 0 && _carGo != null) _carGo.SetActive(false);
+                _carState = 0;
+                if (_playerVisual != null && !_playerVisual.activeSelf) _playerVisual.SetActive(true);
+                return;
+            }
+
+            EnsureCarVisual();
+            if (_playerVisual != null && _playerVisual.activeSelf) _playerVisual.SetActive(false);
+            int state = b.DriveStuck ? 2 : 1;
+            if (_carState != state)
+            {
+                _carState = state;
+                if (!_carGo.activeSelf) _carGo.SetActive(true);
+                _carBillboard.Show(state == 2 ? "Art/Sprites/device_car_broken" : "Art/Sprites/device_car_fixed");
+            }
+        }
+
+        void EnsureCarVisual()
+        {
+            if (_carGo != null) return;
+            _carGo = new GameObject("CarVisual");
+            _carGo.SetActive(false);
+            _carGo.transform.SetParent(transform, false);
+            _carGo.transform.localPosition = new Vector3(0f, -0.9f, 0f);
+            _carBillboard = _carGo.AddComponent<Game.View.Art.BillboardSprite>();
+            _carBillboard.Height = 1.8f;
+            _carBillboard.ResourcePath = "Art/Sprites/device_car_fixed";
+        }
+
+        void OnDisable()
+        {
+            if (_carGo != null) _carGo.SetActive(false);
+            if (_playerVisual != null) _playerVisual.SetActive(true);
+            _carState = 0;
         }
 
         void ToggleCar(GameBootstrap b)
