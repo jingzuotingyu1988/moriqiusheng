@@ -149,16 +149,14 @@ namespace Game.View
             _player.AddComponent<PlayerShoot>();   // v1.0.2 按 Q 开枪
             _player.AddComponent<PlayerFlashlight>();
 
-            // v1.2.0：六段人形（头/身/两臂/两腿），不再用胶囊；脚底对齐胶囊底
+            // v1.2.0 B2：玩家改三态立牌（脏破 / 洗净·仍破 / 完好干净），脚底对齐胶囊底；同伴仍用六段人形
             var visual = new GameObject("Visual");
             visual.transform.SetParent(_player.transform, false);
             visual.transform.localPosition = new Vector3(0f, -0.9f, 0f);
 
-            var rig = new Game.View.Art.HumanRig();
-            rig.Build(visual.transform, Game.View.Art.OutfitKit.Player(), 1f);
-
-            var driver = visual.AddComponent<Game.View.Art.HumanRigDriver>();
-            driver.Rig = rig;
+            var billboard = visual.AddComponent<Game.View.Art.BillboardSprite>();
+            billboard.Height = 1.8f;
+            billboard.BindPlayerLook();
 
             _playerRoot = _player.transform;
         }
