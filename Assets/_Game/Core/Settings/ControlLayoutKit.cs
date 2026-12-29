@@ -13,6 +13,11 @@ namespace Game.Core.Settings
         public const int SlotCount = 3;
         public const int KeyCount = 7;
 
+        // v1.2.7 I4：传统 / 精简两档操作模式
+        public const int ModeTraditional = 0;
+        public const int ModeCompact = 1;
+        public const int ModeCount = 2;
+
         public const float MinScale = 0.8f;
         public const float MaxScale = 1.5f;
         public const float ScaleStep = 0.1f;
@@ -31,6 +36,9 @@ namespace Game.Core.Settings
         // 默认直径 = 基准触摸尺寸的倍数（v1.2.7 I2）
         static readonly float[] BaseDiam = { 1.55f, 1.10f, 1.10f, 0.95f, 1.00f, 0.92f, 0.92f };
 
+        // 精简模式隐藏的低频键：退 / 车 / 手电（包是开面板的必需入口，保留）
+        static readonly bool[] CompactHidden = { false, false, false, true, false, true, true };
+
         public struct KeyLayout
         {
             public float X;      // 0~1，屏幕宽比例，左下原点
@@ -41,8 +49,10 @@ namespace Game.Core.Settings
 
         static KeyLayout[][] _slots;
         static int _activeSlot;
+        static int _mode;
 
         const string PrefActive = "dg.ctl.active";
+        const string PrefMode = "dg.ctl.mode";
         const string PrefPrefix = "dg.ctl.";
 
         public static int IndexOf(string id)
@@ -68,6 +78,42 @@ namespace Game.Core.Settings
         public static int ActiveSlot
         {
             get { EnsureLoaded(); return _activeSlot; }
+        }
+
+        public static int Mode
+        {
+            get { EnsureLoaded(); return _mode; }
+        }
+
+        public static int ClampMode(int mode)
+        {
+            return mode <= ModeTraditional ? ModeTraditional : ModeCompact;
+        }
+
+        public static string ModeName(int mode)
+        {
+            return ClampMode(mode) == ModeCompact ? "精简" : "传统";
+        }
+
+        public static void SetMode(int mode)
+        {
+            EnsureLoaded();
+            _mode = ClampMode(mode);
+            PlayerPrefs.SetInt(PrefMode, _mode);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>这个键在精简模式下是否隐藏（退 / 车 / 手电）。</summary>
+        public static bool IsHiddenInCompact(int index)
+        {
+            return CompactHidden[ClampIndex(index)];
+        }
+
+        /// <summary>当前操作模式下这个键是否显示。</summary>
+        public static bool Visible(int index)
+        {
+            EnsureLoaded();
+            return _mode == ModeTraditional || !CompactHidden[ClampIndex(index)];
         }
 
         public static void SetActiveSlot(int slot)
@@ -151,6 +197,7 @@ namespace Game.Core.Settings
         {
             if (_slots != null) return;
             _activeSlot = ClampSlot(PlayerPrefs.GetInt(PrefActive, 0));
+            _mode = ClampMode(PlayerPrefs.GetInt(PrefMode, ModeTraditional));
             _slots = new KeyLayout[SlotCount][];
             for (int s = 0; s < SlotCount; s++)
             {

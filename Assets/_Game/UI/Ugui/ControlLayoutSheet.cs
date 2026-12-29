@@ -206,9 +206,9 @@ namespace Game.UI
             UiKit.At(alphaUp.GetComponent<RectTransform>(), 1156f, 494f, 208f, 92f);
 
             var tip = UiKit.Label(_body, "Tip",
-                "玩法说明\n· 直接拖舞台里的键，或先点下方小键选中\n· 大小范围 80%–150%，不透明度 30%–100%\n· 3 套方案各自保存，切换方案立即应用",
+                "玩法说明\n· 直接拖舞台里的键，或先点下方小键选中\n· 大小范围 80%–150%，不透明度 30%–100%\n· 3 套方案各自保存，切换方案立即应用\n· 精简模式会隐藏退 / 车 / 手电（设置里切换）",
                 19, new Color(0.55f, 0.58f, 0.62f, 1f), TextAnchor.UpperLeft);
-            UiKit.At(tip.rectTransform, 936f, 612f, 428f, 180f);
+            UiKit.At(tip.rectTransform, 936f, 606f, 428f, 200f);
 
             _footerText = UiKit.Label(_body, "FooterText", "当前方案：方案 1　已自动保存", 20,
                 new Color(0.58f, 0.60f, 0.63f, 1f), TextAnchor.MiddleLeft);

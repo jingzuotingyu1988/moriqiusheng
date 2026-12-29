@@ -525,6 +525,12 @@ namespace Game.UI
         void PlaceControl(int index, Button btn, int w, int h, float touch)
         {
             if (btn == null) return;
+
+            // v1.2.7 I4：精简模式隐藏低频键（退 / 车 / 手电）
+            bool show = ControlLayoutKit.Visible(index);
+            if (btn.gameObject.activeSelf != show) btn.gameObject.SetActive(show);
+            if (!show) return;
+
             ControlLayoutKit.KeyLayout v = ControlLayoutKit.GetActive(index);
             float dia = ControlLayoutKit.BaseDiameter(index) * touch * v.Scale;
             float half = dia * 0.5f;

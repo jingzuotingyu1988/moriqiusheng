@@ -8,6 +8,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using Game.Core.Bootstrap;
+using Game.Core.Settings;
 using Game.Sim.Time;
 using Game.UI.Ugui;
 
@@ -80,11 +81,11 @@ namespace Game.UI
             dim.raycastTarget = true;      // 挡住底下一切点击
 
             var card = UiKit.Box(_layer, "Card", new Color(0.10f, 0.11f, 0.13f, 1f));
-            UiKit.At(card.rectTransform, 340f, 130f, 1240f, 820f);
+            UiKit.At(card.rectTransform, 340f, 90f, 1240f, 900f);
             card.raycastTarget = true;
 
             _body = UiKit.Node("Body", card.transform);
-            UiKit.At(_body, 0f, 0f, 1240f, 820f);
+            UiKit.At(_body, 0f, 0f, 1240f, 900f);
 
             _layer.gameObject.SetActive(false);
         }
@@ -184,19 +185,42 @@ namespace Game.UI
                 });
             }
 
-            // ⑤ 激活码（免费版显示"无需激活"，收费版显示状态）
+            // ⑤ v1.2.7 I4：传统 / 精简两档操作模式
+            int mode = ControlLayoutKit.Mode;
+            Row(650f, "操作模式", ControlLayoutKit.ModeName(mode));
+            Pick(290f, 650f, 200f, "传统", mode == ControlLayoutKit.ModeTraditional, delegate
+            {
+                ControlLayoutKit.SetMode(ControlLayoutKit.ModeTraditional);
+                ControlLayoutKit.Save();
+                MobileShell.ApplyLayout();
+                ToastLog.Push("操作模式：传统（显示全部按键）");
+                Redraw();
+            });
+            Pick(510f, 650f, 200f, "精简", mode == ControlLayoutKit.ModeCompact, delegate
+            {
+                ControlLayoutKit.SetMode(ControlLayoutKit.ModeCompact);
+                ControlLayoutKit.Save();
+                MobileShell.ApplyLayout();
+                ToastLog.Push("操作模式：精简（隐藏退 / 车 / 手电）");
+                Redraw();
+            });
+            var modeHint = UiKit.Label(_body, "ModeHint", "传统：显示全部按键\n精简：隐藏退 / 车 / 手电", 18,
+                new Color(0.55f, 0.58f, 0.62f, 1f), TextAnchor.UpperLeft);
+            UiKit.At(modeHint.rectTransform, 730f, 668f, 470f, 80f);
+
+            // ⑥ 激活码（免费版显示"无需激活"，收费版显示状态）
             var lic = UiKit.Btn(_body, "Lic", "激活码", new Color(0.20f, 0.24f, 0.30f, 1f), UiTheme.Text, 28,
                 delegate { LicenseSheet.Toggle(); });
-            UiKit.At(lic.GetComponent<RectTransform>(), 34f, 690f, 240f, 100f);
+            UiKit.At(lic.GetComponent<RectTransform>(), 34f, 770f, 240f, 100f);
 
             var licState = UiKit.Label(_body, "LicState", Game.Core.Licensing.StartupGate.StatusText, 20,
                 new Color(0.50f, 0.54f, 0.56f, 1f), TextAnchor.MiddleLeft);
-            UiKit.At(licState.rectTransform, 290f, 712f, 540f, 56f);
+            UiKit.At(licState.rectTransform, 290f, 792f, 540f, 56f);
 
             // 关闭
             var close = UiKit.Btn(_body, "Close", "关 闭", new Color(0.22f, 0.28f, 0.34f, 1f), UiTheme.Text, 30,
                 delegate { Hide(); });
-            UiKit.At(close.GetComponent<RectTransform>(), 870f, 690f, 330f, 100f);
+            UiKit.At(close.GetComponent<RectTransform>(), 870f, 770f, 330f, 100f);
         }
 
         void Row(float y, string label, string value)
