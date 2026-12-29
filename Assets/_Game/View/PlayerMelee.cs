@@ -9,6 +9,8 @@ using Game.Control;
 using Game.Core.Bootstrap;
 using Game.Core.Config;
 using Game.Core.Events;
+using Game.Core.Settings;
+using Game.UI;
 
 namespace Game.View
 {
@@ -27,6 +29,7 @@ namespace Game.View
         public float ConeDegrees = 110f;
 
         float _cd;
+        UiRoot _uiRoot;
 
         void Update()
         {
@@ -35,11 +38,16 @@ namespace Game.View
             if (b.Clock.Paused || b.Player.IsDead) return;
 
             if (_cd > 0f) _cd -= Time.deltaTime;
-            if (!InputReader.AttackDown || _cd > 0f) return;
+            if (_cd > 0f) return;
+
+            bool pressed = InputReader.AttackDown;
+            bool auto = !pressed && CombatSettingsKit.AutoAttack && !OverlayOpen() && HasTargetInRange();
+            if (!pressed && !auto) return;
 
             if (b.Player.Stamina < StaminaCost)
             {
-                EventBus.Publish(new ToastEvent("没力气了，先歇一下"));
+                // 自动挥没力气时静默等待，不刷屏
+                if (pressed) EventBus.Publish(new ToastEvent("没力气了，先歇一下"));
                 return;
             }
 
@@ -60,6 +68,45 @@ namespace Game.View
             }
         }
 
+        /// <summary>打开背包/设置/自定义按键时自动攻击先停手，避免在界面里空耗体力。</summary>
+        bool OverlayOpen()
+        {
+            if (SettingsSheet.Open || ControlLayoutSheet.Open || LicenseSheet.Open || CharacterCardSheet.Open) return true;
+            if (_uiRoot == null) _uiRoot = FindObjectOfType<UiRoot>();
+            return _uiRoot != null && _uiRoot.PanelOpen;
+        }
+
+        /// <summary>攻击范围（扇形）内是否还有活着的敌人。</summary>
+        bool HasTargetInRange()
+        {
+            EnemyView[] enemies = FindObjectsOfType<EnemyView>();
+            if (enemies == null || enemies.Length == 0) return false;
+
+            Vector3 origin = transform.position;
+            Vector3 forward = transform.forward;
+            float halfCos = Mathf.Cos(ConeDegrees * 0.5f * Mathf.PI / 180f);
+            for (int i = 0; i < enemies.Length; i++)
+                if (InAttackArea(enemies[i], origin, forward, halfCos)) return true;
+            return false;
+        }
+
+        bool InAttackArea(EnemyView e, Vector3 origin, Vector3 forward, float halfCos)
+        {
+            if (e == null || e.Hp <= 0f) return false;
+
+            Vector3 to = e.transform.position - origin;
+            to.y = 0f;
+            float dist = to.magnitude;
+            if (dist > Range) return false;
+
+            if (dist > 0.05f)
+            {
+                float dot = Vector3.Dot(forward.normalized, to.normalized);
+                if (dot < halfCos) return false;      // 背后的不打
+            }
+            return true;
+        }
+
         /// 扇形范围内所有敌人各挨一下，返回命中数量
         int Strike(float damage)
         {
@@ -74,19 +121,7 @@ namespace Game.View
             for (int i = 0; i < enemies.Length; i++)
             {
                 EnemyView e = enemies[i];
-                if (e == null) continue;
-
-                Vector3 to = e.transform.position - origin;
-                to.y = 0f;
-                float dist = to.magnitude;
-                if (dist > Range) continue;
-
-                if (dist > 0.05f)
-                {
-                    float dot = Vector3.Dot(forward.normalized, to.normalized);
-                    if (dot < halfCos) continue;      // 背后的不打
-                }
-
+                if (!InAttackArea(e, origin, forward, halfCos)) continue;
                 e.TakeDamage(damage);
                 count++;
             }

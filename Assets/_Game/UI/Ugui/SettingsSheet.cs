@@ -81,11 +81,11 @@ namespace Game.UI
             dim.raycastTarget = true;      // 挡住底下一切点击
 
             var card = UiKit.Box(_layer, "Card", new Color(0.10f, 0.11f, 0.13f, 1f));
-            UiKit.At(card.rectTransform, 340f, 90f, 1240f, 900f);
+            UiKit.At(card.rectTransform, 340f, 70f, 1240f, 940f);
             card.raycastTarget = true;
 
             _body = UiKit.Node("Body", card.transform);
-            UiKit.At(_body, 0f, 0f, 1240f, 900f);
+            UiKit.At(_body, 0f, 0f, 1240f, 940f);
 
             _layer.gameObject.SetActive(false);
         }
@@ -106,12 +106,12 @@ namespace Game.UI
             UiKit.At(hint.rectTransform, 640f, 30f, 566f, 48f);
 
             // ① 一天多长
-            Row(120f, "一天多长", "现实 " + b.DayMinutes + " 分钟");
+            Row(100f, "一天多长", "现实 " + b.DayMinutes + " 分钟");
             for (int i = 0; i < DayLength.Options.Length; i++)
             {
                 int m = DayLength.Options[i];
                 bool on = m == b.DayMinutes;
-                Pick(290f + (182f) * i, 120f, 170f, m + " 分钟", on, delegate
+                Pick(290f + (182f) * i, 100f, 170f, m + " 分钟", on, delegate
                 {
                     b.SetDayMinutes(m);
                     Redraw();
@@ -120,13 +120,13 @@ namespace Game.UI
 
             // ② 主音量
             int volPct = Mathf.RoundToInt(b.MasterVolume * 100f);
-            Row(260f, "主音量", volPct + "%");
+            Row(220f, "主音量", volPct + "%");
             int[] vols = { 0, 25, 50, 75, 100 };
             for (int i = 0; i < vols.Length; i++)
             {
                 int v = vols[i];
                 bool on = Mathf.Abs(volPct - v) < 13;   // 就近高亮（0.8 → 75 也亮）
-                Pick(290f + 160f * i, 260f, 148f, v + "%", on, delegate
+                Pick(290f + 160f * i, 220f, 148f, v + "%", on, delegate
                 {
                     b.SetMasterVolume(v / 100f);
                     Redraw();
@@ -135,14 +135,14 @@ namespace Game.UI
 
             // ③ 摇杆大小
             float js = b.JoyScale;
-            Row(400f, "摇杆大小", js < 0.9f ? "小" : (js > 1.15f ? "大" : "中"));
+            Row(340f, "摇杆大小", js < 0.9f ? "小" : (js > 1.15f ? "大" : "中"));
             float[] scales = { 0.75f, 1.0f, 1.35f };
             string[] names = { "小", "中", "大" };
             for (int i = 0; i < scales.Length; i++)
             {
                 int idx = i;
                 bool on = Mathf.Abs(js - scales[i]) < 0.1f;
-                Pick(290f + 212f * i, 400f, 200f, names[i], on, delegate
+                Pick(290f + 212f * i, 340f, 200f, names[i], on, delegate
                 {
                     b.SetJoyScale(scales[idx]);
                     Redraw();
@@ -152,17 +152,17 @@ namespace Game.UI
             // v1.2.7 I3：自定义按键入口（3 套方案、拖动摆位、调大小透明度）
             var layoutBtn = UiKit.Btn(_body, "CustomLayout", "自定义按键", new Color(0.20f, 0.28f, 0.34f, 1f),
                 UiTheme.Text, 24, delegate { ControlLayoutSheet.Toggle(); });
-            UiKit.At(layoutBtn.GetComponent<RectTransform>(), 950f, 408f, 250f, 100f);
+            UiKit.At(layoutBtn.GetComponent<RectTransform>(), 950f, 348f, 250f, 100f);
 
             // ④ 自动存档
-            Row(540f, "每天自动存档", b.AutoSaveOn ? "开" : "关");
-            Pick(290f, 540f, 200f, "开", b.AutoSaveOn, delegate
+            Row(460f, "每天自动存档", b.AutoSaveOn ? "开" : "关");
+            Pick(290f, 460f, 200f, "开", b.AutoSaveOn, delegate
             {
                 b.AutoSaveOn = true;
                 ToastLog.Push("每天天亮自动存档：已开");
                 Redraw();
             });
-            Pick(510f, 540f, 200f, "关", !b.AutoSaveOn, delegate
+            Pick(510f, 460f, 200f, "关", !b.AutoSaveOn, delegate
             {
                 b.AutoSaveOn = false;
                 ToastLog.Push("自动存档已关，记得自己存");
@@ -171,13 +171,13 @@ namespace Game.UI
 
             // ⑥ v1.1.6 画质：低 / 中 / 高（跟自动存档同一行，右边空位）
             var qLabel = UiKit.Label(_body, "QualityLabel", "画质", 28, UiTheme.Text, TextAnchor.MiddleLeft);
-            UiKit.At(qLabel.rectTransform, 730f, 540f, 90f, 90f);
+            UiKit.At(qLabel.rectTransform, 730f, 460f, 90f, 90f);
             string[] qNames = { "低", "中", "高" };
             for (int i = 0; i < qNames.Length; i++)
             {
                 int tier = i;
                 bool on = b.QualityTier == i;
-                Pick(830f + 135f * i, 540f, 125f, qNames[i], on, delegate
+                Pick(830f + 135f * i, 460f, 125f, qNames[i], on, delegate
                 {
                     b.SetQualityTier(tier);
                     ToastLog.Push("画质已切到：" + qNames[tier]);
@@ -187,8 +187,8 @@ namespace Game.UI
 
             // ⑤ v1.2.7 I4：传统 / 精简两档操作模式
             int mode = ControlLayoutKit.Mode;
-            Row(650f, "操作模式", ControlLayoutKit.ModeName(mode));
-            Pick(290f, 650f, 200f, "传统", mode == ControlLayoutKit.ModeTraditional, delegate
+            Row(580f, "操作模式", ControlLayoutKit.ModeName(mode));
+            Pick(290f, 580f, 200f, "传统", mode == ControlLayoutKit.ModeTraditional, delegate
             {
                 ControlLayoutKit.SetMode(ControlLayoutKit.ModeTraditional);
                 ControlLayoutKit.Save();
@@ -196,7 +196,7 @@ namespace Game.UI
                 ToastLog.Push("操作模式：传统（显示全部按键）");
                 Redraw();
             });
-            Pick(510f, 650f, 200f, "精简", mode == ControlLayoutKit.ModeCompact, delegate
+            Pick(510f, 580f, 200f, "精简", mode == ControlLayoutKit.ModeCompact, delegate
             {
                 ControlLayoutKit.SetMode(ControlLayoutKit.ModeCompact);
                 ControlLayoutKit.Save();
@@ -206,21 +206,40 @@ namespace Game.UI
             });
             var modeHint = UiKit.Label(_body, "ModeHint", "传统：显示全部按键\n精简：隐藏退 / 车 / 手电", 18,
                 new Color(0.55f, 0.58f, 0.62f, 1f), TextAnchor.UpperLeft);
-            UiKit.At(modeHint.rectTransform, 730f, 668f, 470f, 80f);
+            UiKit.At(modeHint.rectTransform, 730f, 598f, 470f, 80f);
 
-            // ⑥ 激活码（免费版显示"无需激活"，收费版显示状态）
+            // ⑥ v1.2.7 I5：自动攻击（攻击范围内有怪自动挥）
+            bool autoAttack = CombatSettingsKit.AutoAttack;
+            Row(700f, "自动攻击", autoAttack ? "开" : "关");
+            Pick(290f, 700f, 200f, "开", autoAttack, delegate
+            {
+                CombatSettingsKit.AutoAttack = true;
+                ToastLog.Push("自动攻击：已开");
+                Redraw();
+            });
+            Pick(510f, 700f, 200f, "关", !autoAttack, delegate
+            {
+                CombatSettingsKit.AutoAttack = false;
+                ToastLog.Push("自动攻击：已关");
+                Redraw();
+            });
+            var autoHint = UiKit.Label(_body, "AutoHint", "开启后攻击范围内有怪自动挥击\n关掉则只能手动点攻击", 18,
+                new Color(0.55f, 0.58f, 0.62f, 1f), TextAnchor.UpperLeft);
+            UiKit.At(autoHint.rectTransform, 730f, 718f, 470f, 80f);
+
+            // ⑦ 激活码（免费版显示"无需激活"，收费版显示状态）
             var lic = UiKit.Btn(_body, "Lic", "激活码", new Color(0.20f, 0.24f, 0.30f, 1f), UiTheme.Text, 28,
                 delegate { LicenseSheet.Toggle(); });
-            UiKit.At(lic.GetComponent<RectTransform>(), 34f, 770f, 240f, 100f);
+            UiKit.At(lic.GetComponent<RectTransform>(), 34f, 820f, 240f, 100f);
 
             var licState = UiKit.Label(_body, "LicState", Game.Core.Licensing.StartupGate.StatusText, 20,
                 new Color(0.50f, 0.54f, 0.56f, 1f), TextAnchor.MiddleLeft);
-            UiKit.At(licState.rectTransform, 290f, 792f, 540f, 56f);
+            UiKit.At(licState.rectTransform, 290f, 842f, 540f, 56f);
 
             // 关闭
             var close = UiKit.Btn(_body, "Close", "关 闭", new Color(0.22f, 0.28f, 0.34f, 1f), UiTheme.Text, 30,
                 delegate { Hide(); });
-            UiKit.At(close.GetComponent<RectTransform>(), 870f, 770f, 330f, 100f);
+            UiKit.At(close.GetComponent<RectTransform>(), 870f, 820f, 330f, 100f);
         }
 
         void Row(float y, string label, string value)
