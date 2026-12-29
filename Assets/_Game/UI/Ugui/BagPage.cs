@@ -23,7 +23,8 @@ namespace Game.UI
             var sb = new System.Text.StringBuilder();
             sb.Append(_b.BagLevel).Append('/').Append(_b.Bag.CurrentWeight.ToString("0.0"))
               .Append('/').Append(_b.Bag.UsedSlots).Append('/').Append(_b.CartBuilt ? 1 : 0)
-              .Append(_b.CartOut ? 1 : 0).Append('|').Append(_root != null ? _root.SelectedItem : "").Append('|');
+              .Append(_b.CartOut ? 1 : 0).Append('|').Append(_b.Cash).Append('|')
+              .Append(_root != null ? _root.SelectedItem : "").Append('|');
             var items = _b.SortedBagItems();
             for (int i = 0; i < items.Count; i++)
                 sb.Append(items[i].Key).Append(':').Append(items[i].Value).Append(',');
@@ -171,6 +172,9 @@ namespace Game.UI
             var title = Txt(panel.transform, "物品详情", 26, UiTheme.Accent);
             UiKit.At(title.rectTransform, 16f, 10f, dw - 32f, 32f);
 
+            // v1.3.1 水B1：快捷买净水常驻按钮（不选物品也在）
+            DrawQuickBuy(panel.transform, dw, dh);
+
             string id = _root != null ? _root.SelectedItem : "";
             if (string.IsNullOrEmpty(id) || _b.Bag.Count(id) <= 0)
             {
@@ -255,6 +259,17 @@ namespace Game.UI
                 MarkDirty();
             }, 24);
             UiKit.At(dropAll.GetComponent<RectTransform>(), 24f + half, y, half, 120f);
+        }
+
+        void DrawQuickBuy(Transform parent, float dw, float dh)
+        {
+            int price = _b.QuickWaterPrice;
+            var btn = Btn(parent, "快捷买净水 " + price + " 元/份", new Color(0.16f, 0.34f, 0.42f, 1f), delegate
+            {
+                _b.QuickBuyWater();
+                MarkDirty();
+            }, 24);
+            UiKit.At(btn.GetComponent<RectTransform>(), 16f, dh - 116f, dw - 32f, 104f);
         }
 
         void LineAt(Transform parent, float w, string k, string v, ref float y, float h, int size, Color vc)

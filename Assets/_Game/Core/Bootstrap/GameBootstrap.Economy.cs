@@ -430,6 +430,49 @@ namespace Game.Core.Bootstrap
             return Market != null ? Market.BuyPriceOf(shopId, itemId) : 0;
         }
 
+        // v1.3.1 水B1：背包页快捷买净水（常驻按钮，一次 1 份，价格走 water.json）
+        public int QuickWaterPrice
+        {
+            get { return WaterCfg != null && WaterCfg.QuickBuyPrice > 0 ? WaterCfg.QuickBuyPrice : 30; }
+        }
+
+        public string QuickBuyWater()
+        {
+            if (Bag == null || Wallet == null) return "系统没起来，买不了";
+            string id = WaterCfg != null && !string.IsNullOrEmpty(WaterCfg.CleanWaterId)
+                ? WaterCfg.CleanWaterId : "water";
+            int price = QuickWaterPrice;
+
+            if (Wallet.Cash < price)
+            {
+                string msg = "钱不够：快捷买净水要 " + price + " 元（现有 " + Wallet.Cash + " 元）";
+                EventBus.Publish(new ToastEvent(msg));
+                return msg;
+            }
+
+            string why;
+            if (!Bag.CanAdd(id, 1, out why))
+            {
+                string msg = "背包满了，装不下净水：" + why;
+                EventBus.Publish(new ToastEvent(msg));
+                return msg;
+            }
+
+            Wallet.Cash -= price;
+            if (!Bag.TryAdd(id, 1))
+            {
+                Wallet.Cash += price;
+                string msg = "没买成，钱已退回";
+                EventBus.Publish(new ToastEvent(msg));
+                return msg;
+            }
+
+            RefreshBagCapacity();
+            string ok = "快捷买净水：花 " + price + " 元，净水 +1";
+            EventBus.Publish(new ToastEvent(ok));
+            return ok;
+        }
+
         public int BuyFromShop(string shopId, string itemId, int count)
         {
             if (Market == null || Wallet == null) return 0;
