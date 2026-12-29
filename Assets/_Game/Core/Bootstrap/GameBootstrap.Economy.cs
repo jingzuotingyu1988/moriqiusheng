@@ -143,6 +143,26 @@ namespace Game.Core.Bootstrap
         }
 
 
+        // v1.2.4 F2 开局小包：2 天口粮、2 天净水、撬棍×1，以及木构件/铁件/布条三张基础配方的材料
+        public const int StarterCannedFood = 2;
+        public const int StarterWater = 2;
+        public const int StarterCrowbar = 1;
+        public const int StarterWood = 4;
+        public const int StarterScrap = 4;
+        public const int StarterCloth = 3;
+
+        /// <summary>往背包里放开局小包（纯数据，方便断言；新档清空背包后调用）</summary>
+        public static void FillStarterPack(Inventory bag)
+        {
+            if (bag == null) return;
+            bag.TryAdd("canned_food", StarterCannedFood);
+            bag.TryAdd("water", StarterWater);
+            bag.TryAdd("crowbar", StarterCrowbar);
+            bag.TryAdd("wood", StarterWood);
+            bag.TryAdd("scrap", StarterScrap);
+            bag.TryAdd("cloth", StarterCloth);
+        }
+
         public void NewGame()
         {
             DeathPending = false;   // v38
@@ -157,8 +177,7 @@ namespace Game.Core.Bootstrap
             ApplyDayMinutes(Game.Sim.Time.DayLength.Default);   // v0.76：新档回 30 分钟
             Player.Restore(100f, 100f, 100f, 100f, PlayerState.MaxHealth);
             Bag.Clear();
-            Bag.TryAdd("canned_food", 2);
-            Bag.TryAdd("water", 1);
+            FillStarterPack(Bag);   // v1.2.4 F2：开局一小包（口粮/水/撬棍 + 基础配方材料）
             if (FarmCfg != null && Farm != null && FarmCfg.StartSeeds > 0)
                 Bag.TryAdd(Farm.SeedItemId, FarmCfg.StartSeeds);   // v21：开局 3 包菜种
             if (Wallet != null) Wallet.Clear(EconomyCfg != null ? EconomyCfg.StartMoney : 30);
