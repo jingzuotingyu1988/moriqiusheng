@@ -411,6 +411,10 @@ namespace Game.Core.Bootstrap
                 rs.HomeRepairTier = slot.Base.HomeRepairTier ?? "";
                 rs.HomeRepairStyle = slot.Base.HomeRepairStyle;
                 rs.HomeRepairRemaining = slot.Base.HomeRepairRemaining;
+                rs.HomeRepairQueue = new List<string>();
+                if (slot.Base.HomeRepairQueue != null)
+                    for (int qi = 0; qi < slot.Base.HomeRepairQueue.Count; qi++)
+                        rs.HomeRepairQueue.Add(slot.Base.HomeRepairQueue[qi]);
 
                 for (int i = 0; i < slot.Base.Buildings.Count; i++)
                 {

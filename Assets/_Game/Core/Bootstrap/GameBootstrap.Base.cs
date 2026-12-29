@@ -138,6 +138,21 @@ namespace Game.Core.Bootstrap
             return msg;
         }
 
+        /// <summary>v1.2.3 E5：点「全修」——按给定顺序把还没修的结构部位排队，自动逐块修</summary>
+        public string RepairHomeAll(List<RepairRequest> plans)
+        {
+            if (HomeRepair == null || Base == null || Bag == null || Warehouse == null) return "楼体修复没准备好";
+            string msg;
+            if (!HomeRepair.StartAll(Base, Bag, Warehouse, plans, out msg)) return msg;
+            EventBus.Publish(new BaseChangedEvent());
+            return msg;
+        }
+
+        public string HomeRepairQueueSummary()
+        {
+            return HomeRepair != null ? HomeRepair.QueueSummary(Base) : "";
+        }
+
         /// <summary>v1.2.3 E3：房内煤气炉做一份罐头（木板×1，先扣仓库再扣背包）</summary>
         public string CookInHome()
         {
@@ -438,7 +453,7 @@ namespace Game.Core.Bootstrap
                 EventBus.Publish(new ToastEvent("衣服缝补好了（完好干净）"));
             }
 
-            // v1.2.3 E4：楼体修复走现实倒计时，到点记进家状态
+            // v1.2.3 E4：楼体修复走现实倒计时，到点记进家状态；E5：全修队列修完一块自动接下一块
             if (HomeRepair != null && Base != null)
             {
                 string donePart, doneTier;
@@ -446,6 +461,12 @@ namespace Game.Core.Bootstrap
                 {
                     EventBus.Publish(new BaseChangedEvent());
                     EventBus.Publish(new ToastEvent("楼体修好了一块：" + HomeRepair.TierName(donePart, doneTier)));
+                    string nextMsg = HomeRepair.ContinueQueue(Base, Bag, Warehouse);
+                    if (!string.IsNullOrEmpty(nextMsg))
+                    {
+                        EventBus.Publish(new ToastEvent(nextMsg));
+                        EventBus.Publish(new BaseChangedEvent());
+                    }
                 }
             }
 
@@ -716,6 +737,10 @@ namespace Game.Core.Bootstrap
                     slot.Base.HomeRepairTier = rs.HomeRepairTier ?? "";
                     slot.Base.HomeRepairStyle = rs.HomeRepairStyle;
                     slot.Base.HomeRepairRemaining = rs.HomeRepairRemaining;
+                    slot.Base.HomeRepairQueue.Clear();
+                    if (rs.HomeRepairQueue != null)
+                        for (int qi = 0; qi < rs.HomeRepairQueue.Count; qi++)
+                            if (!string.IsNullOrEmpty(rs.HomeRepairQueue[qi])) slot.Base.HomeRepairQueue.Add(rs.HomeRepairQueue[qi]);
                     slot.Cleared = rs.Cleared;
                     LoadDroppedBags(slot, rs);   // v39
                     if (Storage != null) Storage.SyncCapacity(slot.Base, slot.Warehouse);

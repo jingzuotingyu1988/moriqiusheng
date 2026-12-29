@@ -12,6 +12,14 @@ using Game.Data.Runtime;
 
 namespace Game.Sim.Home
 {
+    /// <summary>v1.2.3 E5：全修排队的一项（哪个部位、修哪档、选哪款）</summary>
+    public class RepairRequest
+    {
+        public string PartId;
+        public string TierId;
+        public int StyleIndex;
+    }
+
     public class BuildingRepairSystem
     {
         readonly HomeRepairConfig _cfg;
@@ -315,6 +323,152 @@ namespace Game.Sim.Home
             string tier = TierOf(state, partId);
             if (string.IsNullOrEmpty(tier)) return "";
             return SpritePathOf(partId, tier, StyleOf(state, partId));
+        }
+
+        // ---------------- v1.2.3 E5：全修排队 + 整楼贴图 ----------------
+
+        /// <summary>楼体 4 个结构部位（门 / 窗 / 墙与地板 / 电灯）；床不算在「全修」里</summary>
+        public static bool IsStructural(string partId)
+        {
+            return partId == "door" || partId == "window" || partId == "floor" || partId == "light";
+        }
+
+        public bool AllStructureDone(BaseState state)
+        {
+            if (state == null || !state.HomeSet) return false;
+            return IsRepaired(state, "door") && IsRepaired(state, "window")
+                && IsRepaired(state, "floor") && IsRepaired(state, "light");
+        }
+
+        /// <summary>整楼当前该显示的图：4 个结构部位没全修完 = 修复前整图；全修完 = 修复后整图</summary>
+        public string BuildingSpritePath(BaseState state)
+        {
+            if (state == null || !state.HomeSet) return "";
+            string name = AllStructureDone(state) ? _cfg.WholeAfterSprite : _cfg.WholeBeforeSprite;
+            if (string.IsNullOrEmpty(name)) name = AllStructureDone(state) ? "building_base_after" : "building_base_before";
+            return "Art/Sprites/" + name;
+        }
+
+        public int QueueCount(BaseState state)
+        {
+            return state != null && state.HomeRepairQueue != null ? state.HomeRepairQueue.Count : 0;
+        }
+
+        static string EncodeEntry(string partId, string tierId, int styleIndex)
+        {
+            return (partId ?? "") + "|" + (tierId ?? "") + "|" + styleIndex;
+        }
+
+        static bool TryDecodeEntry(string entry, out string partId, out string tierId, out int styleIndex)
+        {
+            partId = ""; tierId = ""; styleIndex = 0;
+            if (string.IsNullOrEmpty(entry)) return false;
+            string[] a = entry.Split('|');
+            if (a.Length < 3) return false;
+            partId = a[0];
+            tierId = a[1];
+            return int.TryParse(a[2], out styleIndex);
+        }
+
+        /// <summary>全修队列表的人话摘要（按排队顺序）</summary>
+        public string QueueSummary(BaseState state)
+        {
+            if (state == null || state.HomeRepairQueue == null || state.HomeRepairQueue.Count == 0) return "";
+            var sb = new StringBuilder();
+            for (int i = 0; i < state.HomeRepairQueue.Count; i++)
+            {
+                string p, t; int s;
+                if (!TryDecodeEntry(state.HomeRepairQueue[i], out p, out t, out s)) continue;
+                if (sb.Length > 0) sb.Append(" → ");
+                sb.Append(PartName(p)).Append(" ").Append(TierName(p, t)).Append("(").Append(StyleLabel(s)).Append("款)");
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// 点「全修」：按给定顺序把还没修的结构部位排成队，并立刻开工第一块。
+        /// 第一块材料/锤子不够就整单不开始、不扣料；后面某块材料不够时由 ContinueQueue 停下并报原因。
+        /// </summary>
+        public bool StartAll(BaseState state, Inventory bag, Inventory warehouse,
+                             List<RepairRequest> plans, out string message)
+        {
+            message = "";
+            if (state == null || !state.HomeSet) { message = "还没有家，先选楼占间房"; return false; }
+            if (!string.IsNullOrEmpty(state.HomeRepairPart))
+            {
+                message = "正在修「" + PartName(state.HomeRepairPart) + "」，等它修完再全修";
+                return false;
+            }
+            if (plans == null || plans.Count == 0) { message = "没有要全修的楼体部位"; return false; }
+
+            var pending = new List<RepairRequest>();
+            for (int i = 0; i < plans.Count; i++)
+            {
+                var p = plans[i];
+                if (p == null || string.IsNullOrEmpty(p.PartId)) continue;
+                if (!IsStructural(p.PartId)) { message = "全修只修门 / 窗 / 墙与地板 / 电灯，" + PartName(p.PartId) + "不能排进全修"; return false; }
+                var part = FindPart(p.PartId);
+                var tier = FindTier(p.PartId, p.TierId);
+                if (part == null || tier == null) { message = "全修方案不对：" + p.PartId; return false; }
+                if (p.StyleIndex < 0 || p.StyleIndex >= StyleCount(p.PartId, p.TierId))
+                { message = "全修方案外观不对：" + part.Name; return false; }
+                if (IsRepaired(state, p.PartId)) continue;   // 已修好的部位跳过
+                var req = new RepairRequest { PartId = p.PartId, TierId = p.TierId, StyleIndex = p.StyleIndex };
+                // 同一部位重复排只留第一条
+                bool dup = false;
+                for (int k = 0; k < pending.Count; k++)
+                    if (pending[k].PartId == req.PartId) { dup = true; break; }
+                if (!dup) pending.Add(req);
+            }
+
+            if (pending.Count == 0)
+            {
+                message = AllStructureDone(state) ? "4 个楼体部位都修好了，不用全修" : "没有可修的楼体部位";
+                return false;
+            }
+
+            string startMsg;
+            var first = pending[0];
+            if (!Start(state, bag, warehouse, first.PartId, first.TierId, first.StyleIndex, out startMsg))
+            {
+                message = "全修没开始：" + startMsg;
+                return false;
+            }
+
+            state.HomeRepairQueue.Clear();
+            for (int i = 1; i < pending.Count; i++)
+                state.HomeRepairQueue.Add(EncodeEntry(pending[i].PartId, pending[i].TierId, pending[i].StyleIndex));
+
+            message = "开始全修（自动排队）：先修" + PartName(first.PartId) + " " + TierName(first.PartId, first.TierId)
+                    + "（" + StyleLabel(first.StyleIndex) + " 款），后面还有 " + state.HomeRepairQueue.Count + " 块";
+            return true;
+        }
+
+        /// <summary>
+        /// 当前这块修完后自动开下一块：成功回「接着修…」；队列空了回空串；
+        /// 下一块材料/锤子不够就清空队列并回「全修停在…」。
+        /// </summary>
+        public string ContinueQueue(BaseState state, Inventory bag, Inventory warehouse)
+        {
+            if (state == null || state.HomeRepairQueue == null) return "";
+            if (!string.IsNullOrEmpty(state.HomeRepairPart)) return "";
+            while (state.HomeRepairQueue.Count > 0)
+            {
+                string entry = state.HomeRepairQueue[0];
+                state.HomeRepairQueue.RemoveAt(0);
+                string partId, tierId; int style;
+                if (!TryDecodeEntry(entry, out partId, out tierId, out style)) continue;
+                if (!IsStructural(partId) || IsRepaired(state, partId)) continue;
+                string startMsg;
+                if (!Start(state, bag, warehouse, partId, tierId, style, out startMsg))
+                {
+                    state.HomeRepairQueue.Clear();
+                    return "全修停在「" + PartName(partId) + "」：" + startMsg;
+                }
+                return "接着修「" + PartName(partId) + "」：" + TierName(partId, tierId)
+                     + "（" + StyleLabel(style) + " 款）";
+            }
+            return "";
         }
     }
 }

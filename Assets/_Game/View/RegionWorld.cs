@@ -6,7 +6,9 @@
 // ============================================================
 using System.Collections.Generic;
 using UnityEngine;
+using Game.Core.Bootstrap;
 using Game.Core.Config;
+using Game.Core.Events;
 
 namespace Game.View
 {
@@ -15,11 +17,21 @@ namespace Game.View
         public static RegionWorld I;
 
         GameObject _ground;
+        RegionDef _region;
+        readonly Dictionary<string, GameObject> _spots = new Dictionary<string, GameObject>();
+        GameObject _homeBillboard;
+        Game.View.Art.BillboardSprite _homeBillboardSprite;
+        GameObject _homeHiddenSpot;
 
         void Awake()
         {
             I = this;
         }
+
+        void OnEnable() { EventBus.Subscribe<BaseChangedEvent>(OnBaseChanged); }
+        void OnDisable() { EventBus.Unsubscribe<BaseChangedEvent>(OnBaseChanged); }
+
+        void OnBaseChanged(BaseChangedEvent e) { RefreshHomeVisual(); }
 
         public void RegisterGround(GameObject ground)
         {
@@ -40,6 +52,13 @@ namespace Game.View
 
         public void ClearSpots()
         {
+            // v1.2.3 E5：换区域/重建先收掉家的整楼立牌
+            if (_homeBillboard != null) Destroy(_homeBillboard);
+            _homeBillboard = null;
+            _homeBillboardSprite = null;
+            _homeHiddenSpot = null;
+            _spots.Clear();
+
             // 先拷贝一份：OnDisable 会自己从 All 里摘，边遍历边摘会崩
             var list = new List<LootSpot>(LootSpot.All);
             for (int i = 0; i < list.Count; i++)
@@ -64,6 +83,8 @@ namespace Game.View
 
         public void BuildSpots(RegionDef def)
         {
+            _region = def;
+            _spots.Clear();
             if (def == null || def.Spots == null) return;
 
             for (int i = 0; i < def.Spots.Count; i++)
@@ -85,7 +106,105 @@ namespace Game.View
                 var spot = go.AddComponent<LootSpot>();
                 spot.SpotId = s.SpotId;          // 必须和 loot.json 的 Id 对得上
                 spot.DisplayName = s.Name;
+                _spots[s.SpotId] = go;
             }
+
+            // v1.2.3 E5：占下的那栋候选用整楼贴图立牌（修复前/修复后），其余楼保持老模型
+            RefreshHomeVisual();
+        }
+
+        /// <summary>按家里 4 个结构部位是否全修完，切换整楼「修复前 / 修复后」立牌；没占楼或没图就还原老楼</summary>
+        void RefreshHomeVisual()
+        {
+            var b = GameBootstrap.I;
+            if (b == null || b.Base == null || _region == null) { HideHomeVisual(); return; }
+            if (b.CurrentRegion != null && b.CurrentRegion != _region) { HideHomeVisual(); return; }
+
+            string spotId = "";
+            if (b.Base.HomeSet && !string.IsNullOrEmpty(b.Base.HomeCandidateId) && _region.HomeCandidates != null)
+            {
+                for (int i = 0; i < _region.HomeCandidates.Count; i++)
+                {
+                    var c = _region.HomeCandidates[i];
+                    if (c != null && c.Id == b.Base.HomeCandidateId) { spotId = c.SpotId ?? ""; break; }
+                }
+            }
+
+            GameObject spotGo = null;
+            if (!string.IsNullOrEmpty(spotId)) _spots.TryGetValue(spotId, out spotGo);
+            if (spotGo == null) { HideHomeVisual(); return; }
+
+            string path = b.HomeRepair != null
+                ? b.HomeRepair.BuildingSpritePath(b.Base)
+                : "Art/Sprites/building_base_before";
+            if (string.IsNullOrEmpty(path) || Resources.Load<Texture2D>(path) == null) { HideHomeVisual(); return; }
+
+            if (_homeBillboard == null)
+            {
+                _homeBillboard = new GameObject("HomeBuildingBillboard");
+                _homeBillboard.transform.SetParent(transform, false);
+                _homeBillboardSprite = _homeBillboard.AddComponent<Game.View.Art.BillboardSprite>();
+            }
+            _homeBillboard.SetActive(true);
+            Vector3 p = spotGo.transform.position;
+            _homeBillboard.transform.position = new Vector3(p.x, 0.02f, p.z);
+
+            if (_homeHiddenSpot != spotGo)
+            {
+                RestoreHiddenSpot();
+                _homeHiddenSpot = spotGo;
+                SetSpotRenderers(spotGo, false);
+            }
+
+            _homeBillboardSprite.Height = HomeVisualHeight(spotId);
+            _homeBillboardSprite.Show(path);
+        }
+
+        void HideHomeVisual()
+        {
+            if (_homeBillboard != null) _homeBillboard.SetActive(false);
+            RestoreHiddenSpot();
+        }
+
+        void RestoreHiddenSpot()
+        {
+            if (_homeHiddenSpot != null) SetSpotRenderers(_homeHiddenSpot, true);
+            _homeHiddenSpot = null;
+        }
+
+        static void SetSpotRenderers(GameObject spot, bool on)
+        {
+            if (spot == null) return;
+            var rootR = spot.GetComponent<Renderer>();
+            if (rootR != null) rootR.enabled = on;
+            var t = spot.transform;
+            if (t == null) return;
+            for (int i = 0; i < t.childCount; i++)
+            {
+                var child = t.GetChild(i);
+                if (child == null) continue;
+                var r = child.GetComponent<Renderer>();
+                if (r != null) r.enabled = on;
+            }
+        }
+
+        float HomeVisualHeight(string spotId)
+        {
+            float h = 8f;
+            if (_region != null && _region.Spots != null)
+            {
+                for (int i = 0; i < _region.Spots.Count; i++)
+                {
+                    var s = _region.Spots[i];
+                    if (s != null && s.SpotId == spotId)
+                    {
+                        int floors = Game.Sim.Loot.InteriorRules.FloorsOf(s.DistanceKm);
+                        h = Mathf.Clamp(floors * 2.6f, 6f, 11f);
+                        break;
+                    }
+                }
+            }
+            return h;
         }
 
         /// v0.63：把一个搜刮点堆成"楼"。只做外壳（楼体 + 门洞 + 楼层线），

@@ -654,6 +654,19 @@ namespace Game.Core.Save
                 d.Version = 45;
             }
 
+            // v45 -> v46：全修队列表（老档默认空队列）
+            if (d.Version < 46)
+            {
+                if (d.Regions != null)
+                    for (int i = 0; i < d.Regions.Count; i++)
+                    {
+                        var rs = d.Regions[i];
+                        if (rs != null && rs.HomeRepairQueue == null)
+                            rs.HomeRepairQueue = new System.Collections.Generic.List<string>();
+                    }
+                d.Version = 46;
+            }
+
             if (d.Version < SaveData.CurrentVersion) d.Version = SaveData.CurrentVersion;
             return d;
         }

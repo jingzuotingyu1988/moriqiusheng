@@ -52,6 +52,9 @@ namespace Game.Core.Save
         public string HomeRepairTier = "";
         public int HomeRepairStyle;
         public float HomeRepairRemaining;
+
+        // v1.2.3 E5：全修队列表（"部位|档位|款式序号"）
+        public List<string> HomeRepairQueue = new List<string>();
     }
 
     /// v25：地上一个掉包
@@ -164,7 +167,7 @@ namespace Game.Core.Save
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 45;
+        public const int CurrentVersion = 46;
 
         public int Version = CurrentVersion;
 
