@@ -76,8 +76,8 @@ namespace Game.UI
             UiTheme.Label(new Rect(box.x + 10f, wy + 72f, 240f, 16f),
                 weapon != null
                     ? "武器 " + weapon.Name + "　伤害 " + weapon.Damage.ToString("0") + "（F / 左键 挥）"
-                    : "空手（捡根撬棍或斧头才能打）",
-                12, weapon != null ? UiTheme.Accent : UiTheme.Bad);
+                    : "空手　伤害 1–2（F / 左键 挥）",
+                12, weapon != null ? UiTheme.Accent : UiTheme.Text);
 
             // 手电
             float charge = b.Player.FlashlightCharge;

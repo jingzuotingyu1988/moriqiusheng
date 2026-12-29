@@ -21,7 +21,7 @@ namespace Game.Sim.Combat
         /// 从背包里挑一把最狠的武器，没有就返回 null（空手）
         ItemDef BestWeapon(Inventory bag, IList<ItemDef> items);
 
-        /// 这把武器能打多少
+        /// 这把武器能打多少；空手时按 1–2 点算
         float MeleeDamage(ItemDef weapon);
 
         /// 这个敌人有多少血
@@ -30,6 +30,11 @@ namespace Game.Sim.Combat
 
     public class CombatSystem : ICombatSystem
     {
+        /// <summary>空手伤害范围：1–2 点（左右手交替，不依赖随机数）</summary>
+        public const float UnarmedDamageMin = 1f;
+        public const float UnarmedDamageMax = 2f;
+        int _unarmedSwing;
+
         public void EnemyHitsPlayer(PlayerState player, EnemyDef attacker)
         {
             if (player == null || attacker == null) return;
@@ -61,8 +66,10 @@ namespace Game.Sim.Combat
 
         public float MeleeDamage(ItemDef weapon)
         {
-            if (weapon == null) return 0f;
-            return weapon.Damage > 0f ? weapon.Damage : 0f;
+            if (weapon != null && weapon.Damage > 0f) return weapon.Damage;
+            bool high = (_unarmedSwing & 1) == 1;
+            _unarmedSwing++;
+            return high ? UnarmedDamageMax : UnarmedDamageMin;
         }
 
         public float EnemyMaxHp(EnemyDef def)

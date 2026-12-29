@@ -43,12 +43,8 @@ namespace Game.View
                 return;
             }
 
+            // 空手也能打：没武器时 CombatSystem 按空手伤害 1–2 点算
             ItemDef weapon = b.Combat.BestWeapon(b.Bag, b.ItemCfg.Items);
-            if (weapon == null)
-            {
-                EventBus.Publish(new ToastEvent("空手打不动，去捡根撬棍或斧头"));
-                return;
-            }
 
             _cd = Cooldown;
             b.Player.Apply(0f, 0f, 0f, -StaminaCost);
@@ -58,7 +54,10 @@ namespace Game.View
             float dmg = b.Combat.MeleeDamage(weapon);
             int hit = Strike(dmg);
             if (hit > 0)
-                EventBus.Publish(new ToastEvent("挥" + weapon.Name + "命中 " + hit + " 个，每个 " + dmg.ToString("0") + " 点"));
+            {
+                string hand = weapon != null ? "挥" + weapon.Name : "空手";
+                EventBus.Publish(new ToastEvent(hand + "命中 " + hit + " 个，每个 " + dmg.ToString("0") + " 点"));
+            }
         }
 
         /// 扇形范围内所有敌人各挨一下，返回命中数量
