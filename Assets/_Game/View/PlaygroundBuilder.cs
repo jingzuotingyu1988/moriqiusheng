@@ -149,15 +149,16 @@ namespace Game.View
             _player.AddComponent<PlayerShoot>();   // v1.0.2 按 Q 开枪
             _player.AddComponent<PlayerFlashlight>();
 
-            // 只做视觉的胶囊，去掉它的碰撞体，免得和 CharacterController 打架
-            var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            visual.name = "Visual";
-            visual.transform.localScale = new Vector3(0.7f, 0.9f, 0.7f);
-            var cap = visual.GetComponent<CapsuleCollider>();
-            if (cap != null) Destroy(cap);
+            // v1.2.0：六段人形（头/身/两臂/两腿），不再用胶囊；脚底对齐胶囊底
+            var visual = new GameObject("Visual");
             visual.transform.SetParent(_player.transform, false);
-            visual.transform.localPosition = new Vector3(0f, -0.15f, 0f);
-            Paint(visual, new Color(0.30f, 0.55f, 0.75f));
+            visual.transform.localPosition = new Vector3(0f, -0.9f, 0f);
+
+            var rig = new Game.View.Art.HumanRig();
+            rig.Build(visual.transform, Game.View.Art.OutfitKit.Player(), 1f);
+
+            var driver = visual.AddComponent<Game.View.Art.HumanRigDriver>();
+            driver.Rig = rig;
 
             _playerRoot = _player.transform;
         }
@@ -191,14 +192,16 @@ namespace Game.View
             body.FollowTarget = _playerRoot;
             body.WorkPoint = pad.transform;
 
-            var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            visual.name = "Visual";
-            visual.transform.localScale = new Vector3(0.65f, 0.9f, 0.65f);
-            var cap = visual.GetComponent<CapsuleCollider>();
-            if (cap != null) Destroy(cap);
+            // v1.2.0：六段人形，不再用胶囊
+            var visual = new GameObject("Visual");
             visual.transform.SetParent(go.transform, false);
-            visual.transform.localPosition = new Vector3(0f, -0.15f, 0f);
-            Paint(visual, new Color(0.85f, 0.66f, 0.30f));
+            visual.transform.localPosition = new Vector3(0f, -0.9f, 0f);
+
+            var rig = new Game.View.Art.HumanRig();
+            rig.Build(visual.transform, Game.View.Art.OutfitKit.Companion(), 1f);
+
+            var driver = visual.AddComponent<Game.View.Art.HumanRigDriver>();
+            driver.Rig = rig;
 
             if (game != null)
             {
