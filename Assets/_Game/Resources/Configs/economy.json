@@ -53,6 +53,12 @@
               "Stock": 0
             },
             {
+              "ItemId": "dirty_water",
+              "Price": 2,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
               "ItemId": "part_metal",
               "Price": 60,
               "Sells": true,
@@ -160,6 +166,12 @@
             {
               "ItemId": "battery",
               "Price": 6,
+              "Sells": false,
+              "Stock": 0
+            },
+            {
+              "ItemId": "dirty_water",
+              "Price": 1,
               "Sells": false,
               "Stock": 0
             },

@@ -52,6 +52,13 @@
       "Volume": 1.0
     },
     {
+      "Id": "dirty_water",
+      "Name": "污水",
+      "Category": "consume",
+      "Weight": 1.0,
+      "Volume": 1.0
+    },
+    {
       "Id": "pill",
       "Name": "药片",
       "Category": "consume",

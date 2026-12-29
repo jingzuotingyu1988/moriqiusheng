@@ -152,6 +152,15 @@ namespace Game.Core.Config
         public float FlashlightDrainPerMinute = 4f;
     }
 
+    /// v1.3.0 水A1：水系统基础口径（后续每日配给 / 活动口渴 / 水井净水机都在这里扩展）
+    [Serializable]
+    public class WaterConfig
+    {
+        public string CleanWaterId = "water";
+        public string DirtyWaterId = "dirty_water";
+        public bool DirtyWaterPurifiable = true;
+    }
+
     /// 区域里的一个搜刮点（位置与颜色也外置，免得改地图要动代码）
     [Serializable]
     public class RegionSpotDef

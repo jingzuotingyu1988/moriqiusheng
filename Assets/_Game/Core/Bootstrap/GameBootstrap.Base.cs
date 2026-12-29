@@ -31,6 +31,7 @@ using Game.Sim.AiCraft;
 using Game.Core.Ai;
 using Game.Companion;
 using Game.Sim.Home;
+using Game.Sim.Water;
 
 namespace Game.Core.Bootstrap
 {
@@ -101,6 +102,8 @@ namespace Game.Core.Bootstrap
         public BuildingRepairSystem HomeRepair { get; private set; }  // v1.2.3 E4：楼体修复
         public HomeTypeConfig HomeTypeCfg { get; private set; }       // v1.2.5 G2：后期自选家类型配置
         public HomeTypeSystem HomeTypes { get; private set; }         // v1.2.5 G2：后期自建家
+        public WaterConfig WaterCfg { get; private set; }              // v1.3.0 水A1：水系统基础配置
+        public IWaterSystem Water { get; private set; }                // v1.3.0 水A1：污水 / 净化口径
 
         /// <summary>选楼 → 占一楼 1 号房 → 设为据点；成不成回一句话</summary>
         public string PickHome(string candidateId)
@@ -232,6 +235,7 @@ namespace Game.Core.Bootstrap
             RoadCfg = ConfigLoader.Load<RoadConfig>("road");
             HomeRepairCfg = ConfigLoader.Load<HomeRepairConfig>("home_repair");   // v1.2.3 E4
             HomeTypeCfg = ConfigLoader.Load<HomeTypeConfig>("home_types");         // v1.2.5 G2
+            WaterCfg = ConfigLoader.Load<WaterConfig>("water");                    // v1.3.0 水A1
 
             _itemIndex.Clear();
             for (int i = 0; i < ItemCfg.Items.Count; i++)
@@ -294,6 +298,7 @@ namespace Game.Core.Bootstrap
             Injury = new InjurySystem(Clock.DayLengthSeconds, SurvivalCfg != null && SurvivalCfg.ReferenceDaySeconds > 1f
                                       ? SurvivalCfg.ReferenceDaySeconds : 600f);   // v39：外伤 / 感染
             Consume = new ConsumeSystem(ItemCfg, Injury);   // v39：吃 / 喝 / 吃药 / 包扎
+            Water = new WaterSystem(WaterCfg, ItemCfg);     // v1.3.0 水A1：污水不可直饮、可净化
             Vehicles = new VehicleSystem(VehicleCfg, DisplayName);   // v33：采集队的车
             VehicleService = new VehicleServiceSystem(Vehicles, DisplayName);   // v34：耐久与保养
             LootEstimate = new LootEstimateSystem(Loot);   // v32：搜刮点预估产出
