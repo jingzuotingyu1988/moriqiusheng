@@ -337,6 +337,11 @@ namespace Game.Core.Bootstrap
                     // v1.3.2 水C2：水井按污染率逐份抽水，产出归 WaterSystem，Colony 别重复自动产
                     Colony.NoAutoProduceBuildingIds.Add(WaterCfg.WellBuildingId);
                 }
+                if (WaterCfg != null && !string.IsNullOrEmpty(WaterCfg.PurifierBuildingId))
+                {
+                    // v1.3.2 水C4：净水机每日净化归 WaterSystem，Colony 别重复自动产
+                    Colony.NoAutoProduceBuildingIds.Add(WaterCfg.PurifierBuildingId);
+                }
             }
             RefreshBagCapacity();
 
@@ -1110,6 +1115,25 @@ namespace Game.Core.Bootstrap
                     if (wr.Full > 0) sb.Append("仓库满了 " + wr.Full + " 份没装下　");
                     EventBus.Publish(new ToastEvent(sb.ToString().TrimEnd('　')));
                     if (wr.Drawn > 0) EventBus.Publish(new BaseChangedEvent());
+                }
+            }
+
+            // v1.3.2 水C4：净水机每天耗 1 块布做滤芯，最多把 2 份污水 1:1 净化为净水
+            if (Water != null && Warehouse != null)
+            {
+                WaterPurifierDayResult pr = Water.RunPurifiers(Base, Warehouse);
+                if (pr.Any)
+                {
+                    var sb = new System.Text.StringBuilder("净水机：");
+                    if (pr.Purified > 0)
+                        sb.Append("耗 " + pr.FilterUsed + " 块" + DisplayName(Water.PurifierFilterItemId) +
+                                  "，把 " + pr.Purified + " 份" + DisplayName(Water.DirtyWaterId) +
+                                  " 净化为 " + pr.Purified + " 份" + DisplayName(Water.CleanWaterId) + "　");
+                    if (pr.NoFilter > 0) sb.Append(pr.NoFilter + " 台缺" + DisplayName(Water.PurifierFilterItemId) + "，停机　");
+                    if (pr.NoDirty > 0) sb.Append(pr.NoDirty + " 台没" + DisplayName(Water.DirtyWaterId) + "，停机　");
+                    if (pr.Full > 0) sb.Append("仓库满了，" + pr.Full + " 台没装下　");
+                    EventBus.Publish(new ToastEvent(sb.ToString().TrimEnd('　')));
+                    if (pr.Purified > 0) EventBus.Publish(new BaseChangedEvent());
                 }
             }
 

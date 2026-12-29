@@ -24,6 +24,23 @@ namespace Game.Sim.Water
         public bool Any { get { return Drawn > 0 || Full > 0; } }
     }
 
+    /// v1.3.2 水C4：一次净水机日结的结果（界面/日报用）
+    public class WaterPurifierDayResult
+    {
+        public int Machines;   // 参与净化的净水机数
+        public int FilterUsed; // 消耗的滤芯份数
+        public int DirtyUsed;  // 消耗的污水份数
+        public int Purified;   // 净化出的净水份数
+        public int NoFilter;   // 缺滤芯停机的台数
+        public int NoDirty;    // 缺污水停机的台数
+        public int Full;       // 仓库满没装下的台数
+
+        public bool Any
+        {
+            get { return FilterUsed > 0 || Purified > 0 || NoFilter > 0 || NoDirty > 0 || Full > 0; }
+        }
+    }
+
     public interface IWaterSystem
     {
         string CleanWaterId { get; }
@@ -46,6 +63,13 @@ namespace Game.Sim.Water
         float WellPollutionRate { get; }
         /// v1.3.2 水C2：每天抽水——每座水井逐份按污染率出污水或净水，放进仓库
         WaterWellDayResult DrawWells(BaseState baseState, Inventory store, Random rng);
+        /// v1.3.2 水C4：净水机口径——建筑 id / 滤芯物品 / 每天滤芯数 / 每天最多净化污水数
+        string PurifierBuildingId { get; }
+        string PurifierFilterItemId { get; }
+        int PurifierFilterPerDay { get; }
+        int PurifierMaxDirtyPerDay { get; }
+        /// v1.3.2 水C4：每天净化——每台净水机耗滤芯，把最多 N 份污水 1:1 变成净水；缺料/满仓记原因
+        WaterPurifierDayResult RunPurifiers(BaseState baseState, Inventory store);
     }
 
     public class WaterSystem : IWaterSystem
@@ -158,6 +182,74 @@ namespace Game.Sim.Water
                         else r.Clean++;
                     }
                     else r.Full++;
+                }
+            }
+            return r;
+        }
+
+        public string PurifierBuildingId
+        {
+            get { return _cfg != null && !string.IsNullOrEmpty(_cfg.PurifierBuildingId) ? _cfg.PurifierBuildingId : "water_purifier"; }
+        }
+
+        public string PurifierFilterItemId
+        {
+            get { return _cfg != null && !string.IsNullOrEmpty(_cfg.PurifierFilterItemId) ? _cfg.PurifierFilterItemId : "cloth"; }
+        }
+
+        public int PurifierFilterPerDay
+        {
+            get { return _cfg != null && _cfg.PurifierFilterPerDay > 0 ? _cfg.PurifierFilterPerDay : 1; }
+        }
+
+        public int PurifierMaxDirtyPerDay
+        {
+            get { return _cfg != null && _cfg.PurifierMaxDirtyPerDay > 0 ? _cfg.PurifierMaxDirtyPerDay : 2; }
+        }
+
+        public WaterPurifierDayResult RunPurifiers(BaseState baseState, Inventory store)
+        {
+            var r = new WaterPurifierDayResult();
+            if (baseState == null || store == null || baseState.Buildings == null) return r;
+
+            string purifierId = PurifierBuildingId;
+            string filterId = PurifierFilterItemId;
+            string dirtyId = DirtyWaterId;
+            string cleanId = CleanWaterId;
+            int filterPer = PurifierFilterPerDay;
+            int maxDirty = PurifierMaxDirtyPerDay;
+
+            for (int i = 0; i < baseState.Buildings.Count; i++)
+            {
+                var inst = baseState.Buildings[i];
+                if (inst == null || inst.Id != purifierId) continue;
+                r.Machines++;
+
+                if (store.Count(filterId) < filterPer) { r.NoFilter++; continue; }
+                int dirtyAvail = store.Count(dirtyId);
+                if (dirtyAvail <= 0) { r.NoDirty++; continue; }
+
+                int take = dirtyAvail > maxDirty ? maxDirty : dirtyAvail;
+                if (!store.TryRemove(filterId, filterPer)) { r.NoFilter++; continue; }
+                if (!store.TryRemove(dirtyId, take))
+                {
+                    store.TryAdd(filterId, filterPer);
+                    r.NoDirty++;
+                    continue;
+                }
+
+                if (store.TryAdd(cleanId, take))
+                {
+                    r.FilterUsed += filterPer;
+                    r.DirtyUsed += take;
+                    r.Purified += take;
+                }
+                else
+                {
+                    // 满仓：把滤芯和污水原样放回，停机不丢料
+                    store.TryAdd(dirtyId, take);
+                    store.TryAdd(filterId, filterPer);
+                    r.Full++;
                 }
             }
             return r;

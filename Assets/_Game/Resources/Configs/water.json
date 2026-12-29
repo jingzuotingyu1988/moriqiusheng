@@ -12,5 +12,9 @@
   "QuickBuyPrice": 30,
   "WellBuildingId": "water_well",
   "WellDrawPerDay": 2,
-  "WellPollutionRate": 0.5
+  "WellPollutionRate": 0.5,
+  "PurifierBuildingId": "water_purifier",
+  "PurifierFilterItemId": "cloth",
+  "PurifierFilterPerDay": 1,
+  "PurifierMaxDirtyPerDay": 2
 }

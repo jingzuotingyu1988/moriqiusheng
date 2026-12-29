@@ -175,6 +175,10 @@ namespace Game.Core.Config
         public string WellBuildingId = "water_well";   // v1.3.2 水C2：水井建筑 id
         public int WellDrawPerDay = 2;                  // v1.3.2 水C2：每座水井每天抽几份地下水
         public float WellPollutionRate = 0.5f;          // v1.3.2 水C2：每份地下水出污水的概率（0~1）
+        public string PurifierBuildingId = "water_purifier";   // v1.3.2 水C4：净水机建筑 id
+        public string PurifierFilterItemId = "cloth";          // v1.3.2 水C4：滤芯物品 id
+        public int PurifierFilterPerDay = 1;                   // v1.3.2 水C4：每台净水机每天耗几个滤芯
+        public int PurifierMaxDirtyPerDay = 2;                 // v1.3.2 水C4：每台净水机每天最多净化几份污水
     }
 
     /// 区域里的一个搜刮点（位置与颜色也外置，免得改地图要动代码）
