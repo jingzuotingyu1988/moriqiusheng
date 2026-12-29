@@ -41,6 +41,29 @@ namespace Game.Sim.Water
         }
     }
 
+    /// v1.3.2 水C5：单座水井今日状态（建造页场上建筑显示用）
+    public class WaterWellStatus
+    {
+        public int Drawn;
+        public int Clean;
+        public int Dirty;
+        public int Full;
+
+        public bool Any { get { return Drawn > 0 || Full > 0; } }
+    }
+
+    /// v1.3.2 水C5：单台净水机今日状态（建造页场上建筑显示用）
+    public class WaterPurifierStatus
+    {
+        public int Purified;
+        public int FilterUsed;
+        public bool NoFilter;
+        public bool NoDirty;
+        public bool Full;
+
+        public bool Any { get { return Purified > 0 || NoFilter || NoDirty || Full; } }
+    }
+
     public interface IWaterSystem
     {
         string CleanWaterId { get; }
@@ -70,12 +93,21 @@ namespace Game.Sim.Water
         int PurifierMaxDirtyPerDay { get; }
         /// v1.3.2 水C4：每天净化——每台净水机耗滤芯，把最多 N 份污水 1:1 变成净水；缺料/满仓记原因
         WaterPurifierDayResult RunPurifiers(BaseState baseState, Inventory store);
+        /// v1.3.2 水C5：今日状态版本号（日结后变化，界面指纹用来刷新）
+        int StatusVersion { get; }
+        /// v1.3.2 水C5：某座水井今日抽水结果，未结算返回 null
+        WaterWellStatus WellStatusOf(BuildingInstance inst);
+        /// v1.3.2 水C5：某台净水机今日净化结果，未结算返回 null
+        WaterPurifierStatus PurifierStatusOf(BuildingInstance inst);
     }
 
     public class WaterSystem : IWaterSystem
     {
         readonly WaterConfig _cfg;
         readonly Dictionary<string, ItemDef> _items = new Dictionary<string, ItemDef>();
+        readonly Dictionary<BuildingInstance, WaterWellStatus> _wellStatus = new Dictionary<BuildingInstance, WaterWellStatus>();
+        readonly Dictionary<BuildingInstance, WaterPurifierStatus> _purifierStatus = new Dictionary<BuildingInstance, WaterPurifierStatus>();
+        int _statusVersion;
 
         public WaterSystem(WaterConfig cfg, ItemConfig items)
         {
@@ -88,6 +120,22 @@ namespace Game.Sim.Water
                     if (d != null && !string.IsNullOrEmpty(d.Id)) _items[d.Id] = d;
                 }
             }
+        }
+
+        public int StatusVersion { get { return _statusVersion; } }
+
+        public WaterWellStatus WellStatusOf(BuildingInstance inst)
+        {
+            if (inst == null) return null;
+            WaterWellStatus st;
+            return _wellStatus.TryGetValue(inst, out st) ? st : null;
+        }
+
+        public WaterPurifierStatus PurifierStatusOf(BuildingInstance inst)
+        {
+            if (inst == null) return null;
+            WaterPurifierStatus st;
+            return _purifierStatus.TryGetValue(inst, out st) ? st : null;
         }
 
         public string CleanWaterId
@@ -172,18 +220,22 @@ namespace Game.Sim.Water
                 var inst = baseState.Buildings[i];
                 if (inst == null || inst.Id != WellBuildingId) continue;
                 r.Wells++;
+                var ws = new WaterWellStatus();
                 for (int k = 0; k < per; k++)
                 {
                     string id = rng.NextDouble() < rate ? dirty : clean;
                     if (store.TryAdd(id, 1))
                     {
                         r.Drawn++;
-                        if (id == dirty) r.Dirty++;
-                        else r.Clean++;
+                        ws.Drawn++;
+                        if (id == dirty) { r.Dirty++; ws.Dirty++; }
+                        else { r.Clean++; ws.Clean++; }
                     }
-                    else r.Full++;
+                    else { r.Full++; ws.Full++; }
                 }
+                _wellStatus[inst] = ws;
             }
+            if (r.Wells > 0) _statusVersion++;
             return r;
         }
 
@@ -224,17 +276,38 @@ namespace Game.Sim.Water
                 var inst = baseState.Buildings[i];
                 if (inst == null || inst.Id != purifierId) continue;
                 r.Machines++;
+                var ps = new WaterPurifierStatus();
 
-                if (store.Count(filterId) < filterPer) { r.NoFilter++; continue; }
+                if (store.Count(filterId) < filterPer)
+                {
+                    ps.NoFilter = true;
+                    r.NoFilter++;
+                    _purifierStatus[inst] = ps;
+                    continue;
+                }
                 int dirtyAvail = store.Count(dirtyId);
-                if (dirtyAvail <= 0) { r.NoDirty++; continue; }
+                if (dirtyAvail <= 0)
+                {
+                    ps.NoDirty = true;
+                    r.NoDirty++;
+                    _purifierStatus[inst] = ps;
+                    continue;
+                }
 
                 int take = dirtyAvail > maxDirty ? maxDirty : dirtyAvail;
-                if (!store.TryRemove(filterId, filterPer)) { r.NoFilter++; continue; }
+                if (!store.TryRemove(filterId, filterPer))
+                {
+                    ps.NoFilter = true;
+                    r.NoFilter++;
+                    _purifierStatus[inst] = ps;
+                    continue;
+                }
                 if (!store.TryRemove(dirtyId, take))
                 {
                     store.TryAdd(filterId, filterPer);
+                    ps.NoDirty = true;
                     r.NoDirty++;
+                    _purifierStatus[inst] = ps;
                     continue;
                 }
 
@@ -243,6 +316,8 @@ namespace Game.Sim.Water
                     r.FilterUsed += filterPer;
                     r.DirtyUsed += take;
                     r.Purified += take;
+                    ps.FilterUsed = filterPer;
+                    ps.Purified = take;
                 }
                 else
                 {
@@ -250,8 +325,11 @@ namespace Game.Sim.Water
                     store.TryAdd(dirtyId, take);
                     store.TryAdd(filterId, filterPer);
                     r.Full++;
+                    ps.Full = true;
                 }
+                _purifierStatus[inst] = ps;
             }
+            if (r.Machines > 0) _statusVersion++;
             return r;
         }
 

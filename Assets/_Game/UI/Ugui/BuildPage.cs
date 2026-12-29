@@ -28,6 +28,7 @@ namespace Game.UI
             var all = _b.Building.AllBuildings;
             for (int i = 0; i < all.Count; i++)
                 sb.Append(_b.Base.CountBuilding(all[i].Id)).Append(_b.Building.CanBuild(_b.Bag, all[i].Id) ? '1' : '0');
+            if (_b.Water != null) sb.Append('|').Append(_b.Water.StatusVersion);
             return sb.ToString();
         }
 
@@ -278,15 +279,57 @@ namespace Game.UI
             if (ucfg != null && inst.Id == ucfg.ChargerBuildingId)
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " 份" + _b.DisplayName(ucfg.ChargerFuelItemId) + "，人在据点睡觉时把手电充满";
             if (inst.Id == "water_well")
-                return "每天抽 2 份地下水（可能带污染，污水需净化）";
+                return WellStatusText(inst);
             if (inst.Id == "water_purifier")
-                return "每天耗 1 块布做滤芯，最多净化 2 份污水（污水变净水）";
+                return PurifierStatusText(inst);
             if (def != null && def.StorageCapacity > 0f)
                 return "仓库 +" + (def.StorageCapacity * inst.Level).ToString("0") + " 公斤 / +"
                      + (def.StorageVolume * inst.Level).ToString("0") + " 升 / +" + (def.StorageSlots * inst.Level) + " 格";
             if (def != null && def.ProducesPerDay > 0f && !string.IsNullOrEmpty(def.ProducesId))
                 return "每天 +" + (def.ProducesPerDay * inst.Level) + " " + _b.DisplayName(def.ProducesId);
             return "无产出";
+        }
+
+        string WellStatusText(BuildingInstance inst)
+        {
+            var wc = _b.WaterCfg;
+            var ws = _b.Water != null ? _b.Water.WellStatusOf(inst) : null;
+            int per = wc != null && wc.WellDrawPerDay > 0 ? wc.WellDrawPerDay : 2;
+            if (ws == null)
+            {
+                float rate = wc != null && !float.IsNaN(wc.WellPollutionRate) ? wc.WellPollutionRate : 0.5f;
+                if (rate < 0f) rate = 0f;
+                else if (rate > 1f) rate = 1f;
+                return "今日产量：待结算（每天抽 " + per + " 份，污水率 " + (rate * 100f).ToString("0") + "%）";
+            }
+            string s = "今日产量：" + ws.Drawn + " 份（净水 " + ws.Clean + " / 污水 " + ws.Dirty + "）";
+            if (ws.Full > 0) s += "；仓库满了 " + ws.Full + " 份没装下";
+            return s;
+        }
+
+        string PurifierStatusText(BuildingInstance inst)
+        {
+            var wc = _b.WaterCfg;
+            string filterId = wc != null && !string.IsNullOrEmpty(wc.PurifierFilterItemId) ? wc.PurifierFilterItemId : "cloth";
+            string filterName = _b.DisplayName(filterId);
+            string dirtyId = wc != null && !string.IsNullOrEmpty(wc.DirtyWaterId) ? wc.DirtyWaterId : "dirty_water";
+            string dirtyName = _b.DisplayName(dirtyId);
+            int filterPer = wc != null && wc.PurifierFilterPerDay > 0 ? wc.PurifierFilterPerDay : 1;
+            int maxDirty = wc != null && wc.PurifierMaxDirtyPerDay > 0 ? wc.PurifierMaxDirtyPerDay : 2;
+            var ps = _b.Water != null ? _b.Water.PurifierStatusOf(inst) : null;
+            if (ps == null)
+                return "今日产量：待结算（每天耗 " + filterPer + " 块" + filterName
+                     + "，最多净化 " + maxDirty + " 份" + dirtyName + "）";
+            if (ps.NoFilter)
+                return "今日停机：缺" + filterName + "（每天需 " + filterPer + " 块做滤芯）";
+            if (ps.NoDirty)
+                return "今日停机：缺" + dirtyName + "（没有可净化的污水）";
+            if (ps.Full)
+                return "今日停机：仓库满了，净水装不下";
+            if (ps.Purified > 0)
+                return "今日产量：" + ps.Purified + " 份净水（净化 " + ps.Purified + " 份" + dirtyName
+                     + "，耗 " + ps.FilterUsed + " 块" + filterName + "）";
+            return "今日产量：0 份（未净化）";
         }
 
         string UpgradeText(int index, BuildingInstance inst)
