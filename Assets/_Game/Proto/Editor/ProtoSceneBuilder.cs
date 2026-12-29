@@ -108,7 +108,7 @@ namespace Game.Proto.EditorTools
             cam.fieldOfView = 32f;
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 50f;
-            camGo.transform.position = new Vector3(0f, 1.15f, -3.7f);
+            camGo.transform.position = new Vector3(0f, 1.15f, 3.7f);
             camGo.transform.LookAt(new Vector3(0f, 0.92f, 0f));
 
             var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
