@@ -6,6 +6,7 @@
 // ============================================================
 using System.Collections.Generic;
 using UnityEngine;
+using Game.Core.Appearance;
 using Game.Core.Bootstrap;
 using Game.Core.Config;
 using Game.Core.Events;
@@ -147,9 +148,14 @@ namespace Game.View
             if (!string.IsNullOrEmpty(spotId)) _spots.TryGetValue(spotId, out spotGo);
             if (spotGo == null) { HideHomeVisual(); return; }
 
-            string path = b.HomeRepair != null
-                ? b.HomeRepair.BuildingSpritePath(b.Base)
-                : "Art/Sprites/building_base_before";
+            // v1.2.8 K5：已占楼看修复前/后整楼图；建成自建家按所选家类型换 5 张场景图之一
+            string repairPath = b.HomeRepair != null ? b.HomeRepair.BuildingSpritePath(b.Base) : "";
+            var built = b.HomeTypes != null ? b.HomeTypes.BuiltType(b.Base) : null;
+            string path = HomeLook.SpritePath(
+                b.Base.HomeSet,
+                built != null ? built.Id : "",
+                built != null ? built.Sprite : "",
+                repairPath);
             if (string.IsNullOrEmpty(path) || Resources.Load<Texture2D>(path) == null) { HideHomeVisual(); return; }
 
             if (_homeBillboard == null)
