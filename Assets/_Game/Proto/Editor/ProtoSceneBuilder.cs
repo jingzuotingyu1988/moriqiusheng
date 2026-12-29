@@ -42,15 +42,16 @@ namespace Game.Proto.EditorTools
 
             // 基础环境光：只为能看清模型，观感调校留给动A4。
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.30f, 0.31f, 0.33f, 1f);
+            RenderSettings.ambientLight = new Color(0.36f, 0.37f, 0.40f, 1f);
 
             var lightGo = new GameObject("BasicLight");
             var light = lightGo.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.15f;
+            light.intensity = 1.05f;
             light.color = new Color(1f, 0.97f, 0.92f, 1f);
             light.shadows = LightShadows.Soft;
-            lightGo.transform.rotation = Quaternion.Euler(46f, -32f, 0f);
+            lightGo.transform.position = new Vector3(2.5f, 4.5f, 4.0f);
+            lightGo.transform.LookAt(new Vector3(0f, 0.9f, 0f));
 
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name = "Ground";
