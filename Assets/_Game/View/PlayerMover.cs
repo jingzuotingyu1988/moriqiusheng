@@ -6,6 +6,7 @@
 using UnityEngine;
 using Game.Control;
 using Game.Core.Bootstrap;
+using Game.Sim.Water;
 
 namespace Game.View
 {
@@ -53,7 +54,12 @@ namespace Game.View
             bool sprinting = InputReader.Sprint && canSprint && dir.sqrMagnitude > 0.01f;
 
             if (sprinting && _game != null)
+            {
                 _game.Player.Apply(0f, 0f, 0f, -SprintStaminaCost * Time.deltaTime);
+                // v1.3.0 水A3：跑步额外扣口渴（数值走 water.json）
+                if (_game.Water != null)
+                    _game.Water.ApplyActivityThirst(_game.Player, WaterActivity.Sprint, Time.deltaTime);
+            }
 
             float speed = sprinting ? SprintSpeed : WalkSpeed;
 

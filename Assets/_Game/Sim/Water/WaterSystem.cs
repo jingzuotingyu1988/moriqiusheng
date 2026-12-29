@@ -9,6 +9,8 @@ using Game.Data.Runtime;
 
 namespace Game.Sim.Water
 {
+    public enum WaterActivity { Sprint, Melee, Shoot, Search }
+
     public interface IWaterSystem
     {
         string CleanWaterId { get; }
@@ -21,6 +23,10 @@ namespace Game.Sim.Water
         bool CanDrinkDirectly(string itemId);
         /// v1.3.0 水A2：每日保底配给——背包和仓库都没有净水时补 1 份到背包；已有就不补
         int TryDailyRation(Inventory bag, Inventory warehouse);
+        /// v1.3.0 水A3：活动口渴——按动作类型和数量算额外口渴（跑步按秒，其余按次）
+        float ActivityThirstCost(WaterActivity activity, float amount);
+        /// v1.3.0 水A3：把活动口渴扣到玩家身上，返回实际扣掉的数值
+        float ApplyActivityThirst(PlayerState player, WaterActivity activity, float amount);
     }
 
     public class WaterSystem : IWaterSystem
@@ -83,6 +89,29 @@ namespace Game.Sim.Water
                 added++;
             }
             return added;
+        }
+
+        public float ActivityThirstCost(WaterActivity activity, float amount)
+        {
+            if (_cfg == null || _cfg.ActivityThirst == null || amount <= 0f) return 0f;
+            ActivityThirstConfig a = _cfg.ActivityThirst;
+            switch (activity)
+            {
+                case WaterActivity.Sprint: return a.SprintPerSecond * amount;
+                case WaterActivity.Melee: return a.MeleePerSwing * amount;
+                case WaterActivity.Shoot: return a.ShootPerShot * amount;
+                case WaterActivity.Search: return a.SearchPerAction * amount;
+                default: return 0f;
+            }
+        }
+
+        public float ApplyActivityThirst(PlayerState player, WaterActivity activity, float amount)
+        {
+            if (player == null || player.IsDead) return 0f;
+            float cost = ActivityThirstCost(activity, amount);
+            if (cost <= 0f) return 0f;
+            player.Apply(0f, -cost, 0f, 0f);
+            return cost;
         }
     }
 }

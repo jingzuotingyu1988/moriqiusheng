@@ -12,6 +12,7 @@ using Game.Core.Audio;
 using Game.Core.Bootstrap;
 using Game.Core.Config;
 using Game.Core.Events;
+using Game.Sim.Water;
 
 namespace Game.View
 {
@@ -56,6 +57,8 @@ namespace Game.View
 
             _cd = b.Ranged.Interval(gun);
             b.Player.Apply(0f, 0f, 0f, -StaminaCost);
+            // v1.3.0 水A3：射击额外扣口渴（数值走 water.json）
+            if (b.Water != null) b.Water.ApplyActivityThirst(b.Player, WaterActivity.Shoot, 1f);
             b.Ranged.ConsumeShot(b.Bag, gun);
             EventBus.Publish(new SfxCueEvent(SfxId.Gun));
 

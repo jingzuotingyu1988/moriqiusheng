@@ -11,6 +11,7 @@ using Game.Core.Config;
 using Game.Core.Events;
 using Game.Core.Settings;
 using Game.UI;
+using Game.Sim.Water;
 
 namespace Game.View
 {
@@ -56,6 +57,8 @@ namespace Game.View
 
             _cd = Cooldown;
             b.Player.Apply(0f, 0f, 0f, -StaminaCost);
+            // v1.3.0 水A3：挥砍额外扣口渴（数值走 water.json）
+            if (b.Water != null) b.Water.ApplyActivityThirst(b.Player, WaterActivity.Melee, 1f);
             Game.Core.Events.EventBus.Publish(
                 new Game.Core.Events.SfxCueEvent(Game.Core.Audio.SfxId.Chop));   // v0.79
 

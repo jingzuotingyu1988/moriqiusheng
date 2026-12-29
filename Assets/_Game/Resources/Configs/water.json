@@ -2,5 +2,11 @@
   "CleanWaterId": "water",
   "DirtyWaterId": "dirty_water",
   "DirtyWaterPurifiable": true,
-  "DailyRation": 1
+  "DailyRation": 1,
+  "ActivityThirst": {
+    "SprintPerSecond": 0.1,
+    "MeleePerSwing": 0.4,
+    "ShootPerShot": 0.25,
+    "SearchPerAction": 0.6
+  }
 }

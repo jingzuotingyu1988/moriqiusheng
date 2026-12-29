@@ -152,6 +152,16 @@ namespace Game.Core.Config
         public float FlashlightDrainPerMinute = 4f;
     }
 
+    /// v1.3.0 水A3：活动口渴配置（跑步每秒 / 挥砍每下 / 射击每发 / 搜刮每次）
+    [Serializable]
+    public class ActivityThirstConfig
+    {
+        public float SprintPerSecond = 0.1f;
+        public float MeleePerSwing = 0.4f;
+        public float ShootPerShot = 0.25f;
+        public float SearchPerAction = 0.6f;
+    }
+
     /// v1.3.0 水A1：水系统基础口径（后续每日配给 / 活动口渴 / 水井净水机都在这里扩展）
     [Serializable]
     public class WaterConfig
@@ -160,6 +170,7 @@ namespace Game.Core.Config
         public string DirtyWaterId = "dirty_water";
         public bool DirtyWaterPurifiable = true;
         public int DailyRation = 1;   // v1.3.0 水A2：每天早上背包和仓库都没净水时，补到背包的份数
+        public ActivityThirstConfig ActivityThirst = new ActivityThirstConfig();   // v1.3.0 水A3
     }
 
     /// 区域里的一个搜刮点（位置与颜色也外置，免得改地图要动代码）

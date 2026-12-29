@@ -11,6 +11,7 @@ using Game.Core.Save;
 using Game.Core.Clock;
 using Game.Data.Runtime;
 using Game.Sim.Survival;
+using Game.Sim.Water;
 using Game.Sim.Crafting;
 using Game.Sim.Building;
 using Game.Sim.Loot;
@@ -550,6 +551,7 @@ namespace Game.Core.Bootstrap
             if (left <= 0)
                 return "翻空了——这地方被人翻过好几遍，明天再来（每天会回一点）";
 
+            ApplySearchThirst();   // v1.3.0 水A3：搜刮额外扣口渴
             int seed = System.Environment.TickCount;
             string regionId = CurrentRegion != null ? CurrentRegion.Id : null;
             List<LootDrop> drops = Loot.Roll(spotId, regionId, seed);
@@ -710,6 +712,7 @@ namespace Game.Core.Bootstrap
 
         string DoSearchRoom(Game.Sim.Loot.InteriorRoom room)
         {
+            ApplySearchThirst();   // v1.3.0 水A3：翻柜子 / 搜房间额外扣口渴
             string spotId = _interior.SpotId;
             int seed = System.Environment.TickCount + room.Floor * 31 + room.Index * 7;
             string regionId = CurrentRegion != null ? CurrentRegion.Id : null;
@@ -759,6 +762,12 @@ namespace Game.Core.Bootstrap
             // v36：这栋楼的进度落进字典，存档时一起写出去
             _interiorBits[KeyOfSpot(spotId)] = _interiorSys.ToBits(_interior);
             return sb.ToString();
+        }
+
+        void ApplySearchThirst()
+        {
+            if (Water != null && Player != null)
+                Water.ApplyActivityThirst(Player, WaterActivity.Search, 1f);
         }
 
         public string InteriorHint()
