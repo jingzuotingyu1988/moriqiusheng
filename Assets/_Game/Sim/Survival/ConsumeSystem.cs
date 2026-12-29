@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using Game.Core.Config;
+using Game.Core.Appearance;
 using Game.Data.Runtime;
 
 namespace Game.Sim.Survival
@@ -25,10 +26,15 @@ namespace Game.Sim.Survival
         ConsumeResult Use(string id, Inventory bag, PlayerState player);
         /// 这件东西现在能不能用（界面上按钮亮不亮）
         bool CanUse(string id);
+        /// 这件东西能不能用来洗脸 / 洗衣（只有净水可以）
+        bool CanWash(string id);
+        /// 洗脸 / 洗衣：花 1 份净水，把玩家外观切到「洗净·仍破」
+        ConsumeResult Wash(string id, Inventory bag, PlayerState player);
     }
 
     public class ConsumeSystem : IConsumeSystem
     {
+        public const string WaterId = "water";
         readonly Dictionary<string, ItemDef> _defs = new Dictionary<string, ItemDef>();
         readonly IInjurySystem _injury;
 
@@ -52,6 +58,30 @@ namespace Game.Sim.Survival
             if (string.IsNullOrEmpty(id) || !_defs.TryGetValue(id, out d) || d == null) return false;
             return d.HungerRestore != 0f || d.ThirstRestore != 0f || d.HealthRestore != 0f
                    || d.WoundCure != 0f || d.InfectionCure != 0f || d.FeverCure != 0f;
+        }
+
+        public bool CanWash(string id)
+        {
+            ItemDef d;
+            return id == WaterId && _defs.TryGetValue(id, out d) && d != null;
+        }
+
+        public ConsumeResult Wash(string id, Inventory bag, PlayerState player)
+        {
+            var r = new ConsumeResult();
+            if (bag == null || player == null) { r.Message = "用不了"; return r; }
+
+            ItemDef d;
+            if (!_defs.TryGetValue(id, out d) || d == null) { r.Message = "没有这件东西"; return r; }
+            if (id != WaterId) { r.Message = d.Name + " 不能用来洗脸 / 洗衣（只有净水可以）"; return r; }
+            if (bag.Count(id) <= 0) { r.Message = "背包里没有 " + d.Name; return r; }
+            if (player.IsDead) { r.Message = "已经倒下了"; return r; }
+            if (!bag.TryRemove(id, 1)) { r.Message = "背包里没有 " + d.Name; return r; }
+
+            PlayerLook.Set(PlayerLookState.Washed);
+            r.Ok = true;
+            r.Message = "用了 " + d.Name + "：洗了脸和衣服（洗净·仍破）";
+            return r;
         }
 
         public ConsumeResult Use(string id, Inventory bag, PlayerState player)

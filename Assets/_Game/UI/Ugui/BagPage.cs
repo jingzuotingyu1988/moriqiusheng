@@ -208,13 +208,32 @@ namespace Game.UI
 
             if (_b.CanUseItem(id))
             {
-                var useBtn = Btn(panel.transform, "用一件（" + name + "）", UiTheme.Accent, delegate
+                bool isWater = _b.Consume != null && _b.Consume.CanWash(id);
+                var useBtn = Btn(panel.transform, isWater ? "喝（" + name + "）" : "用一件（" + name + "）", UiTheme.Accent, delegate
                 {
                     string msg = _b.UseItem(id);
                     Game.Core.Events.EventBus.Publish(new Game.Core.Events.ToastEvent(msg));
                     MarkDirty();
                 }, 24);
                 UiKit.At(useBtn.GetComponent<RectTransform>(), 16f, y, dw - 32f, 120f);
+                y += 126f;
+            }
+
+            // v1.2.1 C1：净水还能洗脸 / 洗衣（花 1 份净水，外观切到「洗净·仍破」）
+            if (_b.Consume != null && _b.Consume.CanWash(id))
+            {
+                var washBtn = Btn(panel.transform, "洗脸 / 洗衣（" + name + "）", new Color(0.20f, 0.32f, 0.34f, 1f), delegate
+                {
+                    var res = _b.Consume.Wash(id, _b.Bag, _b.Player);
+                    if (res.Ok)
+                    {
+                        _b.RefreshBagCapacity();
+                        Game.Core.Events.EventBus.Publish(new Game.Core.Events.BaseChangedEvent());
+                    }
+                    Game.Core.Events.EventBus.Publish(new Game.Core.Events.ToastEvent(res.Message));
+                    MarkDirty();
+                }, 24);
+                UiKit.At(washBtn.GetComponent<RectTransform>(), 16f, y, dw - 32f, 120f);
                 y += 126f;
             }
 
