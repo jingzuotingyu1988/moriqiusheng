@@ -162,17 +162,23 @@ namespace Game.UI
                 // UGUI 页面层：盖在内容区上
                 if (_pageLayer != null) UiKit.Place(_pageLayer, UiLayout.ContentRect(w, h), w, h);
 
-                // 动作键与摇杆（位置按屏幕百分比，直径不低于触摸最小尺寸）
+                // 动作键与摇杆（v1.2.7 I2：按《明日之后》习惯重排）
+                // 左下摇杆
                 PlaceAt(_stickBase, new Vector2(w * 0.14f, h * 0.15f), touch * 2.2f, w, h);
                 _stickKnobSize = touch * 1.15f;
 
-                PlaceAt(Rt(_btnAttack), new Vector2(w * 0.885f, h * 0.20f), touch * 1.35f, w, h);
-                if (_btnShoot != null) PlaceAt(Rt(_btnShoot), new Vector2(w * 0.885f, h * 0.345f), touch * 1.15f, w, h);
-                PlaceAt(Rt(_btnInteract), new Vector2(w * 0.740f, h * 0.135f), touch * 1.15f, w, h);
-                PlaceAt(Rt(_btnBag), new Vector2(w * 0.865f, h * 0.440f), touch * 1.00f, w, h);
-                PlaceAt(Rt(_btnCancel), new Vector2(w * 0.700f, h * 0.380f), touch * 1.00f, w, h);
-                PlaceAt(Rt(_btnCar), new Vector2(w * 0.578f, h * 0.115f), touch * 0.92f, w, h);
-                PlaceAt(Rt(_btnFlash), new Vector2(w * 0.578f, h * 0.255f), touch * 0.92f, w, h);
+                // 右下最大攻击键，周边围三个常用小键（枪 / 拿 / 退）
+                PlaceAt(Rt(_btnAttack), new Vector2(w * 0.885f, h * 0.215f), touch * 1.55f, w, h);
+                if (_btnShoot != null) PlaceAt(Rt(_btnShoot), new Vector2(w * 0.765f, h * 0.295f), touch * 1.10f, w, h);
+                PlaceAt(Rt(_btnInteract), new Vector2(w * 0.775f, h * 0.130f), touch * 1.10f, w, h);
+                PlaceAt(Rt(_btnCancel), new Vector2(w * 0.840f, h * 0.410f), touch * 0.95f, w, h);
+
+                // 低频键（包 / 车 / 手电）沿右上角设置键下方竖排，不抢右下操作区
+                float rightX = w - 24f - touch * 0.5f;
+                float rightTopY = h - 24f - touch * 0.5f;
+                PlaceAt(Rt(_btnBag), new Vector2(rightX, rightTopY - touch * 1.08f), touch * 1.00f, w, h);
+                PlaceAt(Rt(_btnCar), new Vector2(rightX, rightTopY - touch * 2.14f), touch * 0.92f, w, h);
+                PlaceAt(Rt(_btnFlash), new Vector2(rightX, rightTopY - touch * 3.16f), touch * 0.92f, w, h);
             }
         }
 
