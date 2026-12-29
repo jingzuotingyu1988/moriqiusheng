@@ -249,6 +249,8 @@ namespace Game.UI
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " " + _b.DisplayName(ucfg.ChargerFuelItemId) + "，手电充满";
             if (d.Id == "water_well")
                 return "每天抽 2 份地下水（可能带污染，污水需净化）";
+            if (d.Id == "water_purifier")
+                return "每天耗 1 块布做滤芯，最多净化 2 份污水（污水变净水）";
             if (d.StorageCapacity > 0f)
                 return "仓库 +" + d.StorageCapacity.ToString("0") + " 公斤 / +" + d.StorageVolume.ToString("0") + " 升（每级翻倍）";
             if (d.ProducesPerDay > 0f && !string.IsNullOrEmpty(d.ProducesId))
@@ -277,6 +279,8 @@ namespace Game.UI
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " 份" + _b.DisplayName(ucfg.ChargerFuelItemId) + "，人在据点睡觉时把手电充满";
             if (inst.Id == "water_well")
                 return "每天抽 2 份地下水（可能带污染，污水需净化）";
+            if (inst.Id == "water_purifier")
+                return "每天耗 1 块布做滤芯，最多净化 2 份污水（污水变净水）";
             if (def != null && def.StorageCapacity > 0f)
                 return "仓库 +" + (def.StorageCapacity * inst.Level).ToString("0") + " 公斤 / +"
                      + (def.StorageVolume * inst.Level).ToString("0") + " 升 / +" + (def.StorageSlots * inst.Level) + " 格";

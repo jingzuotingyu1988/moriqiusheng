@@ -308,6 +308,32 @@
       "StorageCapacity": 0,
       "MaxLevel": 1,
       "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "water_purifier",
+      "Name": "净水机",
+      "Cost": [
+        {
+          "Id": "part_circuit",
+          "Count": 1
+        },
+        {
+          "Id": "part_metal",
+          "Count": 2
+        },
+        {
+          "Id": "part_wood",
+          "Count": 2
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 1.2,
+      "SizeY": 1.4,
+      "SizeZ": 1.0,
+      "StorageCapacity": 0,
+      "MaxLevel": 1,
+      "UpgradeCostMultiplier": 1.6
     }
   ]
 }
