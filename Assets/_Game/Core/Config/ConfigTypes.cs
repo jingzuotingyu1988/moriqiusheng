@@ -180,6 +180,29 @@ namespace Game.Core.Config
         public string Desc;     // 取舍说明
     }
 
+    /// v1.2.5 G1：后期自选家类型（公寓 / 仓库 / 医院 / 加油站 / 地堡），差异在储物、睡觉、做饭
+    [Serializable]
+    public class HomeTypeDef
+    {
+        public string Id;
+        public string Name;
+        public string Trait;
+        public string Desc;
+        public string Sprite;
+        public float StorageWeight = 25f;
+        public float StorageVolume = 40f;
+        public int StorageSlots = 12;
+        public float SleepMultiplier = 1f;   // 与床档恢复倍率相乘
+        public int CookFuelCost = 1;         // 煤气炉做一次饭要几块木板（0 = 不耗木板）
+        public int CookOutput = 1;           // 煤气炉做一次饭出几份罐头
+    }
+
+    [Serializable]
+    public class HomeTypeConfig
+    {
+        public List<HomeTypeDef> Types = new List<HomeTypeDef>();
+    }
+
     /// v1.2.3 E4：楼体修复的一档（材料 / 耗时 / 外观 / 床的恢复倍率）
     [Serializable]
     public class RepairTierDef

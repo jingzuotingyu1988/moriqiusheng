@@ -1,0 +1,69 @@
+{
+  "Types": [
+    {
+      "Id": "apartment",
+      "Name": "公寓",
+      "Trait": "住得舒服",
+      "Desc": "房间规整、床铺舒服：睡觉恢复最好，储物够日常用。",
+      "Sprite": "home_apartment",
+      "StorageWeight": 35,
+      "StorageVolume": 55,
+      "StorageSlots": 16,
+      "SleepMultiplier": 1.35,
+      "CookFuelCost": 1,
+      "CookOutput": 1
+    },
+    {
+      "Id": "warehouse",
+      "Name": "仓库",
+      "Trait": "地方大",
+      "Desc": "货架多、地方大：储物最多，睡觉和做饭一般。",
+      "Sprite": "home_warehouse",
+      "StorageWeight": 80,
+      "StorageVolume": 120,
+      "StorageSlots": 30,
+      "SleepMultiplier": 1.0,
+      "CookFuelCost": 1,
+      "CookOutput": 1
+    },
+    {
+      "Id": "hospital",
+      "Name": "医院",
+      "Trait": "养伤好",
+      "Desc": "有病床和药品柜：睡觉恢复最高，储物中等。",
+      "Sprite": "home_hospital",
+      "StorageWeight": 30,
+      "StorageVolume": 50,
+      "StorageSlots": 14,
+      "SleepMultiplier": 1.5,
+      "CookFuelCost": 1,
+      "CookOutput": 1
+    },
+    {
+      "Id": "gas_station",
+      "Name": "加油站",
+      "Trait": "做饭省料",
+      "Desc": "自带油灶：做饭不耗木板，储物中等偏上。",
+      "Sprite": "home_gas_station",
+      "StorageWeight": 32,
+      "StorageVolume": 60,
+      "StorageSlots": 14,
+      "SleepMultiplier": 1.05,
+      "CookFuelCost": 0,
+      "CookOutput": 1
+    },
+    {
+      "Id": "bunker",
+      "Name": "地堡",
+      "Trait": "大灶囤粮",
+      "Desc": "厚墙大灶：一次做 2 份罐头，储物最少但睡觉稳。",
+      "Sprite": "home_bunker",
+      "StorageWeight": 25,
+      "StorageVolume": 40,
+      "StorageSlots": 12,
+      "SleepMultiplier": 1.2,
+      "CookFuelCost": 1,
+      "CookOutput": 2
+    }
+  ]
+}
