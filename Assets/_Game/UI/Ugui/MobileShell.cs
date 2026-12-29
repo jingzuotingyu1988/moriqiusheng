@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Game.Control;
 using Game.Core.Bootstrap;
+using Game.Core.Settings;
 using Game.UI.Ugui;
 
 namespace Game.UI
@@ -16,6 +17,7 @@ namespace Game.UI
     public class MobileShell : MonoBehaviour
     {
         public static bool Active;
+        public static MobileShell I;
 
         /// <summary>v0.69：这一页已经换成 UGUI，IMGUI 就别再画了。</summary>
         public static bool PageIsUgui(int tab)
@@ -43,6 +45,7 @@ namespace Game.UI
 
         void Awake()
         {
+            I = this;
             _root = GetComponent<UiRoot>();
             if (_root == null) _root = Object.FindObjectOfType<UiRoot>();
         }
@@ -60,6 +63,7 @@ namespace Game.UI
         void OnDestroy()
         {
             Active = false;
+            if (I == this) I = null;
         }
 
         void Update()
@@ -162,23 +166,19 @@ namespace Game.UI
                 // UGUI 页面层：盖在内容区上
                 if (_pageLayer != null) UiKit.Place(_pageLayer, UiLayout.ContentRect(w, h), w, h);
 
-                // 动作键与摇杆（v1.2.7 I2：按《明日之后》习惯重排）
-                // 左下摇杆
+                // 动作键与摇杆（v1.2.7 I3：默认/自定义方案都走 ControlLayoutKit）
+                // 左下摇杆不动（大小继续走设置里的「摇杆大小」）
                 PlaceAt(_stickBase, new Vector2(w * 0.14f, h * 0.15f), touch * 2.2f, w, h);
                 _stickKnobSize = touch * 1.15f;
 
-                // 右下最大攻击键，周边围三个常用小键（枪 / 拿 / 退）
-                PlaceAt(Rt(_btnAttack), new Vector2(w * 0.885f, h * 0.215f), touch * 1.55f, w, h);
-                if (_btnShoot != null) PlaceAt(Rt(_btnShoot), new Vector2(w * 0.765f, h * 0.295f), touch * 1.10f, w, h);
-                PlaceAt(Rt(_btnInteract), new Vector2(w * 0.775f, h * 0.130f), touch * 1.10f, w, h);
-                PlaceAt(Rt(_btnCancel), new Vector2(w * 0.840f, h * 0.410f), touch * 0.95f, w, h);
-
-                // 低频键（包 / 车 / 手电）沿右上角设置键下方竖排，不抢右下操作区
-                float rightX = w - 24f - touch * 0.5f;
-                float rightTopY = h - 24f - touch * 0.5f;
-                PlaceAt(Rt(_btnBag), new Vector2(rightX, rightTopY - touch * 1.08f), touch * 1.00f, w, h);
-                PlaceAt(Rt(_btnCar), new Vector2(rightX, rightTopY - touch * 2.14f), touch * 0.92f, w, h);
-                PlaceAt(Rt(_btnFlash), new Vector2(rightX, rightTopY - touch * 3.16f), touch * 0.92f, w, h);
+                // 7 个动作键按当前方案的屏幕比例、大小、透明度摆放
+                PlaceControl(0, _btnAttack, w, h, touch);
+                PlaceControl(1, _btnShoot, w, h, touch);
+                PlaceControl(2, _btnInteract, w, h, touch);
+                PlaceControl(3, _btnCancel, w, h, touch);
+                PlaceControl(4, _btnBag, w, h, touch);
+                PlaceControl(5, _btnCar, w, h, touch);
+                PlaceControl(6, _btnFlash, w, h, touch);
             }
         }
 
@@ -476,6 +476,7 @@ namespace Game.UI
 
         Button _btnAttack, _btnInteract, _btnBag, _btnCancel, _btnCar, _btnFlash;
         Button _btnShoot;   // v1.0.2 枪
+        Color[] _btnBaseColors;   // v1.2.7 I3：自定义透明度乘在原始底色上
 
         void BuildActionButtons()
         {
@@ -493,6 +494,51 @@ namespace Game.UI
                 delegate { TouchState.Press("car"); });
             _btnFlash = UiKit.Btn(_panel, "Flash", "灯", new Color(0.58f, 0.52f, 0.22f, 0.70f), UiTheme.Text, 24,
                 delegate { TouchState.Press("flash"); });
+
+            _btnBaseColors = new Color[7];
+            _btnBaseColors[0] = ImgColor(_btnAttack);
+            _btnBaseColors[1] = ImgColor(_btnShoot);
+            _btnBaseColors[2] = ImgColor(_btnInteract);
+            _btnBaseColors[3] = ImgColor(_btnCancel);
+            _btnBaseColors[4] = ImgColor(_btnBag);
+            _btnBaseColors[5] = ImgColor(_btnCar);
+            _btnBaseColors[6] = ImgColor(_btnFlash);
+        }
+
+        static Color ImgColor(Button btn)
+        {
+            var img = btn != null ? btn.targetGraphic as Image : null;
+            return img != null ? img.color : Color.white;
+        }
+
+        /// <summary>方案/单键改动后立刻重排一次 HUD（设置弹层里改完马上在后台生效）。</summary>
+        public static void ApplyLayout()
+        {
+            if (I == null) return;
+            int w = Screen.width, h = Screen.height;
+            if (w <= 0 || h <= 0) return;
+            I._lastW = w;
+            I._lastH = h;
+            I.Layout(w, h);
+        }
+
+        void PlaceControl(int index, Button btn, int w, int h, float touch)
+        {
+            if (btn == null) return;
+            ControlLayoutKit.KeyLayout v = ControlLayoutKit.GetActive(index);
+            float dia = ControlLayoutKit.BaseDiameter(index) * touch * v.Scale;
+            float half = dia * 0.5f;
+            float cx = Mathf.Clamp(v.X * w, Mathf.Min(half, w * 0.5f), Mathf.Max(w - half, w * 0.5f));
+            float cy = Mathf.Clamp(v.Y * h, Mathf.Min(half, h * 0.5f), Mathf.Max(h - half, h * 0.5f));
+            PlaceAt(Rt(btn), new Vector2(cx, cy), dia, w, h);
+
+            var img = btn.targetGraphic as Image;
+            if (img != null && _btnBaseColors != null && index >= 0 && index < _btnBaseColors.Length)
+            {
+                Color c = _btnBaseColors[index];
+                c.a = Mathf.Clamp01(c.a * v.Alpha);
+                img.color = c;
+            }
         }
 
         static RectTransform Rt(Component c)

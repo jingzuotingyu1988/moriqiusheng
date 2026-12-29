@@ -148,6 +148,11 @@ namespace Game.UI
                 });
             }
 
+            // v1.2.7 I3：自定义按键入口（3 套方案、拖动摆位、调大小透明度）
+            var layoutBtn = UiKit.Btn(_body, "CustomLayout", "自定义按键", new Color(0.20f, 0.28f, 0.34f, 1f),
+                UiTheme.Text, 24, delegate { ControlLayoutSheet.Toggle(); });
+            UiKit.At(layoutBtn.GetComponent<RectTransform>(), 950f, 408f, 250f, 100f);
+
             // ④ 自动存档
             Row(540f, "每天自动存档", b.AutoSaveOn ? "开" : "关");
             Pick(290f, 540f, 200f, "开", b.AutoSaveOn, delegate
