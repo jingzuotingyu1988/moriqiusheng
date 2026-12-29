@@ -168,6 +168,18 @@ namespace Game.Core.Config
         public float DistanceKm = 10f;
     }
 
+    /// 前期占楼候选：复用区域里已有的搜刮点建筑，只给玩家三选一
+    [Serializable]
+    public class HomeCandidateDef
+    {
+        public string Id;       // 候选楼 id
+        public string Name;     // 给玩家看的楼名
+        public string SpotId;   // 对应 regions.json 里的已有搜刮点
+        public string Trait;    // 取舍标签：离物资近 / 好修 / 离水近
+        public string Tag;      // 机器可读取舍：supply / repair / water
+        public string Desc;     // 取舍说明
+    }
+
     /// 一张地图。通关条件填 0 = 用 GameBootstrap 里的全局值
     /// 区域对某种货的偏好：概率倍率 / 数量倍率（1 = 不变）
     [Serializable]
@@ -199,6 +211,9 @@ namespace Game.Core.Config
         public float SpawnZ;
 
         public List<RegionSpotDef> Spots = new List<RegionSpotDef>();
+
+        /// v1.2.3：前期占楼候选（北岸废城放 3 栋，E2 起可选）
+        public List<HomeCandidateDef> HomeCandidates = new List<HomeCandidateDef>();
 
         public int EnemyBaseCount = 2;
         public int EnemyMaxCount = 6;

@@ -191,6 +191,32 @@
           "DistanceKm": 30
         }
       ],
+      "HomeCandidates": [
+        {
+          "Id": "home_supermarket",
+          "Name": "超市仓库",
+          "SpotId": "supermarket",
+          "Trait": "离物资近",
+          "Tag": "supply",
+          "Desc": "离街角小卖部和超市仓库近，前期搜刮补货方便；楼体大，修起来更费料。"
+        },
+        {
+          "Id": "home_garage",
+          "Name": "工地车库",
+          "SpotId": "construction",
+          "Trait": "好修",
+          "Tag": "repair",
+          "Desc": "结构简单、修补省料；离物资点稍远。"
+        },
+        {
+          "Id": "home_wharf",
+          "Name": "码头仓库",
+          "SpotId": "wharf",
+          "Trait": "离水近",
+          "Tag": "water",
+          "Desc": "靠水，后续取水方便；离城区和物资点最远。"
+        }
+      ],
       "RoadFactor": 2.0
     },
     {
