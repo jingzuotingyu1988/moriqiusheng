@@ -1,0 +1,8 @@
+Suit 女性角色（1.4 样机用）
+
+来源：Quaternius《Ultimate Modular Women Pack》
+官方页：https://quaternius.com/packs/ultimatemodularwomen.html
+许可证：CC0（官方页标注：个人与商业项目免费使用）
+模型文件：Suit.fbx（由 Cinevva 公开的 Suit.glb 用 Blender 4.2 转出，保留原 24 个动作）
+实测：6,482 三角面、62 关节、6 个纯色材质、0 贴图
+动作包含：Idle、Idle_Neutral、Walk、Run、Run_Back、Run_Left、Run_Right 等
