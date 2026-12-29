@@ -245,7 +245,7 @@ namespace Game.UI
             if (ucfg != null && d.Id == ucfg.StoveBuildingId)
                 return "每天烧 " + ucfg.StoveFuelPerDay + " " + _b.DisplayName(ucfg.StoveFuelItemId) + "，做 " + d.ProducesPerDay + " " + _b.DisplayName(d.ProducesId);
             if (ucfg != null && d.Id == ucfg.CollectorBuildingId)
-                return "每天换 " + ucfg.CollectorFilterPerDay + " " + _b.DisplayName(ucfg.CollectorFilterItemId) + "，蓄 " + d.ProducesPerDay + " " + _b.DisplayName(d.ProducesId);
+                return "收集雨水：" + ucfg.CollectorFilterPerDay + " 块布换 " + d.ProducesPerDay + " 份" + _b.DisplayName(d.ProducesId) + "/天（没布就断水）";
             if (ucfg != null && d.Id == ucfg.ChargerBuildingId)
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " " + _b.DisplayName(ucfg.ChargerFuelItemId) + "，手电充满";
             if (d.Id == "water_well")
@@ -273,9 +273,9 @@ namespace Game.UI
                      + "，做 " + (def != null ? (def.ProducesPerDay * inst.Level).ToString("0.#") : "?") + " 份"
                      + (def != null ? _b.DisplayName(def.ProducesId) : "");
             if (ucfg != null && inst.Id == ucfg.CollectorBuildingId)
-                return "每天换 " + ucfg.CollectorFilterPerDay + " 块" + _b.DisplayName(ucfg.CollectorFilterItemId)
-                     + "，蓄 " + (def != null ? (def.ProducesPerDay * inst.Level).ToString("0.#") : "?") + " 份"
-                     + (def != null ? _b.DisplayName(def.ProducesId) : "") + "（没布就断水）";
+                return "收集雨水：" + ucfg.CollectorFilterPerDay + " 块布换 "
+                     + (def != null ? (def.ProducesPerDay * inst.Level).ToString("0.#") : "?") + " 份"
+                     + (def != null ? _b.DisplayName(def.ProducesId) : "") + "/天（没布就断水）";
             if (ucfg != null && inst.Id == ucfg.ChargerBuildingId)
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " 份" + _b.DisplayName(ucfg.ChargerFuelItemId) + "，人在据点睡觉时把手电充满";
             if (inst.Id == "water_well")
