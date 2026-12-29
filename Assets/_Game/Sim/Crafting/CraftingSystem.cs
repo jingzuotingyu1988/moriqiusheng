@@ -6,6 +6,7 @@
 // v20：半成品链自检（不许 A 要 B、B 要 A，也不许三层以上）。
 // ============================================================
 using System.Collections.Generic;
+using Game.Core.Appearance;
 using Game.Core.Config;
 using Game.Data.Runtime;
 
@@ -22,6 +23,12 @@ namespace Game.Sim.Crafting
         List<string> CheckLoop();
         /// 这条配方产的是不是"半成品"（被别的配方/建筑当材料用）
         bool IsIntermediate(string itemId);
+        /// v1.2.1 C2：这条配方是不是「缝补衣服」（走 60 秒现实倒计时）
+        bool IsRepairRecipe(string recipeId);
+        bool RepairInProgress { get; }
+        float RepairRemaining { get; }
+        /// 推进缝补倒计时；刚好完成时返回 true
+        bool TickRepair(float dt);
     }
 
     public class CraftingSystem : ICraftingSystem
@@ -31,11 +38,15 @@ namespace Game.Sim.Crafting
         // 半成品判定：既要"有一条配方能造它"，又要"有东西要吃它"
         readonly HashSet<string> _produced = new HashSet<string>();
         readonly HashSet<string> _consumed = new HashSet<string>();
+        readonly ClothRepairSystem _repair;
 
         public CraftingSystem(RecipeConfig cfg) : this(cfg, null) { }
 
-        public CraftingSystem(RecipeConfig cfg, BuildingConfig buildings)
+        public CraftingSystem(RecipeConfig cfg, BuildingConfig buildings) : this(cfg, buildings, null) { }
+
+        public CraftingSystem(RecipeConfig cfg, BuildingConfig buildings, ClothRepairSystem repair)
         {
+            _repair = repair != null ? repair : new ClothRepairSystem();
             if (cfg != null && cfg.Recipes != null)
             {
                 for (int i = 0; i < cfg.Recipes.Count; i++)
@@ -150,6 +161,8 @@ namespace Game.Sim.Crafting
             if (r.Cost != null)
                 for (int i = 0; i < r.Cost.Count; i++)
                     if (bag.Count(r.Cost[i].Id) < r.Cost[i].Count) return false;
+            if (IsRepairRecipe(recipeId))
+                return _repair != null && _repair.CanStart(PlayerLook.State);
             return bag.CanAdd(r.OutputId, r.OutputCount);
         }
 
@@ -160,8 +173,26 @@ namespace Game.Sim.Crafting
             if (r.Cost != null)
                 for (int i = 0; i < r.Cost.Count; i++)
                     bag.TryRemove(r.Cost[i].Id, r.Cost[i].Count);
+            if (IsRepairRecipe(recipeId))
+            {
+                _repair.Begin();
+                return true;
+            }
             bag.TryAdd(r.OutputId, r.OutputCount);
             return true;
+        }
+
+        public bool IsRepairRecipe(string recipeId)
+        {
+            return recipeId == ClothRepairSystem.RecipeId;
+        }
+
+        public bool RepairInProgress { get { return _repair != null && _repair.InProgress; } }
+        public float RepairRemaining { get { return _repair != null ? _repair.Remaining : 0f; } }
+
+        public bool TickRepair(float dt)
+        {
+            return _repair != null && _repair.Tick(dt);
         }
     }
 }

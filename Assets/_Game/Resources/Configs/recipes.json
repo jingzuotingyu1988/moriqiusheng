@@ -123,6 +123,18 @@
       ],
       "OutputId": "part_metal",
       "OutputCount": 2
+    },
+    {
+      "Id": "r_cloth_repair",
+      "Name": "缝补衣服",
+      "Cost": [
+        {
+          "Id": "cloth",
+          "Count": 2
+        }
+      ],
+      "OutputId": "",
+      "OutputCount": 0
     }
   ]
 }

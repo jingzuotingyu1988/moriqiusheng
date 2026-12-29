@@ -93,6 +93,7 @@ namespace Game.Core.Bootstrap
         public RegionSlot CurrentSlot { get; private set; }
 
         public ICraftingSystem Crafting { get; private set; }
+        public ClothRepairSystem ClothRepair { get; private set; }   // v1.2.1 C2：缝补衣服 60 秒倒计时
         public IBuildingSystem Building { get; private set; }
 
         void LoadConfigs()
@@ -139,7 +140,8 @@ namespace Game.Core.Bootstrap
             Books = new BookSystem(BookCfg);
             Survival = new SurvivalSystem(SurvivalCfg, Clock.DayLengthSeconds);
             Flashlight = new FlashlightSystem(SurvivalCfg, Clock.DayLengthSeconds);
-            Crafting = new CraftingSystem(RecipeCfg, BuildingCfg);
+            ClothRepair = new ClothRepairSystem();   // v1.2.1 C2
+            Crafting = new CraftingSystem(RecipeCfg, BuildingCfg, ClothRepair);
             _placement = new CirclePlacement(BaseCenter.x, BaseCenter.z, BaseRadius);
             Building = new BuildingSystem(BuildingCfg, () => Books.Multiplier("build"), _placement);
             Loot = new LootSystem(LootCfg, RegionCfg);   // v19：带上片区偏好
@@ -366,6 +368,13 @@ namespace Game.Core.Bootstrap
         void OnTick(TickEvent e)
         {
             Survival.Tick(e.DeltaTime, Player, e.IsNight);
+
+            // v1.2.1 C2：缝补衣服走现实 60 秒倒计时，到点切「完好干净」
+            if (ClothRepair != null && ClothRepair.Tick(e.DeltaTime))
+            {
+                EventBus.Publish(new BaseChangedEvent());
+                EventBus.Publish(new ToastEvent("衣服缝补好了（完好干净）"));
+            }
 
             // v39：外伤流血 / 感染恶化（死不了，但一直拖着你）
             InjuryTickResult inj = Injury.Tick(e.DeltaTime, Player);
