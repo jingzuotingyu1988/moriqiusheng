@@ -109,7 +109,8 @@ namespace Game.UI
                 if (b == null) return;
                 b.NewGame();
                 Close();
-                ToastLog.Push("新的一天开始了：先去砍几根木头");
+                ToastLog.Push("新的一天开始了：先选一栋楼占间房安家");
+                HomePickPage.Show();   // v1.2.3 E2：开局弹选楼
             });
             UiKit.At(neu.GetComponent<RectTransform>(), (1920f - 620f) * 0.5f, 760f, 620f, 140f);
 

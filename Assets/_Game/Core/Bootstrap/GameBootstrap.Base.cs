@@ -30,6 +30,7 @@ using Game.Sim.Plan;
 using Game.Sim.AiCraft;
 using Game.Core.Ai;
 using Game.Companion;
+using Game.Sim.Home;
 
 namespace Game.Core.Bootstrap
 {
@@ -95,6 +96,22 @@ namespace Game.Core.Bootstrap
         public ICraftingSystem Crafting { get; private set; }
         public ClothRepairSystem ClothRepair { get; private set; }   // v1.2.1 C2：缝补衣服 60 秒倒计时
         public IBuildingSystem Building { get; private set; }
+        public HomeSystem Home { get; private set; }   // v1.2.3 E2：前期占楼
+
+        /// <summary>选楼 → 占一楼 1 号房 → 设为据点；成不成回一句话</summary>
+        public string PickHome(string candidateId)
+        {
+            if (Home == null) return "占楼系统没准备好";
+            string msg;
+            if (!Home.Occupy(CurrentRegion, Base, candidateId, out msg)) return msg;
+            EventBus.Publish(new BaseChangedEvent());
+            return msg;
+        }
+
+        public string HomeSummary()
+        {
+            return Home != null ? Home.Describe(CurrentRegion, Base) : "";
+        }
 
         void LoadConfigs()
         {
@@ -141,6 +158,7 @@ namespace Game.Core.Bootstrap
             Survival = new SurvivalSystem(SurvivalCfg, Clock.DayLengthSeconds);
             Flashlight = new FlashlightSystem(SurvivalCfg, Clock.DayLengthSeconds);
             ClothRepair = new ClothRepairSystem();   // v1.2.1 C2
+            Home = new HomeSystem();                 // v1.2.3 E2
             Crafting = new CraftingSystem(RecipeCfg, BuildingCfg, ClothRepair);
             _placement = new CirclePlacement(BaseCenter.x, BaseCenter.z, BaseRadius);
             Building = new BuildingSystem(BuildingCfg, () => Books.Multiplier("build"), _placement);
@@ -625,6 +643,10 @@ namespace Game.Core.Bootstrap
 
                     var slot = NewSlot(id);
                     slot.Base.LoadFrom(rs.BuildingList, rs.Residents, rs.Expeditions);
+                    slot.Base.HomeCandidateId = rs.HomeCandidateId ?? "";
+                    slot.Base.HomeFloor = rs.HomeFloor < 1 ? 1 : rs.HomeFloor;
+                    slot.Base.HomeRoom = rs.HomeRoom;
+                    slot.Base.HomeSet = rs.HomeSet && !string.IsNullOrEmpty(slot.Base.HomeCandidateId);
                     slot.Cleared = rs.Cleared;
                     LoadDroppedBags(slot, rs);   // v39
                     if (Storage != null) Storage.SyncCapacity(slot.Base, slot.Warehouse);

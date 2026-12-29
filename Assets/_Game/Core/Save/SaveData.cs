@@ -30,6 +30,12 @@ namespace Game.Core.Save
 
         // v25：死在这片地上掉下来的包
         public List<DroppedBagData> DroppedBags = new List<DroppedBagData>();
+
+        // v1.2.3 E2：前期占楼的家（老档默认没占）
+        public string HomeCandidateId = "";
+        public int HomeFloor = 1;
+        public int HomeRoom = -1;
+        public bool HomeSet;
     }
 
     /// v25：地上一个掉包
@@ -142,7 +148,7 @@ namespace Game.Core.Save
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 43;
+        public const int CurrentVersion = 44;
 
         public int Version = CurrentVersion;
 

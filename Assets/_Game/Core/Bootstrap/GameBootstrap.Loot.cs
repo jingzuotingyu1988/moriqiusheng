@@ -393,6 +393,10 @@ namespace Game.Core.Bootstrap
             {
                 var slot = kv.Value;
                 var rs = new RegionSaveData { RegionId = slot.Id, Cleared = slot.Cleared };
+                rs.HomeCandidateId = slot.Base.HomeCandidateId ?? "";
+                rs.HomeFloor = slot.Base.HomeFloor;
+                rs.HomeRoom = slot.Base.HomeRoom;
+                rs.HomeSet = slot.Base.HomeSet;
 
                 for (int i = 0; i < slot.Base.Buildings.Count; i++)
                 {

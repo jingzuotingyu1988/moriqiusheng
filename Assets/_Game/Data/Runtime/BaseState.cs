@@ -145,6 +145,12 @@ namespace Game.Data.Runtime
         /// v39：死在野外掉的包（掉在哪躺哪）
         public readonly List<DroppedBag> DroppedBags = new List<DroppedBag>();
 
+        /// v1.2.3 E2：前期占楼的家（哪栋候选楼、几楼几号房、是否已设为据点）
+        public string HomeCandidateId = "";
+        public int HomeFloor = 1;
+        public int HomeRoom = -1;
+        public bool HomeSet;
+
         /// 这个人是不是在外面（岗位产出要跳过）
         public bool IsAway(string residentName)
         {
@@ -182,6 +188,10 @@ namespace Game.Data.Runtime
             Buildings.Clear();
             Residents.Clear();
             Expeditions.Clear();
+            HomeCandidateId = "";
+            HomeFloor = 1;
+            HomeRoom = -1;
+            HomeSet = false;
         }
 
         public void LoadFrom(SaveData data)

@@ -623,6 +623,18 @@ namespace Game.Core.Save
                 d.Version = 28;
             }
 
+            // v43 -> v44：前期占楼的家（老档默认没占，字段默认值就够）
+            if (d.Version < 44)
+            {
+                if (d.Regions != null)
+                    for (int i = 0; i < d.Regions.Count; i++)
+                    {
+                        var rs = d.Regions[i];
+                        if (rs != null && rs.HomeCandidateId == null) rs.HomeCandidateId = "";
+                    }
+                d.Version = 44;
+            }
+
             if (d.Version < SaveData.CurrentVersion) d.Version = SaveData.CurrentVersion;
             return d;
         }

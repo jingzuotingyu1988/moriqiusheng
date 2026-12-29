@@ -26,7 +26,8 @@ namespace Game.UI
               .Append(_b.Colony.FoodDaysLeft(_b.Base, _b.Bag).ToString("0.0")).Append('|')
               .Append(_b.Player != null ? _b.Player.Wound.ToString("0") + _b.Player.Infection.ToString("0") + _b.Player.Fracture.ToString("0") : "").Append('|')
               .Append(_b.CanSleep() ? '1' : '0').Append('|')
-              .Append(_waitPick ? '1' : '0');
+              .Append(_waitPick ? '1' : '0').Append('|')
+              .Append(_b.Base.HomeSet ? '1' : '0').Append(_b.Base.HomeCandidateId).Append(_b.Base.HomeFloor).Append(_b.Base.HomeRoom);
             for (int i = 0; i < _b.Base.Residents.Count; i++)
                 sb.Append(_b.Base.Residents[i].Job).Append(_b.Base.Residents[i].Tier).Append(',');
             for (int i = 0; i < _b.BookCfg.Books.Count; i++)
@@ -51,6 +52,7 @@ namespace Game.UI
             _list = content;
 
             CardProgress();
+            CardHome();
             CardBooks();
             CardResidents();
             CardClinic();
@@ -123,6 +125,23 @@ namespace Game.UI
             bool cleared = _b.IsRegionCleared();
             Line(card, cleared ? "区域已稳定 —— 下一区域可解锁" : "条件未达成，先把这里守住", 22,
                 cleared ? UiTheme.Good : UiTheme.Dim, 32f);
+        }
+
+        // ---------------- 前期占楼的家 ----------------
+
+        void CardHome()
+        {
+            var card = Card("我的家");
+            if (_b.Base != null && _b.Base.HomeSet)
+            {
+                Line(card, _b.HomeSummary(), 22, UiTheme.Good, 34f);
+                Line(card, "楼体修复与房内功能在后面的小项里接入", 20, UiTheme.Dim, 30f);
+                return;
+            }
+
+            Line(card, "还没选楼——北岸废城有 3 栋候选楼，各有取舍", 22, UiTheme.Dim, 34f);
+            LineBtn(card, "选一栋楼，占一间房当据点", "占楼安家", new Color(0.24f, 0.36f, 0.30f, 1f),
+                delegate { HomePickPage.Show(); });
         }
 
         // ---------------- 书籍 ----------------
