@@ -51,6 +51,9 @@ namespace Game.UI
         {
             UiKit.Ensure();
             Build();
+            // v1.2.0 B3：点场景居民弹人物卡（拾取器 + 弹层），场景脚本不用改
+            if (GetComponent<Game.View.ClickPicker>() == null) gameObject.AddComponent<Game.View.ClickPicker>();
+            if (GetComponent<CharacterCardSheet>() == null) gameObject.AddComponent<CharacterCardSheet>();
             Active = true;
         }
 
