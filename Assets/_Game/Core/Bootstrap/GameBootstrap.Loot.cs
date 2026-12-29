@@ -415,6 +415,7 @@ namespace Game.Core.Bootstrap
                 if (slot.Base.HomeRepairQueue != null)
                     for (int qi = 0; qi < slot.Base.HomeRepairQueue.Count; qi++)
                         rs.HomeRepairQueue.Add(slot.Base.HomeRepairQueue[qi]);
+                rs.HomeTypeId = slot.Base.HomeTypeId ?? "";
 
                 for (int i = 0; i < slot.Base.Buildings.Count; i++)
                 {

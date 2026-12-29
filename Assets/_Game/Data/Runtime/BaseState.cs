@@ -172,6 +172,9 @@ namespace Game.Data.Runtime
         // v1.2.3 E5：全修队列表（元素为 "部位|档位|款式序号"，第一条是下一块要修的；当前正在修的不在表里）
         public readonly List<string> HomeRepairQueue = new List<string>();
 
+        // v1.2.5 G2：后期自建家类型（空 = 还没自建；公寓/仓库/医院/加油站/地堡）
+        public string HomeTypeId = "";
+
         /// 这个人是不是在外面（岗位产出要跳过）
         public bool IsAway(string residentName)
         {
@@ -228,6 +231,7 @@ namespace Game.Data.Runtime
             HomeRepairStyle = 0;
             HomeRepairRemaining = 0f;
             HomeRepairQueue.Clear();
+            HomeTypeId = "";
         }
 
         public void LoadFrom(SaveData data)

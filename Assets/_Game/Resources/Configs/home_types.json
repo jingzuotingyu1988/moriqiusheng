@@ -11,7 +11,8 @@
       "StorageSlots": 16,
       "SleepMultiplier": 1.35,
       "CookFuelCost": 1,
-      "CookOutput": 1
+      "CookOutput": 1,
+      "BuildCost": [ { "Id": "wood", "Count": 18 }, { "Id": "scrap", "Count": 10 }, { "Id": "glass", "Count": 6 }, { "Id": "cloth", "Count": 6 } ]
     },
     {
       "Id": "warehouse",
@@ -24,7 +25,8 @@
       "StorageSlots": 30,
       "SleepMultiplier": 1.0,
       "CookFuelCost": 1,
-      "CookOutput": 1
+      "CookOutput": 1,
+      "BuildCost": [ { "Id": "wood", "Count": 24 }, { "Id": "scrap", "Count": 16 }, { "Id": "aluminum", "Count": 6 } ]
     },
     {
       "Id": "hospital",
@@ -37,7 +39,8 @@
       "StorageSlots": 14,
       "SleepMultiplier": 1.5,
       "CookFuelCost": 1,
-      "CookOutput": 1
+      "CookOutput": 1,
+      "BuildCost": [ { "Id": "wood", "Count": 16 }, { "Id": "scrap", "Count": 12 }, { "Id": "glass", "Count": 8 }, { "Id": "cloth", "Count": 10 } ]
     },
     {
       "Id": "gas_station",
@@ -50,7 +53,8 @@
       "StorageSlots": 14,
       "SleepMultiplier": 1.05,
       "CookFuelCost": 0,
-      "CookOutput": 1
+      "CookOutput": 1,
+      "BuildCost": [ { "Id": "wood", "Count": 14 }, { "Id": "scrap", "Count": 18 }, { "Id": "aluminum", "Count": 6 }, { "Id": "wire", "Count": 4 } ]
     },
     {
       "Id": "bunker",
@@ -63,7 +67,8 @@
       "StorageSlots": 12,
       "SleepMultiplier": 1.2,
       "CookFuelCost": 1,
-      "CookOutput": 2
+      "CookOutput": 2,
+      "BuildCost": [ { "Id": "wood", "Count": 20 }, { "Id": "scrap", "Count": 24 }, { "Id": "cement", "Count": 12 } ]
     }
   ]
 }

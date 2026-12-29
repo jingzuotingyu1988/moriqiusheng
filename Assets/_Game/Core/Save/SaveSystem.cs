@@ -667,6 +667,18 @@ namespace Game.Core.Save
                 d.Version = 46;
             }
 
+            // v46 -> v47：后期自建家类型（老档默认还没自建）
+            if (d.Version < 47)
+            {
+                if (d.Regions != null)
+                    for (int i = 0; i < d.Regions.Count; i++)
+                    {
+                        var rs = d.Regions[i];
+                        if (rs != null && rs.HomeTypeId == null) rs.HomeTypeId = "";
+                    }
+                d.Version = 47;
+            }
+
             if (d.Version < SaveData.CurrentVersion) d.Version = SaveData.CurrentVersion;
             return d;
         }

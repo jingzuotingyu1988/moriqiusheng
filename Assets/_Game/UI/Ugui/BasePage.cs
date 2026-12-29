@@ -35,7 +35,8 @@ namespace Game.UI
               .Append(_b.Base.HomeBedTier).Append(_b.Base.HomeBedStyle).Append(',')
               .Append(_b.Base.HomeRepairPart).Append(_b.Base.HomeRepairTier).Append(_b.Base.HomeRepairStyle)
               .Append(_b.Base.HomeRepairRemaining.ToString("0.0")).Append('|')
-              .Append(_b.CanSleepInHome() ? '1' : '0').Append(_b.WarehouseCapacity.ToString("0"));
+              .Append(_b.CanSleepInHome() ? '1' : '0').Append(_b.WarehouseCapacity.ToString("0")).Append('|')
+              .Append(_b.Base.HomeTypeId);
             for (int i = 0; i < _b.Base.Residents.Count; i++)
                 sb.Append(_b.Base.Residents[i].Job).Append(_b.Base.Residents[i].Tier).Append(',');
             for (int i = 0; i < _b.BookCfg.Books.Count; i++)
@@ -175,6 +176,16 @@ namespace Game.UI
                         if (_root != null) { _root.Tab = 5; _root.PanelOpen = true; }
                         MarkDirty();
                     });
+
+                // v1.2.5 G2：后期自选家类型再建（只能建一次）
+                string builtHome = _b.HomeBuiltSummary();
+                Line(card, string.IsNullOrEmpty(builtHome)
+                    ? "后期自建家：公寓 / 仓库 / 医院 / 加油站 / 地堡"
+                    : builtHome + "（查看效果）", 20,
+                    string.IsNullOrEmpty(builtHome) ? UiTheme.Dim : UiTheme.Good, 30f);
+                LineBtn(card, "选一种家类型，付建材建成（只能建一次）", string.IsNullOrEmpty(builtHome) ? "自建家" : "看自建家",
+                    new Color(0.24f, 0.30f, 0.40f, 1f),
+                    delegate { HomeTypePage.Show(); });
                 return;
             }
 

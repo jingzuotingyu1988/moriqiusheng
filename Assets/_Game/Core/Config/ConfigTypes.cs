@@ -195,6 +195,7 @@ namespace Game.Core.Config
         public float SleepMultiplier = 1f;   // 与床档恢复倍率相乘
         public int CookFuelCost = 1;         // 煤气炉做一次饭要几块木板（0 = 不耗木板）
         public int CookOutput = 1;           // 煤气炉做一次饭出几份罐头
+        public List<CostEntry> BuildCost = new List<CostEntry>();   // v1.2.5 G2：自建家建材
     }
 
     [Serializable]

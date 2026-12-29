@@ -99,6 +99,8 @@ namespace Game.Core.Bootstrap
         public HomeSystem Home { get; private set; }   // v1.2.3 E2：前期占楼
         public HomeRepairConfig HomeRepairCfg { get; private set; }   // v1.2.3 E4：楼体修复配置
         public BuildingRepairSystem HomeRepair { get; private set; }  // v1.2.3 E4：楼体修复
+        public HomeTypeConfig HomeTypeCfg { get; private set; }       // v1.2.5 G2：后期自选家类型配置
+        public HomeTypeSystem HomeTypes { get; private set; }         // v1.2.5 G2：后期自建家
 
         /// <summary>选楼 → 占一楼 1 号房 → 设为据点；成不成回一句话</summary>
         public string PickHome(string candidateId)
@@ -153,6 +155,27 @@ namespace Game.Core.Bootstrap
             return HomeRepair != null ? HomeRepair.QueueSummary(Base) : "";
         }
 
+        /// <summary>v1.2.5 G2：后期选家类型 → 扣建材建成；成不成回一句话</summary>
+        public string BuildHome(string typeId)
+        {
+            if (HomeTypes == null || Base == null || Bag == null || Warehouse == null) return "自建家系统没准备好";
+            string msg;
+            if (!HomeTypes.Build(Base, Bag, Warehouse, typeId, DisplayName, out msg)) return msg;
+            SyncWarehouse();
+            EventBus.Publish(new BaseChangedEvent());
+            return msg;
+        }
+
+        /// <summary>v1.2.5 G2：我的家卡片上的一句话（没自建返回空串）</summary>
+        public string HomeBuiltSummary()
+        {
+            if (HomeTypes == null || Base == null) return "";
+            var t = HomeTypes.BuiltType(Base);
+            if (t == null) return "";
+            string trait = string.IsNullOrEmpty(t.Trait) ? "" : " · " + t.Trait;
+            return "自建家：" + t.Name + trait;
+        }
+
         /// <summary>v1.2.3 E3：房内煤气炉做一份罐头（木板×1，先扣仓库再扣背包）</summary>
         public string CookInHome()
         {
@@ -163,6 +186,15 @@ namespace Game.Core.Bootstrap
             string foodId = "canned_food";
             var stoveDef = FindBuilding("stove");
             if (stoveDef != null && !string.IsNullOrEmpty(stoveDef.ProducesId)) foodId = stoveDef.ProducesId;
+
+            // v1.2.5 G2：有自建家时按自建家厨房规则（加油站不耗木板 / 地堡出 2 份）
+            if (HomeTypes != null && HomeTypes.HasBuilt(Base))
+            {
+                string builtMsg;
+                if (!HomeTypes.TryCookBuilt(Base, Bag, Warehouse, fuelId, foodId, out builtMsg)) return builtMsg;
+                EventBus.Publish(new BaseChangedEvent());
+                return builtMsg;
+            }
 
             string msg;
             if (!Home.TryCook(Base, Bag, Warehouse, fuelId, fuelCost, foodId, 1, out msg)) return msg;
@@ -199,6 +231,7 @@ namespace Game.Core.Bootstrap
             EndgameCfg = ConfigLoader.Load<EndgameConfig>("endgame");
             RoadCfg = ConfigLoader.Load<RoadConfig>("road");
             HomeRepairCfg = ConfigLoader.Load<HomeRepairConfig>("home_repair");   // v1.2.3 E4
+            HomeTypeCfg = ConfigLoader.Load<HomeTypeConfig>("home_types");         // v1.2.5 G2
 
             _itemIndex.Clear();
             for (int i = 0; i < ItemCfg.Items.Count; i++)
@@ -218,6 +251,7 @@ namespace Game.Core.Bootstrap
             ClothRepair = new ClothRepairSystem();   // v1.2.1 C2
             Home = new HomeSystem();                 // v1.2.3 E2
             HomeRepair = new BuildingRepairSystem(HomeRepairCfg, DisplayName);   // v1.2.3 E4
+            HomeTypes = new HomeTypeSystem(HomeTypeCfg);   // v1.2.5 G2
             Crafting = new CraftingSystem(RecipeCfg, BuildingCfg, ClothRepair);
             _placement = new CirclePlacement(BaseCenter.x, BaseCenter.z, BaseRadius);
             Building = new BuildingSystem(BuildingCfg, () => Books.Multiplier("build"), _placement);
@@ -276,7 +310,7 @@ namespace Game.Core.Bootstrap
             Mine = new MineSystem(MineCfg);   // v2.0.0
             Wallet = new Wallet(EconomyCfg != null ? EconomyCfg.StartMoney : 30);
 
-            Storage = new StorageSystem(BuildingCfg);
+            Storage = new StorageSystem(BuildingCfg, HomeTypes);
             Bag = new Inventory(WeightOf, BaseMaxWeight, VolumeOf, 30f, 12);
             Warehouse = new Inventory(WeightOf, 0f, VolumeOf, 0f, 0);
             Workshop = new WorkshopSystem(IndustryCfg, RecipeCfg, Warehouse);   // v22：车间吃仓库的料
@@ -723,6 +757,7 @@ namespace Game.Core.Bootstrap
                     slot.Base.HomeFloor = rs.HomeFloor < 1 ? 1 : rs.HomeFloor;
                     slot.Base.HomeRoom = rs.HomeRoom;
                     slot.Base.HomeSet = rs.HomeSet && !string.IsNullOrEmpty(slot.Base.HomeCandidateId);
+                    slot.Base.HomeTypeId = rs.HomeTypeId ?? "";
                     slot.Base.HomeDoorTier = rs.HomeDoorTier ?? "";
                     slot.Base.HomeDoorStyle = rs.HomeDoorStyle;
                     slot.Base.HomeWindowTier = rs.HomeWindowTier ?? "";

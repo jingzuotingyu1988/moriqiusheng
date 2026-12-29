@@ -347,6 +347,8 @@ namespace Game.Core.Bootstrap
             // 睡着的额外好处（不是白送：饥饿口渴已经在上面扣过了）
             // v1.2.3 E4：床档位提供恢复倍率（没修床 = ×1.0）
             float bedMul = HomeRepair != null && Base != null ? HomeRepair.BedRecoveryMultiplier(Base) : 1f;
+            float homeTypeMul = HomeTypes != null && Base != null ? HomeTypes.SleepMultiplierOf(Base) : 1f;   // v1.2.5 G2
+            bedMul *= homeTypeMul;
             Player.Apply(0f, 0f, 20f * bedMul, 40f * bedMul);
 
             if (daysCrossed <= 0) SettleEconomy(Clock.Day);   // 极少数情况：凌晨睡到 6 点没跨天

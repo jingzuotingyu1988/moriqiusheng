@@ -55,6 +55,9 @@ namespace Game.Core.Save
 
         // v1.2.3 E5：全修队列表（"部位|档位|款式序号"）
         public List<string> HomeRepairQueue = new List<string>();
+
+        // v1.2.5 G2：后期自建家类型（空 = 还没自建）
+        public string HomeTypeId = "";
     }
 
     /// v25：地上一个掉包
@@ -167,7 +170,7 @@ namespace Game.Core.Save
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 46;
+        public const int CurrentVersion = 47;
 
         public int Version = CurrentVersion;
 

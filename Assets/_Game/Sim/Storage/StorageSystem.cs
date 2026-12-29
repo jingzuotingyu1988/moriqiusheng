@@ -30,9 +30,11 @@ namespace Game.Sim.Storage
     public class StorageSystem : IStorageSystem
     {
         readonly Dictionary<string, BuildingDef> _index = new Dictionary<string, BuildingDef>();
+        readonly HomeTypeSystem _homeTypes;   // v1.2.5 G2：自建家额外储物
 
-        public StorageSystem(BuildingConfig cfg)
+        public StorageSystem(BuildingConfig cfg, HomeTypeSystem homeTypes = null)
         {
+            _homeTypes = homeTypes;
             if (cfg == null || cfg.Buildings == null) return;
             for (int i = 0; i < cfg.Buildings.Count; i++)
             {
@@ -72,6 +74,8 @@ namespace Game.Sim.Storage
         {
             if (baseState == null) return 0f;
             float sum = HomeSystem.RoomStorageVolumeOf(baseState);   // v1.2.3 E3：房内自带储物
+            var ht = _homeTypes != null ? _homeTypes.BuiltType(baseState) : null;   // v1.2.5 G2：自建家储物叠加
+            if (ht != null && ht.StorageVolume > 0f) sum += ht.StorageVolume;
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += VolumeOfInstance(baseState.Buildings[i]);
             return sum;
@@ -81,6 +85,8 @@ namespace Game.Sim.Storage
         {
             if (baseState == null) return 0;
             int sum = HomeSystem.RoomStorageSlotsOf(baseState);   // v1.2.3 E3：房内自带储物
+            var ht = _homeTypes != null ? _homeTypes.BuiltType(baseState) : null;   // v1.2.5 G2：自建家储物叠加
+            if (ht != null && ht.StorageSlots > 0) sum += ht.StorageSlots;
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += SlotsOfInstance(baseState.Buildings[i]);
             return sum;
@@ -100,6 +106,8 @@ namespace Game.Sim.Storage
         {
             if (baseState == null) return 0f;
             float sum = HomeSystem.RoomStorageCapacityOf(baseState);   // v1.2.3 E3：房内自带储物
+            var ht = _homeTypes != null ? _homeTypes.BuiltType(baseState) : null;   // v1.2.5 G2：自建家储物叠加
+            if (ht != null && ht.StorageWeight > 0f) sum += ht.StorageWeight;
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += CapacityOfInstance(baseState.Buildings[i]);
             return sum;
