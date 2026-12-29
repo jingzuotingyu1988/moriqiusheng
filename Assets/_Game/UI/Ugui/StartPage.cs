@@ -88,7 +88,7 @@ namespace Game.UI
             var band = UiKit.Box(_layer, "Band", new Color(0.09f, 0.07f, 0.06f, 1f));
             UiKit.At(band.rectTransform, 0f, 0f, 1920f, 300f);
 
-            var title = UiKit.Label(band.transform, "Title", "末日求生", 88, new Color(0.88f, 0.80f, 0.62f, 1f), TextAnchor.MiddleLeft);
+            var title = UiKit.Label(band.transform, "Title", "末日重生", 88, new Color(0.88f, 0.80f, 0.62f, 1f), TextAnchor.MiddleLeft);
             UiKit.At(title.rectTransform, 120f, 70f, 1000f, 110f);
 
             var sub = UiKit.Label(band.transform, "Sub", "单机 · 斜俯视 · 一天 = 现实 " + DefaultDayText(), 28,

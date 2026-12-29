@@ -3,7 +3,7 @@
 // 职责：GitHub Actions 无人值守打包入口——建场景、锁横屏、IL2CPP/ARM64、出 APK。
 // 用法（云端）：Unity -batchmode -quit -projectPath . -executeMethod CiBuild.BuildAndroid -logFile -
 // 规矩：整体 #if UNITY_EDITOR；不改任何玩法代码；版本号只读 UpdateConfig.Version，不另写一份。
-// 说明：编辑器菜单「末日求生 / 打安卓包」还是走 OneClickScene，本文件只给 CI 用。
+// 说明：编辑器菜单「末日重生 / 打安卓包」还是走 OneClickScene，本文件只给 CI 用。
 // ============================================================
 #if UNITY_EDITOR
 using System.IO;
@@ -16,7 +16,7 @@ public static class CiBuild
 {
     const string ScenePath = "Assets/_Game/Scenes/Game.unity";
     const string OutputDir = "Build";
-    const string OutputPath = "Build/末日求生.apk";
+    const string OutputPath = "Build/末日重生.apk";
 
     /// <summary>GitHub Actions 的入口（workflow 里 buildMethod: CiBuild.BuildAndroid）。</summary>
     public static void BuildAndroid()
@@ -91,7 +91,7 @@ public static class CiBuild
     static void ApplyPlayerSettings()
     {
         PlayerSettings.companyName = "MoRi";
-        PlayerSettings.productName = "末日求生";
+        PlayerSettings.productName = "末日重生";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.mori.survive");
         PlayerSettings.bundleVersion = UpdateConfig.Version;   // 跟游戏里的版本号同一来源
 

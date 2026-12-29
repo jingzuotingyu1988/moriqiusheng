@@ -2,7 +2,7 @@
 // 【域】Editor   【锁】新建区，未锁定（v0.72 激活码发行工具）
 // 职责：在 Unity 编辑器里批量生成激活码，自己卖卡用。只在编辑器里存在，打包不进 APK。
 // 规矩：只调 LicenseCode.Make，不写任何游戏数据。
-// 用法：菜单「末日求生 / 激活码发行」→ 填起始序号、设备数、月数 → 生成 → 复制。
+// 用法：菜单「末日重生 / 激活码发行」→ 填起始序号、设备数、月数 → 生成 → 复制。
 // ============================================================
 #if UNITY_EDITOR
 using System.Text;
@@ -20,7 +20,7 @@ namespace Game.EditorTools
         int _months = 12;
         string _out = "";
 
-        [MenuItem("末日求生/激活码发行")]
+        [MenuItem("末日重生/激活码发行")]
         public static void Open()
         {
             var w = GetWindow<LicenseToolWindow>("激活码发行");

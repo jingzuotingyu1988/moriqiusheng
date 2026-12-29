@@ -1,7 +1,7 @@
 // ============================================================
 // 【域】Editor（只在 Unity 编辑器里编译，不进游戏包）   【锁】L1 未锁定
 // 职责：一键把"能点 Play 就跑"的场景建出来：GameRoot 上挂 时钟 + 总装 + 测试场地生成器。
-// 用法：菜单栏 → 末日求生 → 生成可玩场景（生成后直接按 Play）。
+// 用法：菜单栏 → 末日重生 → 生成可玩场景（生成后直接按 Play）。
 // 规矩：这个文件用 #if UNITY_EDITOR 整体包住，正式打包时不会编译进去。
 // ============================================================
 #if UNITY_EDITOR
@@ -13,7 +13,7 @@ public static class OneClickScene
 {
     const string ScenePath = "Assets/_Game/Scenes/Game.unity";
 
-    [MenuItem("末日求生/生成可玩场景 %#g")]
+    [MenuItem("末日重生/生成可玩场景 %#g")]
     public static void Build()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -39,12 +39,12 @@ public static class OneClickScene
         EditorSceneManager.SaveScene(scene, ScenePath);
         AddToBuildSettings();
 
-        Debug.Log("[末日求生] 场景已生成：" + ScenePath + "　直接按 Play。");
-        EditorUtility.DisplayDialog("末日求生",
+        Debug.Log("[末日重生] 场景已生成：" + ScenePath + "　直接按 Play。");
+        EditorUtility.DisplayDialog("末日重生",
             "场景已生成并加入 Build Settings：\n" + ScenePath + "\n\n直接按 Play 就能玩。\nF1 看键位，Tab 开面板。", "好");
     }
 
-    [MenuItem("末日求生/打安卓包（手机测试用）")]
+    [MenuItem("末日重生/打安卓包（手机测试用）")]
     public static void BuildAndroid()
     {
         if (!System.IO.File.Exists(ScenePath)) Build();
@@ -63,13 +63,13 @@ public static class OneClickScene
         var opts = new BuildPlayerOptions
         {
             scenes = new[] { ScenePath },
-            locationPathName = "Build/Game.apk",
+            locationPathName = "Build/末日重生.apk",
             target = BuildTarget.Android,
             options = BuildOptions.None
         };
         var report = BuildPipeline.BuildPlayer(opts);
-        Debug.Log("[末日求生] 打包结果：" + report.summary.result + "　输出：" + opts.locationPathName);
-        EditorUtility.DisplayDialog("末日求生", "打包结果：" + report.summary.result + "\n输出：" + opts.locationPathName, "好");
+        Debug.Log("[末日重生] 打包结果：" + report.summary.result + "　输出：" + opts.locationPathName);
+        EditorUtility.DisplayDialog("末日重生", "打包结果：" + report.summary.result + "\n输出：" + opts.locationPathName, "好");
     }
 
     static void AddToBuildSettings()
