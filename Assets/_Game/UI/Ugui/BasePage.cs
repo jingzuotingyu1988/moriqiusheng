@@ -139,7 +139,7 @@ namespace Game.UI
             if (ns == "" && ew == "") return "附近";
             if (ns != "" && ew == "") return ns + "侧";
             if (ew != "" && ns == "") return ew + "侧";
-            return ns + ew + "方向";
+            return ew + ns + "方向";
         }
 
         // ---------------- 区域进度 ----------------
