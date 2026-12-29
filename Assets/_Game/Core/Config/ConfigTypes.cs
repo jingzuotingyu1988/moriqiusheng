@@ -159,6 +159,7 @@ namespace Game.Core.Config
         public string CleanWaterId = "water";
         public string DirtyWaterId = "dirty_water";
         public bool DirtyWaterPurifiable = true;
+        public int DailyRation = 1;   // v1.3.0 水A2：每天早上背包和仓库都没净水时，补到背包的份数
     }
 
     /// 区域里的一个搜刮点（位置与颜色也外置，免得改地图要动代码）

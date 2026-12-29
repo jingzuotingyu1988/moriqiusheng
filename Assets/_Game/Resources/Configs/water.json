@@ -1,5 +1,6 @@
 {
   "CleanWaterId": "water",
   "DirtyWaterId": "dirty_water",
-  "DirtyWaterPurifiable": true
+  "DirtyWaterPurifiable": true,
+  "DailyRation": 1
 }

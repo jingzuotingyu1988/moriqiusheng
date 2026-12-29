@@ -5,6 +5,7 @@
 // ============================================================
 using System.Collections.Generic;
 using Game.Core.Config;
+using Game.Data.Runtime;
 
 namespace Game.Sim.Water
 {
@@ -18,6 +19,8 @@ namespace Game.Sim.Water
         bool CanPurify(string itemId);
         /// 这件能不能直接喝（污水不行，只有带口渴恢复的净水类可以）
         bool CanDrinkDirectly(string itemId);
+        /// v1.3.0 水A2：每日保底配给——背包和仓库都没有净水时补 1 份到背包；已有就不补
+        int TryDailyRation(Inventory bag, Inventory warehouse);
     }
 
     public class WaterSystem : IWaterSystem
@@ -65,6 +68,21 @@ namespace Game.Sim.Water
             if (string.IsNullOrEmpty(itemId) || IsDirtyWater(itemId)) return false;
             ItemDef d;
             return _items.TryGetValue(itemId, out d) && d != null && d.ThirstRestore > 0f;
+        }
+
+        public int TryDailyRation(Inventory bag, Inventory warehouse)
+        {
+            if (_cfg == null || _cfg.DailyRation <= 0 || bag == null) return 0;
+            string id = CleanWaterId;
+            if (bag.Count(id) > 0) return 0;
+            if (warehouse != null && warehouse.Count(id) > 0) return 0;
+            int added = 0;
+            for (int i = 0; i < _cfg.DailyRation; i++)
+            {
+                if (!bag.TryAdd(id, 1)) break;
+                added++;
+            }
+            return added;
         }
     }
 }

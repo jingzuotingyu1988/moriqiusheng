@@ -574,6 +574,18 @@ namespace Game.Core.Bootstrap
         {
             SettleEconomy(e.Day);
 
+            // v1.3.0 水A2：每日保底配给——早上背包和仓库都没净水时，补 1 份到背包，不叠加
+            if (Water != null)
+            {
+                int ration = Water.TryDailyRation(Bag, Warehouse);
+                if (ration > 0)
+                {
+                    RefreshBagCapacity();
+                    EventBus.Publish(new BaseChangedEvent());
+                    EventBus.Publish(new ToastEvent("今日保底配给：" + DisplayName(Water.CleanWaterId) + " +" + ration));
+                }
+            }
+
             // v0.77：每天天亮自动存一次，别让玩了一整天的人一个闪退全没了
             if (AutoSaveOn) AutoSave();
         }
