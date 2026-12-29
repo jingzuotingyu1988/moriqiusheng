@@ -282,6 +282,32 @@
       "StorageCapacity": 0,
       "MaxLevel": 3,
       "UpgradeCostMultiplier": 1.6
+    },
+    {
+      "Id": "water_well",
+      "Name": "水井",
+      "Cost": [
+        {
+          "Id": "part_wood",
+          "Count": 3
+        },
+        {
+          "Id": "part_metal",
+          "Count": 2
+        },
+        {
+          "Id": "scrap",
+          "Count": 4
+        }
+      ],
+      "ProducesId": "",
+      "ProducesPerDay": 0,
+      "SizeX": 1.2,
+      "SizeY": 1.1,
+      "SizeZ": 1.2,
+      "StorageCapacity": 0,
+      "MaxLevel": 1,
+      "UpgradeCostMultiplier": 1.6
     }
   ]
 }

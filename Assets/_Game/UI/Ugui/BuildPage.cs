@@ -247,6 +247,8 @@ namespace Game.UI
                 return "每天换 " + ucfg.CollectorFilterPerDay + " " + _b.DisplayName(ucfg.CollectorFilterItemId) + "，蓄 " + d.ProducesPerDay + " " + _b.DisplayName(d.ProducesId);
             if (ucfg != null && d.Id == ucfg.ChargerBuildingId)
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " " + _b.DisplayName(ucfg.ChargerFuelItemId) + "，手电充满";
+            if (d.Id == "water_well")
+                return "每天抽 2 份地下水（可能带污染，污水需净化）";
             if (d.StorageCapacity > 0f)
                 return "仓库 +" + d.StorageCapacity.ToString("0") + " 公斤 / +" + d.StorageVolume.ToString("0") + " 升（每级翻倍）";
             if (d.ProducesPerDay > 0f && !string.IsNullOrEmpty(d.ProducesId))
@@ -273,6 +275,8 @@ namespace Game.UI
                      + (def != null ? _b.DisplayName(def.ProducesId) : "") + "（没布就断水）";
             if (ucfg != null && inst.Id == ucfg.ChargerBuildingId)
                 return "每天烧 " + ucfg.ChargerFuelPerDay + " 份" + _b.DisplayName(ucfg.ChargerFuelItemId) + "，人在据点睡觉时把手电充满";
+            if (inst.Id == "water_well")
+                return "每天抽 2 份地下水（可能带污染，污水需净化）";
             if (def != null && def.StorageCapacity > 0f)
                 return "仓库 +" + (def.StorageCapacity * inst.Level).ToString("0") + " 公斤 / +"
                      + (def.StorageVolume * inst.Level).ToString("0") + " 升 / +" + (def.StorageSlots * inst.Level) + " 格";
