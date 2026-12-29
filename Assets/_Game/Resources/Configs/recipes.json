@@ -135,6 +135,22 @@
       ],
       "OutputId": "",
       "OutputCount": 0
+    },
+    {
+      "Id": "r_hammer",
+      "Name": "锤子",
+      "Cost": [
+        {
+          "Id": "wood",
+          "Count": 2
+        },
+        {
+          "Id": "scrap",
+          "Count": 2
+        }
+      ],
+      "OutputId": "hammer",
+      "OutputCount": 1
     }
   ]
 }

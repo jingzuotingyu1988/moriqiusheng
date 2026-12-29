@@ -99,11 +99,12 @@ namespace Game.Sim.Home
             return state != null && state.HomeSet ? RoomStorageSlots : 0;
         }
 
-        /// <summary>房内有什么、能做什么（没占楼返回空字符串）</summary>
-        public string DescribeRoom(BaseState state)
+        /// <summary>房内有什么、能做什么（没占楼返回空字符串）；bedName 为空按默认地铺</summary>
+        public string DescribeRoom(BaseState state, string bedName = null)
         {
             if (state == null || !state.HomeSet) return "";
-            return "房内：地铺能睡 · 煤气炉（木板×1 → 罐头×1） · 储物 "
+            string bed = string.IsNullOrEmpty(bedName) ? "地铺" : bedName;
+            return "房内：" + bed + "能睡 · 煤气炉（木板×1 → 罐头×1） · 储物 "
                  + RoomStorageCapacity.ToString("0") + " 公斤 / "
                  + RoomStorageVolume.ToString("0") + " 升 / "
                  + RoomStorageSlots + " 格";

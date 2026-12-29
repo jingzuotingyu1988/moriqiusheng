@@ -397,6 +397,20 @@ namespace Game.Core.Bootstrap
                 rs.HomeFloor = slot.Base.HomeFloor;
                 rs.HomeRoom = slot.Base.HomeRoom;
                 rs.HomeSet = slot.Base.HomeSet;
+                rs.HomeDoorTier = slot.Base.HomeDoorTier ?? "";
+                rs.HomeDoorStyle = slot.Base.HomeDoorStyle;
+                rs.HomeWindowTier = slot.Base.HomeWindowTier ?? "";
+                rs.HomeWindowStyle = slot.Base.HomeWindowStyle;
+                rs.HomeFloorTier = slot.Base.HomeFloorTier ?? "";
+                rs.HomeFloorStyle = slot.Base.HomeFloorStyle;
+                rs.HomeLightTier = slot.Base.HomeLightTier ?? "";
+                rs.HomeLightStyle = slot.Base.HomeLightStyle;
+                rs.HomeBedTier = slot.Base.HomeBedTier ?? "";
+                rs.HomeBedStyle = slot.Base.HomeBedStyle;
+                rs.HomeRepairPart = slot.Base.HomeRepairPart ?? "";
+                rs.HomeRepairTier = slot.Base.HomeRepairTier ?? "";
+                rs.HomeRepairStyle = slot.Base.HomeRepairStyle;
+                rs.HomeRepairRemaining = slot.Base.HomeRepairRemaining;
 
                 for (int i = 0; i < slot.Base.Buildings.Count; i++)
                 {

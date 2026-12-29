@@ -28,6 +28,13 @@ namespace Game.UI
               .Append(_b.CanSleep() ? '1' : '0').Append('|')
               .Append(_waitPick ? '1' : '0').Append('|')
               .Append(_b.Base.HomeSet ? '1' : '0').Append(_b.Base.HomeCandidateId).Append(_b.Base.HomeFloor).Append(_b.Base.HomeRoom).Append('|')
+              .Append(_b.Base.HomeDoorTier).Append(_b.Base.HomeDoorStyle).Append(',')
+              .Append(_b.Base.HomeWindowTier).Append(_b.Base.HomeWindowStyle).Append(',')
+              .Append(_b.Base.HomeFloorTier).Append(_b.Base.HomeFloorStyle).Append(',')
+              .Append(_b.Base.HomeLightTier).Append(_b.Base.HomeLightStyle).Append(',')
+              .Append(_b.Base.HomeBedTier).Append(_b.Base.HomeBedStyle).Append(',')
+              .Append(_b.Base.HomeRepairPart).Append(_b.Base.HomeRepairTier).Append(_b.Base.HomeRepairStyle)
+              .Append(_b.Base.HomeRepairRemaining.ToString("0.0")).Append('|')
               .Append(_b.CanSleepInHome() ? '1' : '0').Append(_b.WarehouseCapacity.ToString("0"));
             for (int i = 0; i < _b.Base.Residents.Count; i++)
                 sb.Append(_b.Base.Residents[i].Job).Append(_b.Base.Residents[i].Tier).Append(',');
@@ -137,9 +144,13 @@ namespace Game.UI
             {
                 Line(card, _b.HomeSummary(), 22, UiTheme.Good, 34f);
                 Line(card, _b.HomeRoomSummary(), 20, UiTheme.Text, 30f);
+                Line(card, _b.HomeRepairSummary(), 20, UiTheme.Text, 30f);
+                LineBtn(card, "修门、窗、墙与地板、电灯、床：材料 / 耗时 / 外观各不同，床还加睡觉恢复", "去修楼",
+                    new Color(0.30f, 0.26f, 0.20f, 1f),
+                    delegate { HomeRepairPage.Show(); });
 
                 bool canHomeSleep = _b.CanSleepInHome();
-                LineBtn(card, "房内地铺：睡到明早，回点体力", canHomeSleep ? "回房睡到明早" : "还不能睡",
+                LineBtn(card, "房内床铺：睡到明早，回点体力", canHomeSleep ? "回房睡到明早" : "还不能睡",
                     canHomeSleep ? new Color(0.22f, 0.22f, 0.32f, 1f) : new Color(0.20f, 0.20f, 0.22f, 1f),
                     delegate
                     {

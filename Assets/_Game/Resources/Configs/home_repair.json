@@ -1,0 +1,214 @@
+{
+  "ToolItemId": "hammer",
+  "ToolCount": 1,
+  "WholeBeforeSprite": "building_base_before",
+  "WholeAfterSprite": "building_base_after",
+  "Parts": [
+    {
+      "Id": "door",
+      "Name": "门",
+      "Tiers": [
+        {
+          "Id": "wood",
+          "Name": "木门",
+          "Cost": [ { "Id": "wood", "Count": 2 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "door_wood_a", "door_wood_b" ]
+        },
+        {
+          "Id": "steel_wood",
+          "Name": "钢木门",
+          "Cost": [ { "Id": "scrap", "Count": 3 }, { "Id": "wood", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "door_steel_wood_a", "door_steel_wood_b" ]
+        },
+        {
+          "Id": "aluminum",
+          "Name": "铝合金门",
+          "Cost": [ { "Id": "aluminum", "Count": 2 }, { "Id": "glass", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "door_aluminum_a", "door_aluminum_b" ]
+        },
+        {
+          "Id": "security",
+          "Name": "防盗门",
+          "Cost": [ { "Id": "scrap", "Count": 4 }, { "Id": "part_circuit", "Count": 1 } ],
+          "Seconds": 45,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "door_security_a", "door_security_b" ]
+        },
+        {
+          "Id": "armored",
+          "Name": "装甲门",
+          "Cost": [ { "Id": "scrap", "Count": 5 }, { "Id": "wood", "Count": 2 }, { "Id": "part_circuit", "Count": 1 } ],
+          "Seconds": 60,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "door_armored_a", "door_armored_b" ]
+        }
+      ]
+    },
+    {
+      "Id": "window",
+      "Name": "窗户",
+      "Tiers": [
+        {
+          "Id": "board",
+          "Name": "木板封窗",
+          "Cost": [ { "Id": "wood", "Count": 2 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_board_a", "window_board_b" ]
+        },
+        {
+          "Id": "wood",
+          "Name": "木窗",
+          "Cost": [ { "Id": "wood", "Count": 2 }, { "Id": "glass", "Count": 1 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_wood_a", "window_wood_b" ]
+        },
+        {
+          "Id": "plastic",
+          "Name": "塑钢窗",
+          "Cost": [ { "Id": "plastic", "Count": 2 }, { "Id": "scrap", "Count": 1 }, { "Id": "glass", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_plastic_a", "window_plastic_b" ]
+        },
+        {
+          "Id": "aluminum_slide",
+          "Name": "普通铝合金推拉窗",
+          "Cost": [ { "Id": "aluminum", "Count": 2 }, { "Id": "glass", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_aluminum_slide_a", "window_aluminum_slide_b" ]
+        },
+        {
+          "Id": "thermal",
+          "Name": "断桥铝窗",
+          "Cost": [ { "Id": "aluminum", "Count": 3 }, { "Id": "plastic", "Count": 1 }, { "Id": "glass", "Count": 2 } ],
+          "Seconds": 45,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_thermal_a", "window_thermal_b" ]
+        },
+        {
+          "Id": "wood_aluminum",
+          "Name": "铝包木窗",
+          "Cost": [ { "Id": "aluminum", "Count": 2 }, { "Id": "wood", "Count": 2 }, { "Id": "glass", "Count": 2 } ],
+          "Seconds": 60,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "window_wood_aluminum_a", "window_wood_aluminum_b" ]
+        }
+      ]
+    },
+    {
+      "Id": "floor",
+      "Name": "墙与地板",
+      "Tiers": [
+        {
+          "Id": "concrete",
+          "Name": "水泥地",
+          "Cost": [ { "Id": "cement", "Count": 2 }, { "Id": "scrap", "Count": 1 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "floor_concrete_a", "floor_concrete_b" ]
+        },
+        {
+          "Id": "wood",
+          "Name": "复合木地板",
+          "Cost": [ { "Id": "wood", "Count": 3 }, { "Id": "plastic", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "floor_wood_a", "floor_wood_b" ]
+        },
+        {
+          "Id": "tile",
+          "Name": "瓷砖地",
+          "Cost": [ { "Id": "tile", "Count": 3 }, { "Id": "cement", "Count": 1 } ],
+          "Seconds": 45,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "floor_tile_a", "floor_tile_b" ]
+        }
+      ]
+    },
+    {
+      "Id": "light",
+      "Name": "电灯",
+      "Tiers": [
+        {
+          "Id": "bulb",
+          "Name": "裸灯泡",
+          "Cost": [ { "Id": "wire", "Count": 2 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "light_bulb_a", "light_bulb_b" ]
+        },
+        {
+          "Id": "ceiling",
+          "Name": "吸顶灯",
+          "Cost": [ { "Id": "wire", "Count": 2 }, { "Id": "plastic", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "light_ceiling_a", "light_ceiling_b" ]
+        },
+        {
+          "Id": "emergency",
+          "Name": "应急灯",
+          "Cost": [ { "Id": "wire", "Count": 2 }, { "Id": "battery", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "light_emergency_a", "light_emergency_b" ]
+        },
+        {
+          "Id": "solar",
+          "Name": "太阳能灯",
+          "Cost": [ { "Id": "wire", "Count": 2 }, { "Id": "battery", "Count": 1 }, { "Id": "part_circuit", "Count": 1 } ],
+          "Seconds": 45,
+          "RecoveryMultiplier": 1,
+          "Sprites": [ "light_solar_a", "light_solar_b" ]
+        }
+      ]
+    },
+    {
+      "Id": "bed",
+      "Name": "床",
+      "Tiers": [
+        {
+          "Id": "floor",
+          "Name": "地铺",
+          "Cost": [ { "Id": "cloth", "Count": 3 } ],
+          "Seconds": 20,
+          "RecoveryMultiplier": 1.0,
+          "Sprites": [ "bed_floor_a", "bed_floor_b" ]
+        },
+        {
+          "Id": "panel",
+          "Name": "板式床",
+          "Cost": [ { "Id": "wood", "Count": 3 }, { "Id": "cloth", "Count": 1 } ],
+          "Seconds": 30,
+          "RecoveryMultiplier": 1.2,
+          "Sprites": [ "bed_panel_a", "bed_panel_b", "bed_panel_c" ]
+        },
+        {
+          "Id": "solid",
+          "Name": "实木床",
+          "Cost": [ { "Id": "wood", "Count": 4 }, { "Id": "cloth", "Count": 2 } ],
+          "Seconds": 45,
+          "RecoveryMultiplier": 1.5,
+          "Sprites": [ "bed_solid_a", "bed_solid_b", "bed_solid_c", "bed_solid_d" ]
+        },
+        {
+          "Id": "fabric",
+          "Name": "布艺软床",
+          "Cost": [ { "Id": "wood", "Count": 3 }, { "Id": "cloth", "Count": 4 }, { "Id": "plastic", "Count": 1 } ],
+          "Seconds": 60,
+          "RecoveryMultiplier": 2.0,
+          "Sprites": [ "bed_fabric_a", "bed_fabric_b", "bed_fabric_c" ]
+        }
+      ]
+    }
+  ]
+}

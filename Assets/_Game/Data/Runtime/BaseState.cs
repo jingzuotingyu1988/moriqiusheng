@@ -151,6 +151,24 @@ namespace Game.Data.Runtime
         public int HomeRoom = -1;
         public bool HomeSet;
 
+        // v1.2.3 E4：楼体修复完成状态（Tier 空 = 未修；Style 是选的外观序号）
+        public string HomeDoorTier = "";
+        public int HomeDoorStyle;
+        public string HomeWindowTier = "";
+        public int HomeWindowStyle;
+        public string HomeFloorTier = "";
+        public int HomeFloorStyle;
+        public string HomeLightTier = "";
+        public int HomeLightStyle;
+        public string HomeBedTier = "";
+        public int HomeBedStyle;
+
+        // v1.2.3 E4：正在修的部位（Part 空 = 没在修；Remaining 为现实秒）
+        public string HomeRepairPart = "";
+        public string HomeRepairTier = "";
+        public int HomeRepairStyle;
+        public float HomeRepairRemaining;
+
         /// 这个人是不是在外面（岗位产出要跳过）
         public bool IsAway(string residentName)
         {
@@ -192,6 +210,20 @@ namespace Game.Data.Runtime
             HomeFloor = 1;
             HomeRoom = -1;
             HomeSet = false;
+            HomeDoorTier = "";
+            HomeDoorStyle = 0;
+            HomeWindowTier = "";
+            HomeWindowStyle = 0;
+            HomeFloorTier = "";
+            HomeFloorStyle = 0;
+            HomeLightTier = "";
+            HomeLightStyle = 0;
+            HomeBedTier = "";
+            HomeBedStyle = 0;
+            HomeRepairPart = "";
+            HomeRepairTier = "";
+            HomeRepairStyle = 0;
+            HomeRepairRemaining = 0f;
         }
 
         public void LoadFrom(SaveData data)

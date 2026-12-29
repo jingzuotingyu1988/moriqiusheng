@@ -635,6 +635,25 @@ namespace Game.Core.Save
                 d.Version = 44;
             }
 
+            // v44 -> v45：楼体修复（老档默认全未修，空串/0 就够）
+            if (d.Version < 45)
+            {
+                if (d.Regions != null)
+                    for (int i = 0; i < d.Regions.Count; i++)
+                    {
+                        var rs = d.Regions[i];
+                        if (rs == null) continue;
+                        if (rs.HomeDoorTier == null) rs.HomeDoorTier = "";
+                        if (rs.HomeWindowTier == null) rs.HomeWindowTier = "";
+                        if (rs.HomeFloorTier == null) rs.HomeFloorTier = "";
+                        if (rs.HomeLightTier == null) rs.HomeLightTier = "";
+                        if (rs.HomeBedTier == null) rs.HomeBedTier = "";
+                        if (rs.HomeRepairPart == null) rs.HomeRepairPart = "";
+                        if (rs.HomeRepairTier == null) rs.HomeRepairTier = "";
+                    }
+                d.Version = 45;
+            }
+
             if (d.Version < SaveData.CurrentVersion) d.Version = SaveData.CurrentVersion;
             return d;
         }

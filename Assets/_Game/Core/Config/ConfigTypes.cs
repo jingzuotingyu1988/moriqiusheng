@@ -180,6 +180,38 @@ namespace Game.Core.Config
         public string Desc;     // 取舍说明
     }
 
+    /// v1.2.3 E4：楼体修复的一档（材料 / 耗时 / 外观 / 床的恢复倍率）
+    [Serializable]
+    public class RepairTierDef
+    {
+        public string Id;
+        public string Name;
+        public List<CostEntry> Cost = new List<CostEntry>();
+        public float Seconds;
+        public float RecoveryMultiplier = 1f;
+        public List<string> Sprites = new List<string>();   // 每款外观对应 Resources/Art/Sprites 下的文件名（不带扩展名）
+    }
+
+    /// v1.2.3 E4：楼体修复的一个部位（门 / 窗 / 墙与地板 / 电灯 / 床）
+    [Serializable]
+    public class RepairPartDef
+    {
+        public string Id;
+        public string Name;
+        public List<RepairTierDef> Tiers = new List<RepairTierDef>();
+    }
+
+    /// v1.2.3 E4：楼体修复总配置（Resources/Configs/home_repair.json）
+    [Serializable]
+    public class HomeRepairConfig
+    {
+        public string ToolItemId = "hammer";
+        public int ToolCount = 1;
+        public string WholeBeforeSprite = "building_base_before";
+        public string WholeAfterSprite = "building_base_after";
+        public List<RepairPartDef> Parts = new List<RepairPartDef>();
+    }
+
     /// 一张地图。通关条件填 0 = 用 GameBootstrap 里的全局值
     /// 区域对某种货的偏好：概率倍率 / 数量倍率（1 = 不变）
     [Serializable]

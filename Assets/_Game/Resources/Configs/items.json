@@ -210,6 +210,41 @@
       "Weight": 1.0,
       "Damage": 0,
       "Volume": 0.4
+    },
+    {
+      "Id": "glass",
+      "Name": "玻璃",
+      "Category": "material",
+      "Weight": 0.8,
+      "Volume": 0.5
+    },
+    {
+      "Id": "hammer",
+      "Name": "锤子",
+      "Category": "tool",
+      "Weight": 1.5,
+      "Volume": 0.8
+    },
+    {
+      "Id": "aluminum",
+      "Name": "铝材",
+      "Category": "material",
+      "Weight": 0.8,
+      "Volume": 1.2
+    },
+    {
+      "Id": "cement",
+      "Name": "水泥",
+      "Category": "material",
+      "Weight": 2.0,
+      "Volume": 1.0
+    },
+    {
+      "Id": "tile",
+      "Name": "瓷砖",
+      "Category": "material",
+      "Weight": 1.5,
+      "Volume": 0.6
     }
   ]
 }

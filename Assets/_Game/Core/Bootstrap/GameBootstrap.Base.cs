@@ -97,6 +97,8 @@ namespace Game.Core.Bootstrap
         public ClothRepairSystem ClothRepair { get; private set; }   // v1.2.1 C2：缝补衣服 60 秒倒计时
         public IBuildingSystem Building { get; private set; }
         public HomeSystem Home { get; private set; }   // v1.2.3 E2：前期占楼
+        public HomeRepairConfig HomeRepairCfg { get; private set; }   // v1.2.3 E4：楼体修复配置
+        public BuildingRepairSystem HomeRepair { get; private set; }  // v1.2.3 E4：楼体修复
 
         /// <summary>选楼 → 占一楼 1 号房 → 设为据点；成不成回一句话</summary>
         public string PickHome(string candidateId)
@@ -116,7 +118,24 @@ namespace Game.Core.Bootstrap
 
         public string HomeRoomSummary()
         {
-            return Home != null ? Home.DescribeRoom(Base) : "";
+            if (Home == null || Base == null) return "";
+            string bedLabel = HomeRepair != null ? HomeRepair.BedLabel(Base) : null;
+            return Home.DescribeRoom(Base, bedLabel);
+        }
+
+        public string HomeRepairSummary()
+        {
+            return HomeRepair != null ? HomeRepair.Describe(Base) : "";
+        }
+
+        /// <summary>v1.2.3 E4：开始修楼体一个部位；成不成回一句话</summary>
+        public string RepairHomePart(string partId, string tierId, int styleIndex)
+        {
+            if (HomeRepair == null || Base == null || Bag == null || Warehouse == null) return "楼体修复没准备好";
+            string msg;
+            if (!HomeRepair.Start(Base, Bag, Warehouse, partId, tierId, styleIndex, out msg)) return msg;
+            EventBus.Publish(new BaseChangedEvent());
+            return msg;
         }
 
         /// <summary>v1.2.3 E3：房内煤气炉做一份罐头（木板×1，先扣仓库再扣背包）</summary>
@@ -164,6 +183,7 @@ namespace Game.Core.Bootstrap
             VehicleCfg = ConfigLoader.Load<VehicleConfig>("vehicle");
             EndgameCfg = ConfigLoader.Load<EndgameConfig>("endgame");
             RoadCfg = ConfigLoader.Load<RoadConfig>("road");
+            HomeRepairCfg = ConfigLoader.Load<HomeRepairConfig>("home_repair");   // v1.2.3 E4
 
             _itemIndex.Clear();
             for (int i = 0; i < ItemCfg.Items.Count; i++)
@@ -182,6 +202,7 @@ namespace Game.Core.Bootstrap
             Flashlight = new FlashlightSystem(SurvivalCfg, Clock.DayLengthSeconds);
             ClothRepair = new ClothRepairSystem();   // v1.2.1 C2
             Home = new HomeSystem();                 // v1.2.3 E2
+            HomeRepair = new BuildingRepairSystem(HomeRepairCfg, DisplayName);   // v1.2.3 E4
             Crafting = new CraftingSystem(RecipeCfg, BuildingCfg, ClothRepair);
             _placement = new CirclePlacement(BaseCenter.x, BaseCenter.z, BaseRadius);
             Building = new BuildingSystem(BuildingCfg, () => Books.Multiplier("build"), _placement);
@@ -415,6 +436,17 @@ namespace Game.Core.Bootstrap
             {
                 EventBus.Publish(new BaseChangedEvent());
                 EventBus.Publish(new ToastEvent("衣服缝补好了（完好干净）"));
+            }
+
+            // v1.2.3 E4：楼体修复走现实倒计时，到点记进家状态
+            if (HomeRepair != null && Base != null)
+            {
+                string donePart, doneTier;
+                if (HomeRepair.Tick(e.DeltaTime, Base, out donePart, out doneTier))
+                {
+                    EventBus.Publish(new BaseChangedEvent());
+                    EventBus.Publish(new ToastEvent("楼体修好了一块：" + HomeRepair.TierName(donePart, doneTier)));
+                }
             }
 
             // v39：外伤流血 / 感染恶化（死不了，但一直拖着你）
@@ -670,6 +702,20 @@ namespace Game.Core.Bootstrap
                     slot.Base.HomeFloor = rs.HomeFloor < 1 ? 1 : rs.HomeFloor;
                     slot.Base.HomeRoom = rs.HomeRoom;
                     slot.Base.HomeSet = rs.HomeSet && !string.IsNullOrEmpty(slot.Base.HomeCandidateId);
+                    slot.Base.HomeDoorTier = rs.HomeDoorTier ?? "";
+                    slot.Base.HomeDoorStyle = rs.HomeDoorStyle;
+                    slot.Base.HomeWindowTier = rs.HomeWindowTier ?? "";
+                    slot.Base.HomeWindowStyle = rs.HomeWindowStyle;
+                    slot.Base.HomeFloorTier = rs.HomeFloorTier ?? "";
+                    slot.Base.HomeFloorStyle = rs.HomeFloorStyle;
+                    slot.Base.HomeLightTier = rs.HomeLightTier ?? "";
+                    slot.Base.HomeLightStyle = rs.HomeLightStyle;
+                    slot.Base.HomeBedTier = rs.HomeBedTier ?? "";
+                    slot.Base.HomeBedStyle = rs.HomeBedStyle;
+                    slot.Base.HomeRepairPart = rs.HomeRepairPart ?? "";
+                    slot.Base.HomeRepairTier = rs.HomeRepairTier ?? "";
+                    slot.Base.HomeRepairStyle = rs.HomeRepairStyle;
+                    slot.Base.HomeRepairRemaining = rs.HomeRepairRemaining;
                     slot.Cleared = rs.Cleared;
                     LoadDroppedBags(slot, rs);   // v39
                     if (Storage != null) Storage.SyncCapacity(slot.Base, slot.Warehouse);

@@ -36,6 +36,22 @@ namespace Game.Core.Save
         public int HomeFloor = 1;
         public int HomeRoom = -1;
         public bool HomeSet;
+
+        // v1.2.3 E4：楼体修复（完成档位 + 款式 + 正在修的部位）
+        public string HomeDoorTier = "";
+        public int HomeDoorStyle;
+        public string HomeWindowTier = "";
+        public int HomeWindowStyle;
+        public string HomeFloorTier = "";
+        public int HomeFloorStyle;
+        public string HomeLightTier = "";
+        public int HomeLightStyle;
+        public string HomeBedTier = "";
+        public int HomeBedStyle;
+        public string HomeRepairPart = "";
+        public string HomeRepairTier = "";
+        public int HomeRepairStyle;
+        public float HomeRepairRemaining;
     }
 
     /// v25：地上一个掉包
@@ -148,7 +164,7 @@ namespace Game.Core.Save
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 44;
+        public const int CurrentVersion = 45;
 
         public int Version = CurrentVersion;
 
