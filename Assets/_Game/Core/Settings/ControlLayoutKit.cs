@@ -25,16 +25,16 @@ namespace Game.Core.Settings
         public const float MaxAlpha = 1.0f;
         public const float AlphaStep = 0.1f;
 
-        /// <summary>按钮 id 顺序与 MobileShell / 方案一致：打 / 枪 / 拿 / 退 / 包 / 车 / 手电。</summary>
+        /// <summary>按钮 id 顺序与 MobileShell / 方案一致：打 / 枪 / 拿 / 退 / 背包 / 车 / 手电。</summary>
         public static readonly string[] Ids = { "attack", "shoot", "interact", "cancel", "bag", "car", "flash" };
-        public static readonly string[] Names = { "攻击", "枪", "拿", "退", "包", "车", "手电" };
+        public static readonly string[] Names = { "攻击", "枪", "拿", "退", "背包", "车", "手电" };
 
         // v1.2.7 I2 定下的默认键位（屏幕比例，左下为原点）
         static readonly float[] DefaultX = { 0.885f, 0.765f, 0.775f, 0.840f, 0.950f, 0.950f, 0.950f };
-        static readonly float[] DefaultY = { 0.215f, 0.295f, 0.130f, 0.410f, 0.767f, 0.626f, 0.490f };
+        static readonly float[] DefaultY = { 0.215f, 0.295f, 0.130f, 0.410f, 0.761f, 0.626f, 0.490f };
 
         // 默认直径 = 基准触摸尺寸的倍数（v1.2.7 I2）
-        static readonly float[] BaseDiam = { 1.55f, 1.10f, 1.10f, 0.95f, 1.00f, 0.92f, 0.92f };
+        static readonly float[] BaseDiam = { 1.55f, 1.10f, 1.10f, 0.95f, 1.10f, 0.92f, 0.92f };
 
         // 精简模式隐藏的低频键：退 / 车 / 手电（包是开面板的必需入口，保留）
         static readonly bool[] CompactHidden = { false, false, false, true, false, true, true };

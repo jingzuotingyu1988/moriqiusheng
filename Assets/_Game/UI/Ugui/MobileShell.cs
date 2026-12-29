@@ -486,7 +486,7 @@ namespace Game.UI
                 delegate { TouchState.Press("shoot"); });
             _btnInteract = UiKit.Btn(_panel, "Interact", "拿", new Color(0.26f, 0.52f, 0.32f, 0.80f), UiTheme.Text, 30,
                 delegate { TouchState.Press("interact"); });
-            _btnBag = UiKit.Btn(_panel, "Bag", "包", new Color(0.22f, 0.32f, 0.52f, 0.78f), UiTheme.Text, 28,
+            _btnBag = UiKit.Btn(_panel, "Bag", "背包", new Color(0.24f, 0.47f, 0.78f, 0.95f), UiTheme.Text, 30,
                 delegate { TouchState.Press("bag"); });
             _btnCancel = UiKit.Btn(_panel, "Cancel", "退", new Color(0.34f, 0.34f, 0.38f, 0.75f), UiTheme.Text, 26,
                 delegate { TouchState.Press("cancel"); });
