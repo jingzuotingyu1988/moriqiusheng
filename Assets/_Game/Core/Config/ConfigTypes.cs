@@ -172,6 +172,9 @@ namespace Game.Core.Config
         public int DailyRation = 1;   // v1.3.0 水A2：每天早上背包和仓库都没净水时，补到背包的份数
         public ActivityThirstConfig ActivityThirst = new ActivityThirstConfig();   // v1.3.0 水A3
         public int QuickBuyPrice = 30;   // v1.3.1 水B1：背包页快捷买 1 份净水的价格（元）
+        public string WellBuildingId = "water_well";   // v1.3.2 水C2：水井建筑 id
+        public int WellDrawPerDay = 2;                  // v1.3.2 水C2：每座水井每天抽几份地下水
+        public float WellPollutionRate = 0.5f;          // v1.3.2 水C2：每份地下水出污水的概率（0~1）
     }
 
     /// 区域里的一个搜刮点（位置与颜色也外置，免得改地图要动代码）

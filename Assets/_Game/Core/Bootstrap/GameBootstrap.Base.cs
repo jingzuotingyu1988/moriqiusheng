@@ -332,6 +332,11 @@ namespace Game.Core.Bootstrap
                 Colony.NoAutoProduceBuildingIds = new System.Collections.Generic.List<string>();
                 if (!string.IsNullOrEmpty(UpkeepCfg.StoveBuildingId)) Colony.NoAutoProduceBuildingIds.Add(UpkeepCfg.StoveBuildingId);
                 if (!string.IsNullOrEmpty(UpkeepCfg.CollectorBuildingId)) Colony.NoAutoProduceBuildingIds.Add(UpkeepCfg.CollectorBuildingId);
+                if (WaterCfg != null && !string.IsNullOrEmpty(WaterCfg.WellBuildingId))
+                {
+                    // v1.3.2 水C2：水井按污染率逐份抽水，产出归 WaterSystem，Colony 别重复自动产
+                    Colony.NoAutoProduceBuildingIds.Add(WaterCfg.WellBuildingId);
+                }
             }
             RefreshBagCapacity();
 
@@ -1089,6 +1094,22 @@ namespace Game.Core.Bootstrap
                     if (up.WallsCollapsed > 0) sb.Append(up.WallsCollapsed + " 段围墙塌了（要重造）　");
                     EventBus.Publish(new ToastEvent(sb.ToString().TrimEnd('　')));
                     if (up.WallsCollapsed > 0) EventBus.Publish(new BaseChangedEvent());
+                }
+            }
+
+            // v1.3.2 水C2：水井每天抽 2 份地下水，逐份按污染率出污水/净水，装进仓库
+            if (Water != null && Warehouse != null)
+            {
+                WaterWellDayResult wr = Water.DrawWells(Base, Warehouse, new System.Random(day * 104729 + 17));
+                if (wr.Any)
+                {
+                    var sb = new System.Text.StringBuilder("水井抽水：");
+                    if (wr.Drawn > 0)
+                        sb.Append("共 " + wr.Drawn + " 份（" + DisplayName(Water.CleanWaterId) + " " + wr.Clean +
+                                  "、" + DisplayName(Water.DirtyWaterId) + " " + wr.Dirty + "）　");
+                    if (wr.Full > 0) sb.Append("仓库满了 " + wr.Full + " 份没装下　");
+                    EventBus.Publish(new ToastEvent(sb.ToString().TrimEnd('　')));
+                    if (wr.Drawn > 0) EventBus.Publish(new BaseChangedEvent());
                 }
             }
 

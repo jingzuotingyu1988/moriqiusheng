@@ -3,6 +3,7 @@
 // 职责：水系统基础口径——哪件是污水、哪件是净水、污水能不能净化、能不能直饮。
 // 规矩：纯 C#（不许 using UnityEngine）；物品 id 与净化开关全部来自 water.json / items.json。
 // ============================================================
+using System;
 using System.Collections.Generic;
 using Game.Core.Config;
 using Game.Data.Runtime;
@@ -10,6 +11,18 @@ using Game.Data.Runtime;
 namespace Game.Sim.Water
 {
     public enum WaterActivity { Sprint, Melee, Shoot, Search }
+
+    /// v1.3.2 水C2：一次水井日结的结果（界面/日报用）
+    public class WaterWellDayResult
+    {
+        public int Wells;   // 参与抽水的水井数
+        public int Drawn;   // 实际装进仓库的份数（净水 + 污水）
+        public int Clean;   // 抽到的净水份数
+        public int Dirty;   // 抽到的污水份数
+        public int Full;    // 仓库满没装下的份数
+
+        public bool Any { get { return Drawn > 0 || Full > 0; } }
+    }
 
     public interface IWaterSystem
     {
@@ -27,6 +40,12 @@ namespace Game.Sim.Water
         float ActivityThirstCost(WaterActivity activity, float amount);
         /// v1.3.0 水A3：把活动口渴扣到玩家身上，返回实际扣掉的数值
         float ApplyActivityThirst(PlayerState player, WaterActivity activity, float amount);
+        /// v1.3.2 水C2：水井口径——建筑 id / 每天抽水份数 / 每份出污水的概率
+        string WellBuildingId { get; }
+        int WellDrawPerDay { get; }
+        float WellPollutionRate { get; }
+        /// v1.3.2 水C2：每天抽水——每座水井逐份按污染率出污水或净水，放进仓库
+        WaterWellDayResult DrawWells(BaseState baseState, Inventory store, Random rng);
     }
 
     public class WaterSystem : IWaterSystem
@@ -89,6 +108,59 @@ namespace Game.Sim.Water
                 added++;
             }
             return added;
+        }
+
+        public string WellBuildingId
+        {
+            get { return _cfg != null && !string.IsNullOrEmpty(_cfg.WellBuildingId) ? _cfg.WellBuildingId : "water_well"; }
+        }
+
+        public int WellDrawPerDay
+        {
+            get { return _cfg != null && _cfg.WellDrawPerDay > 0 ? _cfg.WellDrawPerDay : 2; }
+        }
+
+        public float WellPollutionRate
+        {
+            get
+            {
+                float v = _cfg != null ? _cfg.WellPollutionRate : 0.5f;
+                if (float.IsNaN(v)) return 0.5f;
+                if (v < 0f) return 0f;
+                if (v > 1f) return 1f;
+                return v;
+            }
+        }
+
+        public WaterWellDayResult DrawWells(BaseState baseState, Inventory store, Random rng)
+        {
+            var r = new WaterWellDayResult();
+            if (baseState == null || store == null || baseState.Buildings == null) return r;
+            if (rng == null) rng = new Random();
+            int per = WellDrawPerDay;
+            if (per <= 0) return r;
+
+            string clean = CleanWaterId;
+            string dirty = DirtyWaterId;
+            float rate = WellPollutionRate;
+            for (int i = 0; i < baseState.Buildings.Count; i++)
+            {
+                var inst = baseState.Buildings[i];
+                if (inst == null || inst.Id != WellBuildingId) continue;
+                r.Wells++;
+                for (int k = 0; k < per; k++)
+                {
+                    string id = rng.NextDouble() < rate ? dirty : clean;
+                    if (store.TryAdd(id, 1))
+                    {
+                        r.Drawn++;
+                        if (id == dirty) r.Dirty++;
+                        else r.Clean++;
+                    }
+                    else r.Full++;
+                }
+            }
+            return r;
         }
 
         public float ActivityThirstCost(WaterActivity activity, float amount)

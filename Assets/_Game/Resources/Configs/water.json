@@ -9,5 +9,8 @@
     "ShootPerShot": 0.25,
     "SearchPerAction": 0.6
   },
-  "QuickBuyPrice": 30
+  "QuickBuyPrice": 30,
+  "WellBuildingId": "water_well",
+  "WellDrawPerDay": 2,
+  "WellPollutionRate": 0.5
 }
