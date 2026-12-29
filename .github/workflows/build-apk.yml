@@ -1,9 +1,13 @@
 # ============================================================
 # 末日重生 · 云端出 APK（GitHub Actions，免费）
 # 触发：推 main/master 分支，或在 Actions 页面点「Run workflow」手动跑
-# 需要的 2 个仓库 Secret（Settings → Secrets and variables → Actions）：
-#   UNITY_EMAIL     —— Unity 账号邮箱
-#   UNITY_PASSWORD  —— Unity 账号密码
+# 需要的 6 个仓库 Secret（Settings → Secrets and variables → Actions）：
+#   UNITY_EMAIL              —— Unity 账号邮箱
+#   UNITY_PASSWORD           —— Unity 账号密码
+#   ANDROID_KEYSTORE_BASE64  —— 固定签名 keystore 的 base64
+#   ANDROID_KEYSTORE_PASS    —— keystore 密码
+#   ANDROID_KEYALIAS_NAME    —— 密钥别名
+#   ANDROID_KEYALIAS_PASS    —— 密钥别名密码
 # 说明：unity-builder@v6 用账号凭证直接领取免费个人版座位，不再需要 .ulf 许可证文件
 # 产物：跑完在本次运行页面底部 Artifacts 下载「末日重生-apk」
 # ============================================================
@@ -56,6 +60,12 @@ jobs:
         with:
           targetPlatform: Android
           buildMethod: CiBuild.BuildAndroid
+          androidExportType: androidPackage
+          androidKeystoreName: mori-release.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

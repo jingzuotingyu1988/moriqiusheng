@@ -116,7 +116,29 @@ public static class CiBuild
         int code = UpdateConfig.VersionNum(UpdateConfig.Version);
         PlayerSettings.Android.bundleVersionCode = code > 0 ? code : 1;
 
+        ApplyAndroidSigning();
         ApplyAndroidIcon();
+    }
+
+    /// <summary>
+    /// v1.2.8 J1：workflow 把固定签名参数传进来时，启用自定义 keystore 并写入签名设置。
+    /// 本机/未配签名时什么都不做，保持原来行为。名字只打 keystore 名和别名，不打印密码。
+    /// </summary>
+    static void ApplyAndroidSigning()
+    {
+        string keystoreName = System.Environment.GetEnvironmentVariable("ANDROID_KEYSTORE_NAME");
+        if (string.IsNullOrEmpty(keystoreName)) return;
+
+        PlayerSettings.Android.useCustomKeystore = true;
+        PlayerSettings.Android.keystoreName = keystoreName;
+        PlayerSettings.Android.keystorePass =
+            System.Environment.GetEnvironmentVariable("ANDROID_KEYSTORE_PASS") ?? "";
+        PlayerSettings.Android.keyaliasName =
+            System.Environment.GetEnvironmentVariable("ANDROID_KEYALIAS_NAME") ?? "";
+        PlayerSettings.Android.keyaliasPass =
+            System.Environment.GetEnvironmentVariable("ANDROID_KEYALIAS_PASS") ?? "";
+        Debug.Log("[CI] 已启用固定签名：keystore=" + keystoreName
+                  + "　alias=" + PlayerSettings.Android.keyaliasName);
     }
 
     /// <summary>把 A6 桌面图标写入安卓打包设置（旧版 / 圆形 / 自适应图标都用同一张图）。</summary>
