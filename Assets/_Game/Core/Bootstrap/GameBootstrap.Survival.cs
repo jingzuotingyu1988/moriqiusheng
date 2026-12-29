@@ -306,7 +306,37 @@ namespace Game.Core.Bootstrap
                 EventBus.Publish(new ToastEvent(block));
                 return false;
             }
+            return DoSleep();
+        }
 
+        /// <summary>v1.2.3 E3：房内睡觉——有家就能睡，但附近有东西还是不行</summary>
+        public string SleepInHomeBlockReason()
+        {
+            if (Base == null || !Base.HomeSet) return "还没有家，先选楼占间房";
+            bool enemy = EnemyNear != null && EnemyNear(PlayerPosition, SleepRules.EnemyRadius);
+            if (enemy) return "附近还有东西，清干净再睡";
+            return null;
+        }
+
+        public bool CanSleepInHome()
+        {
+            return SleepInHomeBlockReason() == null;
+        }
+
+        public bool SleepInHome()
+        {
+            string block = SleepInHomeBlockReason();
+            if (block != null)
+            {
+                EventBus.Publish(new ToastEvent(block));
+                return false;
+            }
+            return DoSleep();
+        }
+
+        /// <summary>睡觉本体：跨天 + 生存结算 + 回点体力，老睡法和房内睡法共用</summary>
+        bool DoSleep()
+        {
             int daysCrossed;
             float skipped = Clock.SkipTo(MorningProgress, out daysCrossed);
             SleptCount++;   // v0.80：睡成功就算一次

@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Game.Core.Config;
 using Game.Data.Runtime;
+using Game.Sim.Home;
 
 namespace Game.Sim.Storage
 {
@@ -70,7 +71,7 @@ namespace Game.Sim.Storage
         public float VolumeOf(BaseState baseState)
         {
             if (baseState == null) return 0f;
-            float sum = 0f;
+            float sum = HomeSystem.RoomStorageVolumeOf(baseState);   // v1.2.3 E3：房内自带储物
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += VolumeOfInstance(baseState.Buildings[i]);
             return sum;
@@ -79,7 +80,7 @@ namespace Game.Sim.Storage
         public int SlotsOf(BaseState baseState)
         {
             if (baseState == null) return 0;
-            int sum = 0;
+            int sum = HomeSystem.RoomStorageSlotsOf(baseState);   // v1.2.3 E3：房内自带储物
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += SlotsOfInstance(baseState.Buildings[i]);
             return sum;
@@ -98,7 +99,7 @@ namespace Game.Sim.Storage
         public float CapacityOf(BaseState baseState)
         {
             if (baseState == null) return 0f;
-            float sum = 0f;
+            float sum = HomeSystem.RoomStorageCapacityOf(baseState);   // v1.2.3 E3：房内自带储物
             for (int i = 0; i < baseState.Buildings.Count; i++)
                 sum += CapacityOfInstance(baseState.Buildings[i]);
             return sum;

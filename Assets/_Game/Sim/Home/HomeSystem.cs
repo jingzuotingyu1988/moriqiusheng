@@ -77,5 +77,74 @@ namespace Game.Sim.Home
             int room = state.HomeRoom < 0 ? 0 : state.HomeRoom;
             return name + trait + " · " + state.HomeFloor + " 楼 " + (room + 1) + " 号房（已设为据点）";
         }
+
+        // ---------------- v1.2.3 E3：房内功能（睡 / 煤气炉做饭 / 储物） ----------------
+
+        public const float RoomStorageCapacity = 25f;
+        public const float RoomStorageVolume = 40f;
+        public const int RoomStorageSlots = 12;
+
+        public static float RoomStorageCapacityOf(BaseState state)
+        {
+            return state != null && state.HomeSet ? RoomStorageCapacity : 0f;
+        }
+
+        public static float RoomStorageVolumeOf(BaseState state)
+        {
+            return state != null && state.HomeSet ? RoomStorageVolume : 0f;
+        }
+
+        public static int RoomStorageSlotsOf(BaseState state)
+        {
+            return state != null && state.HomeSet ? RoomStorageSlots : 0;
+        }
+
+        /// <summary>房内有什么、能做什么（没占楼返回空字符串）</summary>
+        public string DescribeRoom(BaseState state)
+        {
+            if (state == null || !state.HomeSet) return "";
+            return "房内：地铺能睡 · 煤气炉（木板×1 → 罐头×1） · 储物 "
+                 + RoomStorageCapacity.ToString("0") + " 公斤 / "
+                 + RoomStorageVolume.ToString("0") + " 升 / "
+                 + RoomStorageSlots + " 格";
+        }
+
+        /// <summary>
+        /// 煤气炉做一份饭：木板先扣仓库、不够再从背包补，罐头放进仓库。
+        /// 没家、缺料、仓库放不下都会回一句人话，且不扣料。
+        /// </summary>
+        public bool TryCook(BaseState state, Inventory bag, Inventory store,
+                            string fuelId, int fuelCost, string foodId, int foodCount, out string message)
+        {
+            message = "";
+            if (state == null || !state.HomeSet) { message = "还没有家，先选楼占间房"; return false; }
+            if (store == null) { message = "房内仓库没准备好"; return false; }
+            if (string.IsNullOrEmpty(fuelId) || fuelCost <= 0 || string.IsNullOrEmpty(foodId) || foodCount <= 0)
+            { message = "煤气炉配置不对"; return false; }
+
+            int inStore = store.Count(fuelId);
+            int fromStore = inStore >= fuelCost ? fuelCost : inStore;
+            int fromBag = fuelCost - fromStore;
+            int inBag = bag != null ? bag.Count(fuelId) : 0;
+            if (inBag < fromBag)
+            { message = "煤气炉缺料：要木板×" + fuelCost; return false; }
+
+            if (fromStore > 0 && !store.TryRemove(fuelId, fromStore)) { message = "扣料失败"; return false; }
+            if (fromBag > 0 && !bag.TryRemove(fuelId, fromBag))
+            {
+                if (fromStore > 0) store.TryAdd(fuelId, fromStore);
+                message = "扣料失败"; return false;
+            }
+
+            if (!store.TryAdd(foodId, foodCount))
+            {
+                if (fromBag > 0) bag.TryAdd(fuelId, fromBag);
+                if (fromStore > 0) store.TryAdd(fuelId, fromStore);
+                message = "房内仓库满了，做好的罐头没地方放"; return false;
+            }
+
+            message = "煤气炉做好了：罐头×" + foodCount + "（放进房内仓库）";
+            return true;
+        }
     }
 }

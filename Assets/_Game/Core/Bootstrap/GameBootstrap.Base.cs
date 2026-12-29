@@ -104,6 +104,7 @@ namespace Game.Core.Bootstrap
             if (Home == null) return "占楼系统没准备好";
             string msg;
             if (!Home.Occupy(CurrentRegion, Base, candidateId, out msg)) return msg;
+            SyncWarehouse();   // v1.2.3 E3：房内自带储物，占楼后立刻计入仓库容量
             EventBus.Publish(new BaseChangedEvent());
             return msg;
         }
@@ -111,6 +112,28 @@ namespace Game.Core.Bootstrap
         public string HomeSummary()
         {
             return Home != null ? Home.Describe(CurrentRegion, Base) : "";
+        }
+
+        public string HomeRoomSummary()
+        {
+            return Home != null ? Home.DescribeRoom(Base) : "";
+        }
+
+        /// <summary>v1.2.3 E3：房内煤气炉做一份罐头（木板×1，先扣仓库再扣背包）</summary>
+        public string CookInHome()
+        {
+            if (Home == null || Base == null || Bag == null || Warehouse == null) return "房内系统没准备好";
+            string fuelId = UpkeepCfg != null && !string.IsNullOrEmpty(UpkeepCfg.StoveFuelItemId)
+                ? UpkeepCfg.StoveFuelItemId : "wood";
+            int fuelCost = UpkeepCfg != null && UpkeepCfg.StoveFuelPerDay > 0 ? UpkeepCfg.StoveFuelPerDay : 1;
+            string foodId = "canned_food";
+            var stoveDef = FindBuilding("stove");
+            if (stoveDef != null && !string.IsNullOrEmpty(stoveDef.ProducesId)) foodId = stoveDef.ProducesId;
+
+            string msg;
+            if (!Home.TryCook(Base, Bag, Warehouse, fuelId, fuelCost, foodId, 1, out msg)) return msg;
+            EventBus.Publish(new BaseChangedEvent());
+            return msg;
         }
 
         void LoadConfigs()

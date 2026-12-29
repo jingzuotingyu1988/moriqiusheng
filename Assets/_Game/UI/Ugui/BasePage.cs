@@ -27,7 +27,8 @@ namespace Game.UI
               .Append(_b.Player != null ? _b.Player.Wound.ToString("0") + _b.Player.Infection.ToString("0") + _b.Player.Fracture.ToString("0") : "").Append('|')
               .Append(_b.CanSleep() ? '1' : '0').Append('|')
               .Append(_waitPick ? '1' : '0').Append('|')
-              .Append(_b.Base.HomeSet ? '1' : '0').Append(_b.Base.HomeCandidateId).Append(_b.Base.HomeFloor).Append(_b.Base.HomeRoom);
+              .Append(_b.Base.HomeSet ? '1' : '0').Append(_b.Base.HomeCandidateId).Append(_b.Base.HomeFloor).Append(_b.Base.HomeRoom).Append('|')
+              .Append(_b.CanSleepInHome() ? '1' : '0').Append(_b.WarehouseCapacity.ToString("0"));
             for (int i = 0; i < _b.Base.Residents.Count; i++)
                 sb.Append(_b.Base.Residents[i].Job).Append(_b.Base.Residents[i].Tier).Append(',');
             for (int i = 0; i < _b.BookCfg.Books.Count; i++)
@@ -135,7 +136,34 @@ namespace Game.UI
             if (_b.Base != null && _b.Base.HomeSet)
             {
                 Line(card, _b.HomeSummary(), 22, UiTheme.Good, 34f);
-                Line(card, "楼体修复与房内功能在后面的小项里接入", 20, UiTheme.Dim, 30f);
+                Line(card, _b.HomeRoomSummary(), 20, UiTheme.Text, 30f);
+
+                bool canHomeSleep = _b.CanSleepInHome();
+                LineBtn(card, "房内地铺：睡到明早，回点体力", canHomeSleep ? "回房睡到明早" : "还不能睡",
+                    canHomeSleep ? new Color(0.22f, 0.22f, 0.32f, 1f) : new Color(0.20f, 0.20f, 0.22f, 1f),
+                    delegate
+                    {
+                        if (!_b.SleepInHome()) { MarkDirty(); return; }
+                        ToastLog.Push("睡到第 " + _b.Clock.Day + " 天 " + _b.Clock.HourOfDay.ToString("0") + " 点");
+                        MarkDirty();
+                    });
+
+                LineBtn(card, "煤气炉做饭：木板×1 → 罐头×1", "做 1 份罐头",
+                    new Color(0.30f, 0.24f, 0.18f, 1f),
+                    delegate
+                    {
+                        ToastLog.Push(_b.CookInHome());
+                        MarkDirty();
+                    });
+
+                LineBtn(card, "房内储物：自带 25 公斤 / 40 升 / 12 格，仓库合计 "
+                    + _b.WarehouseCapacity.ToString("0") + " 公斤", "打开房内仓库",
+                    new Color(0.20f, 0.28f, 0.36f, 1f),
+                    delegate
+                    {
+                        if (_root != null) { _root.Tab = 5; _root.PanelOpen = true; }
+                        MarkDirty();
+                    });
                 return;
             }
 
