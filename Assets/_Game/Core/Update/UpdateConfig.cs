@@ -17,7 +17,7 @@ namespace Game.Core.Update
         /// 第一张图从 1.0.0 起；小迭代末位 +1（1.0.1、1.0.2…）；重大改动第二位 +1 且末位清 0（1.1.0）；
         /// 第二张图从 2.0.0 起。骨架包同一套规则。发版时改这里。
         /// </summary>
-        public const string Version = "1.3.0";
+        public const string Version = "1.3.1";
 
         /// <summary>
         /// 夸克网盘「永久有效」分享链接，形如 https://pan.quark.cn/s/xxxxxxxxxxxx
