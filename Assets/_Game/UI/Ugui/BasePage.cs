@@ -43,6 +43,13 @@ namespace Game.UI
                 sb.Append(_b.Books.IsUnlocked(_b.BookCfg.Books[i].Id) ? '1' : '0');
             for (int i = 1; i <= Game.Core.Save.SaveSystem.SlotCount; i++)
                 sb.Append(_b.SlotSummary(i)).Append(';');
+            // v1.3.3 水D3：水源卡片随水井/净水机今日状态、背包与仓库净水/污水数量刷新
+            var w = _b.Water;
+            string cw = w != null ? w.CleanWaterId : "water";
+            string dw = w != null ? w.DirtyWaterId : "dirty_water";
+            sb.Append('|').Append(w != null ? w.StatusVersion : 0).Append('|')
+              .Append(_b.Bag != null ? _b.Bag.Count(cw) : 0).Append(',').Append(_b.Bag != null ? _b.Bag.Count(dw) : 0).Append(',')
+              .Append(_b.Warehouse != null ? _b.Warehouse.Count(cw) : 0).Append(',').Append(_b.Warehouse != null ? _b.Warehouse.Count(dw) : 0);
             return sb.ToString();
         }
 
@@ -61,6 +68,7 @@ namespace Game.UI
             _list = content;
 
             CardProgress();
+            CardWater();
             CardHome();
             CardBooks();
             CardResidents();
@@ -156,6 +164,93 @@ namespace Game.UI
             bool cleared = _b.IsRegionCleared();
             Line(card, cleared ? "区域已稳定 —— 下一区域可解锁" : "条件未达成，先把这里守住", 22,
                 cleared ? UiTheme.Good : UiTheme.Dim, 32f);
+        }
+
+        // ---------------- 水源与配给 ----------------
+
+        void CardWater()
+        {
+            var card = Card("水源与配给", new Color(0.24f, 0.46f, 0.58f, 1f));
+            var w = _b.Water;
+            var wc = _b.WaterCfg;
+            var uc = _b.UpkeepCfg;
+            int ration = wc != null && wc.DailyRation > 0 ? wc.DailyRation : 1;
+            int wellDraw = w != null ? w.WellDrawPerDay : 2;
+            float poll = w != null ? w.WellPollutionRate : 0.5f;
+            int pollPct = Mathf.RoundToInt(poll * 100f);
+            int filterPer = w != null ? w.PurifierFilterPerDay : 1;
+            int maxDirty = w != null ? w.PurifierMaxDirtyPerDay : 2;
+            int colFilter = uc != null && uc.CollectorFilterPerDay > 0 ? uc.CollectorFilterPerDay : 1;
+            var colDef = _b.Building != null && uc != null ? _b.Building.DefOf(uc.CollectorBuildingId) : null;
+            float colWater = colDef != null && colDef.ProducesPerDay > 0f ? colDef.ProducesPerDay : 2f;
+            string cleanId = w != null ? w.CleanWaterId : "water";
+            string dirtyId = w != null ? w.DirtyWaterId : "dirty_water";
+            int bagClean = _b.Bag != null ? _b.Bag.Count(cleanId) : 0;
+            int bagDirty = _b.Bag != null ? _b.Bag.Count(dirtyId) : 0;
+            int whClean = _b.Warehouse != null ? _b.Warehouse.Count(cleanId) : 0;
+            int whDirty = _b.Warehouse != null ? _b.Warehouse.Count(dirtyId) : 0;
+            int dirtyTotal = bagDirty + whDirty;
+
+            Line(card, "集水器：收集雨水，" + colFilter + " 块布换 " + colWater.ToString("0.#") + " 份净水/天（没布就断水）", 20, UiTheme.Text, 32f);
+            Line(card, "水井：每天抽 " + wellDraw + " 份地下水，每份 " + pollPct + "% 是污水；污水不能直饮，需进净水机", 20, UiTheme.Text, 32f);
+            Line(card, "净水机：每天耗 " + filterPer + " 块布做滤芯，最多净化 " + maxDirty + " 份污水（1 份污水变 1 份净水）", 20, UiTheme.Text, 32f);
+            string quick = wc != null && wc.QuickBuyPrice > 0 ? "；背包可快捷买净水 " + wc.QuickBuyPrice + " 元/份" : "";
+            Line(card, "其他水源：搜刮点能捡到少量净水 / 污水" + quick, 20, UiTheme.Text, 32f);
+            Line(card, "今日配给：每天保底 " + ration + " 份净水——早上背包和仓库都没净水时自动补到背包，不叠加", 20, UiTheme.Accent, 32f);
+            Line(card, "污染状态：现有净水 " + (bagClean + whClean) + " 份，污水 " + dirtyTotal + " 份（背包 " + bagDirty + " / 仓库 " + whDirty + "）；污水不能直饮", 20, dirtyTotal > 0 ? UiTheme.Bad : UiTheme.Dim, 32f);
+
+            int wellCount = 0, drawn = 0, wClean = 0, wDirty = 0, wFull = 0;
+            bool wellAny = false;
+            int purCount = 0, purified = 0, filterUsed = 0, pNoFilter = 0, pNoDirty = 0, pFull = 0;
+            bool purAny = false;
+            if (w != null && _b.Base != null && _b.Base.Buildings != null)
+            {
+                for (int i = 0; i < _b.Base.Buildings.Count; i++)
+                {
+                    var inst = _b.Base.Buildings[i];
+                    if (inst == null) continue;
+                    if (inst.Id == w.WellBuildingId)
+                    {
+                        wellCount++;
+                        var st = w.WellStatusOf(inst);
+                        if (st != null) { wellAny = true; drawn += st.Drawn; wClean += st.Clean; wDirty += st.Dirty; wFull += st.Full; }
+                    }
+                    else if (inst.Id == w.PurifierBuildingId)
+                    {
+                        purCount++;
+                        var ps = w.PurifierStatusOf(inst);
+                        if (ps != null)
+                        {
+                            purAny = true; purified += ps.Purified; filterUsed += ps.FilterUsed;
+                            if (ps.NoFilter) pNoFilter++;
+                            if (ps.NoDirty) pNoDirty++;
+                            if (ps.Full) pFull++;
+                        }
+                    }
+                }
+            }
+
+            string wellText;
+            if (wellCount == 0) wellText = "今日水井：还没建水井（建好后每天抽 " + wellDraw + " 份，污染率 " + pollPct + "%）";
+            else if (!wellAny) wellText = "今日水井：" + wellCount + " 口待结算（每口每天抽 " + wellDraw + " 份，污染率 " + pollPct + "%）";
+            else
+            {
+                wellText = "今日水井：已抽 " + drawn + " 份（净水 " + wClean + " / 污水 " + wDirty + "）";
+                if (wFull > 0) wellText += "；仓库满了 " + wFull + " 份没装下";
+            }
+            Line(card, wellText, 20, UiTheme.Text, 32f);
+
+            string purText;
+            if (purCount == 0) purText = "今日净水机：还没建净水机（每台每天耗 " + filterPer + " 块布，最多净化 " + maxDirty + " 份污水）";
+            else if (!purAny) purText = "今日净水机：" + purCount + " 台待结算（每天耗 " + filterPer + " 块布，最多净化 " + maxDirty + " 份污水）";
+            else
+            {
+                purText = "今日净水机：已净化 " + purified + " 份污水 → 净水（耗 " + filterUsed + " 块布）";
+                if (pNoFilter > 0) purText += "；" + pNoFilter + " 台缺布停机";
+                if (pNoDirty > 0) purText += "；" + pNoDirty + " 台缺污水停机";
+                if (pFull > 0) purText += "；" + pFull + " 台仓库满停机";
+            }
+            Line(card, purText, 20, UiTheme.Text, 32f);
         }
 
         // ---------------- 前期占楼的家 ----------------

@@ -16,6 +16,7 @@ namespace Game.UI
         const float Gap = 10f;
         const int Cols = 4;
         const float HeadH = 104f;
+        const float WaterInfoH = 118f;
 
         protected override string Signature()
         {
@@ -28,6 +29,13 @@ namespace Game.UI
             var items = _b.SortedBagItems();
             for (int i = 0; i < items.Count; i++)
                 sb.Append(items[i].Key).Append(':').Append(items[i].Value).Append(',');
+            // v1.3.3 水D3：背包页水源提示随水井/净水机今日状态、仓库净水/污水数量刷新
+            var w = _b.Water;
+            string cw = w != null ? w.CleanWaterId : "water";
+            string dw = w != null ? w.DirtyWaterId : "dirty_water";
+            sb.Append('|').Append(w != null ? w.StatusVersion : 0).Append('|')
+              .Append(_b.Warehouse != null ? _b.Warehouse.Count(cw) : 0).Append(',')
+              .Append(_b.Warehouse != null ? _b.Warehouse.Count(dw) : 0);
             return sb.ToString();
         }
 
@@ -103,7 +111,7 @@ namespace Game.UI
         {
             float gx = 12f, gy = HeadH;
             float gw = W * 0.44f;
-            float gh = H - HeadH - 12f;
+            float gh = H - HeadH - 12f - WaterInfoH - 8f;
 
             var frame = UiKit.Box(_body, "GridFrame", new Color(0.08f, 0.09f, 0.10f, 1f));
             UiKit.At(frame.rectTransform, gx, gy, gw, gh);
@@ -126,6 +134,42 @@ namespace Game.UI
             var items = _b.SortedBagItems();
             for (int i = 0; i < items.Count; i++)
                 MakeSlot(content, items[i].Key, items[i].Value);
+            DrawWaterInfo(gx, H - 12f - WaterInfoH, gw, WaterInfoH);
+        }
+
+        // v1.3.3 水D3：背包页常驻水源说明、今日配给与污染状态（放在左侧格子下方，不挡右侧详情与按钮）
+        void DrawWaterInfo(float x, float y, float w, float h)
+        {
+            var wsys = _b.Water;
+            var wc = _b.WaterCfg;
+            var uc = _b.UpkeepCfg;
+            int ration = wc != null && wc.DailyRation > 0 ? wc.DailyRation : 1;
+            int wellDraw = wsys != null ? wsys.WellDrawPerDay : 2;
+            float poll = wsys != null ? wsys.WellPollutionRate : 0.5f;
+            int pollPct = Mathf.RoundToInt(poll * 100f);
+            int filterPer = wsys != null ? wsys.PurifierFilterPerDay : 1;
+            int maxDirty = wsys != null ? wsys.PurifierMaxDirtyPerDay : 2;
+            int colFilter = uc != null && uc.CollectorFilterPerDay > 0 ? uc.CollectorFilterPerDay : 1;
+            var colDef = _b.Building != null && uc != null ? _b.Building.DefOf(uc.CollectorBuildingId) : null;
+            float colWater = colDef != null && colDef.ProducesPerDay > 0f ? colDef.ProducesPerDay : 2f;
+            string cleanId = wsys != null ? wsys.CleanWaterId : "water";
+            string dirtyId = wsys != null ? wsys.DirtyWaterId : "dirty_water";
+            int bagClean = _b.Bag != null ? _b.Bag.Count(cleanId) : 0;
+            int bagDirty = _b.Bag != null ? _b.Bag.Count(dirtyId) : 0;
+            int whClean = _b.Warehouse != null ? _b.Warehouse.Count(cleanId) : 0;
+            int whDirty = _b.Warehouse != null ? _b.Warehouse.Count(dirtyId) : 0;
+            int dirtyTotal = bagDirty + whDirty;
+
+            var box = UiKit.Box(_body, "WaterInfo", new Color(0.08f, 0.12f, 0.15f, 1f));
+            UiKit.At(box.rectTransform, x, y, w, h);
+            var t1 = Txt(box.transform, "水源：集水器收雨水，" + colFilter + " 块布换 " + colWater.ToString("0.#") + " 份净水/天；搜刮也有少量水", 18, new Color(0.62f, 0.82f, 0.92f, 1f));
+            UiKit.At(t1.rectTransform, 10f, 4f, w - 20f, 26f);
+            var t2 = Txt(box.transform, "水井每天抽 " + wellDraw + " 份，" + pollPct + "% 是污水；净水机 " + filterPer + " 块布最多净化 " + maxDirty + " 份污水", 18, UiTheme.Text);
+            UiKit.At(t2.rectTransform, 10f, 30f, w - 20f, 26f);
+            var t3 = Txt(box.transform, "今日配给：背包和仓库都没净水时，早上自动补 " + ration + " 份（不叠加）", 18, UiTheme.Accent);
+            UiKit.At(t3.rectTransform, 10f, 56f, w - 20f, 26f);
+            var t4 = Txt(box.transform, "污染状态：现有污水 " + dirtyTotal + " 份（背包 " + bagDirty + " / 仓库 " + whDirty + "），不能直饮；净水 " + (bagClean + whClean) + " 份", 18, dirtyTotal > 0 ? UiTheme.Bad : UiTheme.Dim);
+            UiKit.At(t4.rectTransform, 10f, 82f, w - 20f, 26f);
         }
 
         void MakeSlot(RectTransform parent, string id, int count)
