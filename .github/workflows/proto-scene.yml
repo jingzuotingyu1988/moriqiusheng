@@ -1,0 +1,63 @@
+# ============================================================
+# 末日重生 · 1.4 角色样机场景检查（不打包、不出 APK）
+# 触发：仅手动 workflow_dispatch；用于云端验证样机场景能生成并出预览图。
+# 产物：artifacts/proto_scene_preview.png 与测试结果
+# ============================================================
+name: Proto Scene Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  proto-scene:
+    name: Build Proto Scene (EditMode)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Proto-EditMode-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Proto-EditMode-
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Run Proto Scene EditMode Test
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .
+          testMode: editmode
+          artifactsPath: artifacts
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          customParameters: -testFilter ProtoSceneSmokeTest
+
+      - name: Upload Proto Scene Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proto-scene-a2
+          path: artifacts
+          if-no-files-found: warn
