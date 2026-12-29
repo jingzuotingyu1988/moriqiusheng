@@ -120,6 +120,28 @@ namespace Game.UI
             return btn;
         }
 
+        /// <summary>v1.2.8 K4：写明家的位置（出生点方向 + 距离），提示自己走过去。</summary>
+        string HomeLocationSummary()
+        {
+            const string fallback = "位置：跟着屏幕上方「回家」箭头走就能到";
+            if (_b == null || _b.Base == null || !_b.Base.HomeSet) return fallback;
+            if (!HomeGuideBar.TryTarget(_b, out string name, out Vector3 target)) return fallback;
+            float dist = Mathf.Sqrt(target.x * target.x + target.z * target.z);
+            string region = _b.CurrentRegion != null ? _b.CurrentRegion.Name + " · " : "";
+            return "位置：" + region + "「" + name + "」在出生点" + DirName(target.x, target.z)
+                + "约 " + Mathf.RoundToInt(dist) + " 米处";
+        }
+
+        static string DirName(float dx, float dz)
+        {
+            string ns = dz > 2f ? "北" : (dz < -2f ? "南" : "");
+            string ew = dx > 2f ? "东" : (dx < -2f ? "西" : "");
+            if (ns == "" && ew == "") return "附近";
+            if (ns != "" && ew == "") return ns + "侧";
+            if (ew != "" && ns == "") return ew + "侧";
+            return ns + ew + "方向";
+        }
+
         // ---------------- 区域进度 ----------------
 
         void CardProgress()
@@ -144,6 +166,8 @@ namespace Game.UI
             if (_b.Base != null && _b.Base.HomeSet)
             {
                 Line(card, _b.HomeSummary(), 22, UiTheme.Good, 34f);
+                Line(card, HomeLocationSummary(), 20, UiTheme.Text, 30f);
+                Line(card, "走过去：收起面板后跟着屏幕上方「回家」箭头走，到了就是家（不传送）", 20, UiTheme.Dim, 30f);
                 Line(card, _b.HomeRoomSummary(), 20, UiTheme.Text, 30f);
                 Line(card, _b.HomeRepairSummary(), 20, UiTheme.Text, 30f);
                 LineBtn(card, "修门、窗、墙与地板、电灯、床：材料 / 耗时 / 外观各不同，床还加睡觉恢复", "去修楼",
