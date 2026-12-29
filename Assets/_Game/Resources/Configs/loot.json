@@ -45,6 +45,18 @@
           "Min": 1,
           "Max": 2,
           "Chance": 0.35
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
         }
       ]
     },
@@ -99,6 +111,12 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.15
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.2
         }
       ]
     },
@@ -147,6 +165,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.3
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -207,6 +237,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.1
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -249,6 +291,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.15
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -285,6 +339,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.15
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -333,6 +399,18 @@
           "Min": 1,
           "Max": 2,
           "Chance": 0.45
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -375,6 +453,12 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.2
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
         }
       ]
     },
@@ -423,6 +507,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.08
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
         }
       ]
     },
@@ -465,6 +561,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.12
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
         }
       ]
     },
@@ -513,6 +621,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.08
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.12
         }
       ]
     },
@@ -552,6 +672,18 @@
         },
         {
           "ItemId": "book_engineer",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.1
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
+        },
+        {
+          "ItemId": "water",
           "Min": 1,
           "Max": 1,
           "Chance": 0.1
@@ -603,6 +735,12 @@
           "Min": 1,
           "Max": 3,
           "Chance": 0.4
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.2
         }
       ]
     },
@@ -645,6 +783,12 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.2
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.25
         }
       ]
     },
@@ -687,6 +831,18 @@
           "Min": 1,
           "Max": 1,
           "Chance": 0.12
+        },
+        {
+          "ItemId": "dirty_water",
+          "Min": 1,
+          "Max": 2,
+          "Chance": 0.25
+        },
+        {
+          "ItemId": "water",
+          "Min": 1,
+          "Max": 1,
+          "Chance": 0.15
         }
       ]
     }
