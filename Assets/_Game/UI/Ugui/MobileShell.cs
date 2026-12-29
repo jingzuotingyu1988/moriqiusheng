@@ -26,6 +26,8 @@ namespace Game.UI
             return tab >= 0 && tab < 15;
         }
 
+        public static bool PanelIsOpen { get { return I != null && I._root != null && I._root.PanelOpen; } }
+
         static readonly string[] TabNames =
         {
             "背包", "合成", "建造", "据点", "AI 工坊", "仓库", "区域", "集市",
@@ -57,6 +59,8 @@ namespace Game.UI
             // v1.2.0 B3：点场景居民弹人物卡（拾取器 + 弹层），场景脚本不用改
             if (GetComponent<Game.View.ClickPicker>() == null) gameObject.AddComponent<Game.View.ClickPicker>();
             if (GetComponent<CharacterCardSheet>() == null) gameObject.AddComponent<CharacterCardSheet>();
+            // v1.2.8 K3：主界面回家指引（箭头 + 楼名 + 距离）
+            if (GetComponent<HomeGuideBar>() == null) gameObject.AddComponent<HomeGuideBar>();
             Active = true;
         }
 
